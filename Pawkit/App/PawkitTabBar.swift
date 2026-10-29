@@ -82,12 +82,12 @@ struct PawkitTabBar: View {
         }
         .frame(maxWidth: .infinity)
         .frame(height: Self.height)
-        .animation(.spring(duration: 0.55, bounce: 0.3), value: cartCount > 0)
+        .animation(.spring(duration: 0.3, bounce: 0.2), value: cartCount > 0)
         .onChange(of: cartCount > 0) {
             glassMerges = true
             Task {
-                try? await Task.sleep(for: .seconds(0.45))
-                withAnimation(.smooth(duration: 0.3)) { glassMerges = false }
+                try? await Task.sleep(for: .seconds(0.2))
+                withAnimation(.smooth(duration: 0.15)) { glassMerges = false }
             }
         }
         .sensoryFeedback(.selection, trigger: selection)
