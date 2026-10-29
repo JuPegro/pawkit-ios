@@ -8,6 +8,15 @@ struct FeedPostCard: View {
     @State private var page = 0
     @State private var captionExpanded = false
     @State private var isSaved = false
+    @State private var isOnScreen = false
+
+    @Environment(\.isTabActive) private var isTabActive
+    @Environment(\.scenePhase) private var scenePhase
+
+    /// El video solo corre con la tarjeta a la vista, en la pestaña activa y la app en primer plano.
+    private var isFocused: Bool {
+        isOnScreen && isTabActive && scenePhase == .active
+    }
 
     /// Alto (en puntos, desde abajo) que se desenfoca: lo justo para el contenido inferior.
     private static let blurHeight: CGFloat = 190
@@ -28,12 +37,13 @@ struct FeedPostCard: View {
                 .overlay(alignment: .bottom) { footer }
         }
         .cardStyle(cornerRadius: 28)
+        .tracksOnScreen($isOnScreen)
     }
 
     private func carousel(blurStart: CGFloat) -> some View {
         TabView(selection: $page) {
             ForEach(Array(post.slides.enumerated()), id: \.element.id) { index, slide in
-                FeedSlideView(slide: slide)
+                FeedSlideView(slide: slide, isPlaying: isFocused && page == index)
                     .progressiveBlur(from: blurStart, maxRadius: 28)
                     .tag(index)
             }
@@ -175,10 +185,11 @@ struct FeedPostCard: View {
 /// Imagen de la publicación: un video o, si no hay, una ilustración.
 private struct FeedSlideView: View {
     let slide: FeedSlide
+    var isPlaying = true
 
     var body: some View {
         if let video = slide.video {
-            LoopingVideoView(resource: video)
+            LoopingVideoView(resource: video, isPlaying: isPlaying)
         } else {
             illustration
         }
@@ -216,6 +227,20 @@ private struct FeedSlideView: View {
             .shadow(color: .black.opacity(0.15), radius: 6, y: 3)
             .frame(maxHeight: .infinity, alignment: .top)
             .padding(.top, 90)
+        }
+    }
+}
+
+private extension View {
+    /// Marca si la vista está mayormente visible dentro del scroll. En iOS 17 se aproxima con
+    /// aparecer/desaparecer.
+    @ViewBuilder
+    func tracksOnScreen(_ isOnScreen: Binding<Bool>) -> some View {
+        if #available(iOS 18.0, *) {
+            onScrollVisibilityChange(threshold: 0.6) { isOnScreen.wrappedValue = $0 }
+        } else {
+            onAppear { isOnScreen.wrappedValue = true }
+                .onDisappear { isOnScreen.wrappedValue = false }
         }
     }
 }

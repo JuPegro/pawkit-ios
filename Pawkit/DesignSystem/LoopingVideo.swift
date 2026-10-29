@@ -9,12 +9,19 @@ final class LoopingVideoCache {
 
     private var players: [String: (player: AVQueuePlayer, looper: AVPlayerLooper)] = [:]
 
+    /// Crea el reproductor por adelantado para que el video arranque al instante al mostrarse.
+    func preload(_ resource: String) {
+        _ = player(for: resource)
+    }
+
     func player(for resource: String) -> AVQueuePlayer? {
         if let cached = players[resource] { return cached.player }
         guard let url = Bundle.main.url(forResource: resource, withExtension: "mp4") else { return nil }
         let player = AVQueuePlayer()
         player.isMuted = true
         player.preventsDisplaySleepDuringVideoPlayback = false
+        // Es un archivo local: no hace falta esperar a llenar el búfer antes de empezar.
+        player.automaticallyWaitsToMinimizeStalling = false
         let looper = AVPlayerLooper(player: player, templateItem: AVPlayerItem(url: url))
         players[resource] = (player, looper)
         return player
@@ -22,15 +29,35 @@ final class LoopingVideoCache {
 }
 
 /// Video en loop, sin sonido ni controles, que llena su espacio (como una imagen "fill").
+/// Mientras carga muestra `<resource>-poster.jpg`, el primer cuadro del video.
 struct LoopingVideoView: View {
     let resource: String
+    var isPlaying = true
 
     var body: some View {
-        if let player = LoopingVideoCache.shared.player(for: resource) {
-            PlayerLayerView(player: player)
-                .onAppear { player.play() }
+        ZStack {
+            if let poster = UIImage(named: "\(resource)-poster.jpg") {
+                Image(uiImage: poster)
+                    .resizable()
+                    .scaledToFill()
+            } else {
+                Color.black
+            }
+
+            if let player = LoopingVideoCache.shared.player(for: resource) {
+                PlayerLayerView(player: player)
+                    .onAppear { update(player) }
+                    .onChange(of: isPlaying) { update(player) }
+            }
+        }
+        .clipped()
+    }
+
+    private func update(_ player: AVPlayer) {
+        if isPlaying {
+            player.play()
         } else {
-            Color.black
+            player.pause()
         }
     }
 }

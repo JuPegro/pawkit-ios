@@ -20,6 +20,7 @@ struct RootView: View {
                         .animation(nil, value: selection)
                         .allowsHitTesting(isSelected)
                         .accessibilityHidden(!isSelected)
+                        .environment(\.isTabActive, isSelected)
                 }
                 .environment(\.tabBarReservedSpace, PawkitTabBar.height - drop + 8)
 

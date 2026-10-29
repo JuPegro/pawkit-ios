@@ -29,6 +29,8 @@ enum AppTab: Hashable, CaseIterable {
 extension EnvironmentValues {
     /// Alto que el contenido debe dejar libre abajo para no quedar tapado por la barra.
     @Entry var tabBarReservedSpace: CGFloat = PawkitTabBar.height
+    /// Si la pestaña que contiene la vista es la que está en pantalla.
+    @Entry var isTabActive: Bool = true
 }
 
 extension View {

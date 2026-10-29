@@ -83,6 +83,11 @@ struct PetsView: View {
             }
             .reservesTabBarSpace()
             .toolbar(.hidden, for: .navigationBar)
+            .task {
+                for slide in FeedCatalog.items.flatMap(\.slides) {
+                    if let video = slide.video { LoopingVideoCache.shared.preload(video) }
+                }
+            }
             .sheet(isPresented: $isAddingPet) {
                 AddPetView()
             }

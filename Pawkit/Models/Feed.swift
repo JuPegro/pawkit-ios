@@ -73,6 +73,10 @@ enum FeedItem: Identifiable {
     case post(FeedPost)
     case shop(FeedShop)
 
+    var slides: [FeedSlide] {
+        if case .post(let post) = self { post.slides } else { [] }
+    }
+
     var id: UUID {
         switch self {
         case .post(let post): post.id
