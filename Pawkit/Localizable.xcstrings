@@ -11,10 +11,23 @@
         }
       }
     },
+    "%@ per month": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ al mes"
+          }
+        }
+      }
+    },
     "%@ · %@": {
       "shouldTranslate": false
     },
     "%@ · %@ · %@": {
+      "shouldTranslate": false
+    },
+    "%@ · %@ · %@ · %@": {
       "shouldTranslate": false
     },
     "%lld days at the shelter": {
@@ -117,12 +130,12 @@
         }
       }
     },
-    "2 meals of 1½ cups, large-breed formula": {
+    "2 × 1½ cups": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "2 comidas de 1½ tazas, fórmula para razas grandes"
+            "value": "2 × 1½ tazas"
           }
         }
       }
@@ -137,12 +150,22 @@
         }
       }
     },
-    "90 min a day, split in two walks": {
+    "3× a week": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "90 min al día, en dos paseos"
+            "value": "3 veces por semana"
+          }
+        }
+      }
+    },
+    "90 min": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "90 min"
           }
         }
       }
@@ -153,6 +176,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Una llamada de 20 minutos con el refugio"
+          }
+        }
+      }
+    },
+    "A day, split in two walks": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Al día, en dos paseos"
           }
         }
       }
@@ -297,16 +330,6 @@
         }
       }
     },
-    "Applied %@": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Aplicada el %@"
-          }
-        }
-      }
-    },
     "Apply": {
       "localizations": {
         "es": {
@@ -337,12 +360,12 @@
         }
       }
     },
-    "At the shelter since": {
+    "At the shelter since %@": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "En el refugio desde"
+            "value": "En el refugio desde el %@"
           }
         }
       }
@@ -417,12 +440,12 @@
         }
       }
     },
-    "Born": {
+    "Born %@": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nació"
+            "value": "Nació el %@"
           }
         }
       }
@@ -447,12 +470,12 @@
         }
       }
     },
-    "Brush 3 times a week, bath monthly": {
+    "Brushing, bath monthly": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Cepillado 3 veces por semana, baño mensual"
+            "value": "Cepillado, baño mensual"
           }
         }
       }
@@ -473,16 +496,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Cancelar"
-          }
-        }
-      }
-    },
-    "Care & costs": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Cuidados y costos"
           }
         }
       }
@@ -557,16 +570,6 @@
         }
       }
     },
-    "Check-up every 6 months": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Chequeo cada 6 meses"
-          }
-        }
-      }
-    },
     "Claim all: %@": {
       "localizations": {
         "es": {
@@ -607,6 +610,16 @@
         }
       }
     },
+    "Conditions on file": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Condiciones registradas"
+          }
+        }
+      }
+    },
     "Coupons claimed!": {
       "localizations": {
         "es": {
@@ -627,12 +640,32 @@
         }
       }
     },
+    "Current": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vigente"
+          }
+        }
+      }
+    },
     "DHPP (distemper, parvo)": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
             "value": "DHPP (moquillo, parvo)"
+          }
+        }
+      }
+    },
+    "Daily care": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cuidado diario"
           }
         }
       }
@@ -717,6 +750,16 @@
         }
       }
     },
+    "Due soon": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vence pronto"
+          }
+        }
+      }
+    },
     "Durable rubber ball": {
       "localizations": {
         "es": {
@@ -753,6 +796,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Energía"
+          }
+        }
+      }
+    },
+    "Every 6 mo": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cada 6 meses"
           }
         }
       }
@@ -907,6 +960,16 @@
         }
       }
     },
+    "Given %@": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aplicada el %@"
+          }
+        }
+      }
+    },
     "Golden Retriever": {
       "localizations": {
         "es": {
@@ -947,12 +1010,12 @@
         }
       }
     },
-    "Healthy range %@–%@ kg": {
+    "Healthy %@ kg": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Rango saludable %@–%@ kg"
+            "value": "Saludable %@ kg"
           }
         }
       }
@@ -1067,12 +1130,12 @@
         }
       }
     },
-    "Lab tests": {
+    "Lab results": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Análisis"
+            "value": "Resultados de laboratorio"
           }
         }
       }
@@ -1087,12 +1150,32 @@
         }
       }
     },
-    "Last check-up %@ · %@, %@": {
+    "Large-breed formula": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Último chequeo %@ · %@, %@"
+            "value": "Fórmula para razas grandes"
+          }
+        }
+      }
+    },
+    "Last check-up %@": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Último chequeo %@"
+          }
+        }
+      }
+    },
+    "Last weight · %@": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Último peso · %@"
           }
         }
       }
@@ -1163,16 +1246,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Máximo"
-          }
-        }
-      }
-    },
-    "Medical record": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Historial médico"
           }
         }
       }
@@ -1263,6 +1336,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Mes"
+          }
+        }
+      }
+    },
+    "Monthly costs": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Costos mensuales"
           }
         }
       }
@@ -1387,12 +1470,32 @@
         }
       }
     },
+    "None recorded": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ninguna registrada"
+          }
+        }
+      }
+    },
     "Normal": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
             "value": "Normal"
+          }
+        }
+      }
+    },
+    "Not neutered": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sin esterilizar"
           }
         }
       }
@@ -1597,6 +1700,26 @@
         }
       }
     },
+    "Reviewed by %@": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Revisado por %@"
+          }
+        }
+      }
+    },
+    "Routine check-up": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chequeo de rutina"
+          }
+        }
+      }
+    },
     "Sale starts: Nov 1, 00:00": {
       "localizations": {
         "es": {
@@ -1757,6 +1880,16 @@
         }
       }
     },
+    "Steps": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pasos"
+          }
+        }
+      }
+    },
     "Today's deals": {
       "localizations": {
         "es": {
@@ -1817,22 +1950,22 @@
         }
       }
     },
-    "Up to date": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Al día"
-          }
-        }
-      }
-    },
     "Use": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
             "value": "Usar"
+          }
+        }
+      }
+    },
+    "Vaccinations": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vacunas"
           }
         }
       }
@@ -1927,22 +2060,22 @@
         }
       }
     },
+    "Weight over time": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Peso en el tiempo"
+          }
+        }
+      }
+    },
     "Welcome home": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
             "value": "Bienvenido a casa"
-          }
-        }
-      }
-    },
-    "What a normal month with him looks like": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Así es un mes normal con él"
           }
         }
       }

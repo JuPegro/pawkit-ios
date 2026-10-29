@@ -45,6 +45,8 @@ struct AdoptionProfile {
         let id = UUID()
         let icon: Iconly
         let title: LocalizedStringResource
+        /// Dato principal, en grande (p. ej. "90 min").
+        let value: LocalizedStringResource
         let detail: LocalizedStringResource
     }
 
@@ -165,10 +167,10 @@ extension AdoptionProfile {
             Compatibility(subject: "Apartment", verdict: .no, note: "Needs a yard or long walks"),
         ],
         care: [
-            CareNeed(icon: .activity, title: "Exercise", detail: "90 min a day, split in two walks"),
-            CareNeed(icon: .bag, title: "Food", detail: "2 meals of 1½ cups, large-breed formula"),
-            CareNeed(icon: .star, title: "Grooming", detail: "Brush 3 times a week, bath monthly"),
-            CareNeed(icon: .calendar, title: "Vet", detail: "Check-up every 6 months"),
+            CareNeed(icon: .activity, title: "Exercise", value: "90 min", detail: "A day, split in two walks"),
+            CareNeed(icon: .bag, title: "Food", value: "2 × 1½ cups", detail: "Large-breed formula"),
+            CareNeed(icon: .star, title: "Grooming", value: "3× a week", detail: "Brushing, bath monthly"),
+            CareNeed(icon: .calendar, title: "Vet", value: "Every 6 mo", detail: "Routine check-up"),
         ],
         monthlyCosts: [
             MonthlyCost(category: "Food", amount: 3_450, color: Color(red: 0.88, green: 0.64, blue: 0.35)),

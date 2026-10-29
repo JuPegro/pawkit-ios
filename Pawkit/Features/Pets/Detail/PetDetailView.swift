@@ -81,7 +81,7 @@ struct PetDetailView: View {
                                 .allowsHitTesting(false)
                         }
 
-                    Group {
+                    VStack(spacing: 28) {
                         OverviewSection(pet: pet, profile: profile)
                             .id(Section.overview)
                         GallerySection(profile: profile)
@@ -266,34 +266,6 @@ struct StartAdoptionButton: View {
         .buttonStyle(.plain)
         .disabled(isStarted)
         .sensoryFeedback(.success, trigger: isStarted)
-    }
-}
-
-/// Tarjeta de sección del perfil.
-struct DetailCard<Content: View>: View {
-    let title: LocalizedStringKey
-    var subtitle: Text?
-    var tint: Color = DetailPalette.surface
-    @ViewBuilder var content: Content
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: 18) {
-            VStack(alignment: .leading, spacing: 4) {
-                Text(title)
-                    .font(.title2.weight(.bold))
-                if let subtitle {
-                    subtitle
-                        .font(.subheadline)
-                        .foregroundStyle(DetailPalette.secondaryText)
-                }
-            }
-            content
-        }
-        .foregroundStyle(.primary)
-        .padding(20)
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .background(tint)
-        .cardStyle(cornerRadius: 28)
     }
 }
 
