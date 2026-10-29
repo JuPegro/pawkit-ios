@@ -4,12 +4,19 @@ import SwiftUI
 struct PawkitApp: App {
     @State private var petStore = PetStore()
     @State private var cartStore = CartStore()
+    @State private var showsSplash = true
 
     var body: some Scene {
         WindowGroup {
-            RootView()
-                .environment(petStore)
-                .environment(cartStore)
+            ZStack {
+                RootView()
+                    .environment(petStore)
+                    .environment(cartStore)
+
+                if showsSplash {
+                    SplashView { showsSplash = false }
+                }
+            }
         }
     }
 }
