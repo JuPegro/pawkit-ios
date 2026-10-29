@@ -2,14 +2,23 @@ import SwiftUI
 
 extension View {
     /// Liquid Glass en iOS 26+, material translúcido en versiones anteriores.
+    /// Con `id` y `namespace`, dentro de un `GlassGroup`, el vidrio se transforma entre piezas
+    /// al aparecer o desaparecer (en iOS 26).
     @ViewBuilder
-    func glassBackground<S: Shape>(in shape: S, tint: Color? = nil) -> some View {
+    func glassBackground<S: Shape>(
+        in shape: S,
+        tint: Color? = nil,
+        id: String? = nil,
+        namespace: Namespace.ID? = nil
+    ) -> some View {
         if #available(iOS 26.0, *) {
             // Sin `.interactive()`: deforma el vidrio al tocar y la barra parece moverse.
-            if let tint {
-                glassEffect(.regular.tint(tint), in: shape)
+            let glass: Glass = tint.map { .regular.tint($0) } ?? .regular
+            if let id, let namespace {
+                glassEffect(glass, in: shape)
+                    .glassEffectID(id, in: namespace)
             } else {
-                glassEffect(.regular, in: shape)
+                glassEffect(glass, in: shape)
             }
         } else {
             if let tint {

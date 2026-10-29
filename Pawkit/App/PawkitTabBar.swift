@@ -53,39 +53,33 @@ struct PawkitTabBar: View {
     private static let itemSize: CGFloat = 44
     private static let itemSpacing: CGFloat = 4
     private static let capsulePadding: CGFloat = 4
-    private static let cartTrailingPadding: CGFloat = 16
+    private static let cartGap: CGFloat = 10
 
     static let height = itemSize + capsulePadding * 2
 
-    private static var capsuleWidth: CGFloat {
-        let count = CGFloat(AppTab.barTabs.count)
-        return count * itemSize + (count - 1) * itemSpacing + capsulePadding * 2
-    }
+    /// Desplazamiento del carrito desde el borde derecho de la cápsula hasta su lugar.
+    private static let cartTravel = height + cartGap
 
     @Binding var selection: AppTab
     let cartCount: Int
     @Namespace private var indicator
+    @Namespace private var glass
 
     var body: some View {
-        GeometryReader { proxy in
-            // Distancia desde el borde derecho de la cápsula hasta la posición final del carrito.
-            let cartTravel = proxy.size.width / 2 - Self.cartTrailingPadding - Self.capsuleWidth / 2
-
-            GlassGroup(spacing: 16) {
-                // La cápsula siempre queda centrada; el carrito sale de debajo de ella hacia la derecha.
-                ZStack(alignment: .trailing) {
+        GlassGroup(spacing: 20) {
+            // La cápsula siempre queda centrada; el carrito brota de su borde derecho.
+            tabsCapsule
+                .overlay(alignment: .trailing) {
                     if cartCount > 0 {
                         cartButton
-                            .padding(.trailing, Self.cartTrailingPadding)
-                            .transition(.emerge(fromX: -cartTravel))
+                            .offset(x: Self.cartTravel)
+                            .transition(.emerge(fromX: -Self.cartTravel))
                     }
-                    tabsCapsule
-                        .frame(maxWidth: .infinity)
                 }
-            }
-            .animation(.spring(duration: 0.5, bounce: 0.3), value: cartCount > 0)
         }
+        .frame(maxWidth: .infinity)
         .frame(height: Self.height)
+        .animation(.spring(duration: 0.55, bounce: 0.3), value: cartCount > 0)
         .sensoryFeedback(.selection, trigger: selection)
     }
 
@@ -114,7 +108,7 @@ struct PawkitTabBar: View {
             }
         }
         .padding(Self.capsulePadding)
-        .glassBackground(in: Capsule())
+        .glassBackground(in: Capsule(), id: "tabs", namespace: glass)
     }
 
     private var cartButton: some View {
@@ -136,7 +130,7 @@ struct PawkitTabBar: View {
                 .contentShape(Circle())
         }
         .buttonStyle(.plain)
-        .glassBackground(in: Circle(), tint: Theme.green)
+        .glassBackground(in: Circle(), tint: Theme.green, id: "cart", namespace: glass)
         .accessibilityLabel("Carrito, \(cartCount) productos")
     }
 }
