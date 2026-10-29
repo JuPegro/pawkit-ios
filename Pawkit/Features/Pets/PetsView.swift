@@ -48,9 +48,18 @@ struct PetsView: View {
                 .padding(.horizontal, 16)
                 .padding(.bottom, 6)
                 .background {
-                    EdgeFade(edge: .top, color: Color(.systemGroupedBackground))
-                        .padding(.bottom, -32)
-                        .ignoresSafeArea(edges: .top)
+                    // Sólido detrás del encabezado (no se ve lo que ya pasó) y una franja corta
+                    // de degradado debajo para que la siguiente tarjeta entre suave.
+                    VStack(spacing: 0) {
+                        Color(.systemGroupedBackground)
+                        LinearGradient(colors: [Color(.systemGroupedBackground),
+                                                Color(.systemGroupedBackground).opacity(0)],
+                                       startPoint: .top, endPoint: .bottom)
+                            .frame(height: 12)
+                    }
+                    .padding(.bottom, -12)
+                    .ignoresSafeArea(edges: .top)
+                    .allowsHitTesting(false)
                 }
             }
             .reservesTabBarSpace()
