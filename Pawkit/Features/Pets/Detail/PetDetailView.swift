@@ -1,17 +1,21 @@
 import SwiftUI
 
-/// Colores del perfil: fondo casi negro y tarjetas con tonos tomados de las fotos.
+/// Colores del perfil: fondo claro y tarjetas con tonos suaves tomados de las fotos.
 enum DetailPalette {
-    static let background = Color(red: 0.06, green: 0.07, blue: 0.055)
-    static let olive = Color(red: 0.22, green: 0.27, blue: 0.20)
-    static let bark = Color(red: 0.26, green: 0.19, blue: 0.14)
-    static let pine = Color(red: 0.13, green: 0.19, blue: 0.18)
-    static let surface = Color.white.opacity(0.06)
-    static let gold = Color(red: 0.90, green: 0.66, blue: 0.36)
-    static let positive = Color(red: 0.50, green: 0.82, blue: 0.55)
-    static let warning = Color(red: 0.97, green: 0.76, blue: 0.35)
-    static let negative = Color(red: 0.96, green: 0.48, blue: 0.42)
-    static let secondaryText = Color.white.opacity(0.62)
+    static let background = Color(.systemGroupedBackground)
+    static let olive = Color(red: 0.93, green: 0.95, blue: 0.91)
+    static let bark = Color(red: 0.98, green: 0.95, blue: 0.91)
+    static let pine = Color(red: 0.92, green: 0.96, blue: 0.95)
+    static let surface = Color(.systemBackground)
+    static let gold = Color(red: 0.80, green: 0.52, blue: 0.20)
+    static let positive = Theme.green
+    static let warning = Color(red: 0.76, green: 0.52, blue: 0.04)
+    static let negative = Color(red: 0.84, green: 0.27, blue: 0.22)
+    static let secondaryText = Color.secondary
+    /// Relleno de los recuadros dentro de una tarjeta.
+    static let fill = Color.black.opacity(0.045)
+    /// Líneas divisorias y partes vacías.
+    static let hairline = Color.black.opacity(0.08)
 }
 
 /// Perfil de adopción: todo lo que hay que saber de la mascota antes de adoptarla.
@@ -71,20 +75,10 @@ struct PetDetailView: View {
                 .padding(.bottom, 24)
             }
             .scrollIndicators(.hidden)
-            .ignoresSafeArea(edges: .top)
             .background(DetailPalette.background.ignoresSafeArea())
-            .overlay(alignment: .top) {
-                // Lo que pasa por debajo de la hora y los botones se funde con el fondo.
-                EdgeFade(edge: .top, color: DetailPalette.background)
-                    .frame(height: 70)
-                    .ignoresSafeArea(edges: .top)
-            }
             .reservesTabBarSpace()
         }
-        .preference(key: TabBarFadeColorKey.self, value: isTabActive ? DetailPalette.background : nil)
-        .environment(\.colorScheme, .dark)
-        .toolbarBackground(.hidden, for: .navigationBar)
-        .toolbarColorScheme(.dark, for: .navigationBar)
+
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
@@ -92,7 +86,7 @@ struct PetDetailView: View {
                     withAnimation(.snappy) { isSaved.toggle() }
                 } label: {
                     IconlyImage(.heart, style: isSaved ? .bold : .light, size: 22)
-                        .foregroundStyle(isSaved ? .pink : .white)
+                        .foregroundStyle(isSaved ? .pink : .primary)
                 }
                 .accessibilityLabel(Text(isSaved ? "Saved" : "Save"))
                 .sensoryFeedback(.selection, trigger: isSaved)
@@ -102,49 +96,50 @@ struct PetDetailView: View {
 
     // MARK: - Hero
 
+    /// Encabezado compacto: el video ya se vio en el feed, aquí va como miniatura junto al nombre.
     private var hero: some View {
-        ZStack(alignment: .bottom) {
-            Group {
-                if let coverVideo {
-                    LoopingVideoView(resource: coverVideo,
-                                     isPlaying: heroOnScreen && isTabActive && scenePhase == .active)
-                } else if let photo = profile.photos.first {
-                    Image(photo).resizable().scaledToFill()
+        VStack(alignment: .leading, spacing: 18) {
+            HStack(alignment: .bottom, spacing: 16) {
+                Group {
+                    if let coverVideo {
+                        LoopingVideoView(resource: coverVideo,
+                                         isPlaying: heroOnScreen && isTabActive && scenePhase == .active)
+                    } else if let photo = profile.photos.first {
+                        Image(photo).resizable().scaledToFill()
+                    }
                 }
-            }
-            .frame(height: 580)
-            .frame(maxWidth: .infinity)
-            .clipped()
-            .tracksOnScreen($heroOnScreen, threshold: 0.2)
+                .frame(width: 124, height: 168)
+                .clipped()
+                .cardStyle(cornerRadius: 22)
+                .tracksOnScreen($heroOnScreen, threshold: 0.2)
 
-            LinearGradient(stops: [
-                .init(color: .black.opacity(0.45), location: 0),
-                .init(color: .clear, location: 0.25),
-                .init(color: DetailPalette.background.opacity(0.7), location: 0.7),
-                .init(color: DetailPalette.background, location: 1),
-            ], startPoint: .top, endPoint: .bottom)
-
-            VStack(spacing: 10) {
-                Text(verbatim: pet.name)
-                    .font(.system(size: 76, weight: .black, design: .rounded))
-                    .tracking(-2)
-                Text("\(Text(pet.breed)) · \(Text("\(pet.ageInYears) years")) · \(Text(pet.sex.title))")
-                    .font(.headline)
-                HStack(spacing: 6) {
-                    IconlyImage(.location, style: .bold, size: 14)
-                    Text(verbatim: pet.location)
-                    Text(verbatim: "·")
+                VStack(alignment: .leading, spacing: 6) {
+                    Text(verbatim: pet.name)
+                        .font(.system(size: 48, weight: .black, design: .rounded))
+                        .tracking(-1)
+                    Text("\(Text(pet.breed)) · \(Text("\(pet.ageInYears) years")) · \(Text(pet.sex.title))")
+                        .font(.subheadline.weight(.semibold))
+                    HStack(spacing: 4) {
+                        IconlyImage(.location, style: .bold, size: 13)
+                            .foregroundStyle(Theme.green)
+                        Text(verbatim: pet.location)
+                    }
+                    .font(.subheadline)
+                    .foregroundStyle(DetailPalette.secondaryText)
                     Text("\(daysAtShelter) days at the shelter")
+                        .font(.caption.weight(.semibold))
+                        .foregroundStyle(DetailPalette.gold)
+                        .padding(.horizontal, 8)
+                        .padding(.vertical, 4)
+                        .background(DetailPalette.gold.opacity(0.12), in: Capsule())
                 }
-                .font(.subheadline)
-                .foregroundStyle(DetailPalette.secondaryText)
-
-                StartAdoptionButton(isStarted: $applicationStarted)
-                    .padding(.top, 8)
+                .padding(.bottom, 4)
             }
-            .foregroundStyle(.white)
-            .padding(.bottom, 28)
+
+            StartAdoptionButton(isStarted: $applicationStarted, fullWidth: true)
         }
+        .padding(.horizontal, 16)
+        .padding(.top, 8)
     }
 
     private func sectionChips(_ proxy: ScrollViewProxy) -> some View {
@@ -156,11 +151,11 @@ struct PetDetailView: View {
                     } label: {
                         Text(section.title)
                             .font(.subheadline.weight(.semibold))
-                            .foregroundStyle(.white)
+                            .foregroundStyle(.primary)
                             .padding(.horizontal, 16)
                             .padding(.vertical, 10)
-                            .background(DetailPalette.surface, in: Capsule())
-                            .overlay(Capsule().strokeBorder(.white.opacity(0.12)))
+                            .background(DetailPalette.surface)
+                            .cardStyle(in: Capsule())
                     }
                     .buttonStyle(.plain)
                 }
@@ -187,11 +182,11 @@ struct StartAdoptionButton: View {
                 Text(isStarted ? "Application started" : "Start adoption")
             }
             .font(.headline)
-            .foregroundStyle(isStarted ? .white : .black)
+            .foregroundStyle(.white)
             .padding(.horizontal, 26)
             .frame(maxWidth: fullWidth ? .infinity : nil)
             .frame(height: 50)
-            .background(isStarted ? Theme.green : .white, in: Capsule())
+            .background(isStarted ? Theme.greenDark : Theme.green, in: Capsule())
         }
         .buttonStyle(.plain)
         .disabled(isStarted)
@@ -219,11 +214,11 @@ struct DetailCard<Content: View>: View {
             }
             content
         }
-        .foregroundStyle(.white)
+        .foregroundStyle(.primary)
         .padding(20)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(tint, in: RoundedRectangle(cornerRadius: 28, style: .continuous))
-        .overlay(RoundedRectangle(cornerRadius: 28, style: .continuous).strokeBorder(.white.opacity(0.06)))
+        .background(tint)
+        .cardStyle(cornerRadius: 28)
     }
 }
 

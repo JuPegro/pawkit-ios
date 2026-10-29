@@ -33,16 +33,6 @@ extension EnvironmentValues {
     @Entry var isTabActive: Bool = true
 }
 
-/// Color del desvanecido detrás de la barra que pide la pantalla visible (por ejemplo, una
-/// pantalla oscura); sin valor se usa el fondo del sistema.
-struct TabBarFadeColorKey: PreferenceKey {
-    static let defaultValue: Color? = nil
-
-    static func reduce(value: inout Color?, nextValue: () -> Color?) {
-        value = value ?? nextValue()
-    }
-}
-
 extension View {
     /// Reserva el espacio de la barra flotante. Se aplica dentro del NavigationStack,
     /// sobre el ScrollView o List, porque el NavigationStack no propaga insets externos.

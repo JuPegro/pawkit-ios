@@ -33,7 +33,7 @@ struct OverviewSection: View {
                 stat("Color", Text(profile.color))
             }
 
-            Divider().overlay(.white.opacity(0.12))
+            Divider().overlay(DetailPalette.hairline)
 
             HStack {
                 VStack(alignment: .leading, spacing: 4) {
@@ -162,7 +162,7 @@ struct HealthSection: View {
                         status(of: vaccine)
                     }
                     if vaccine.id != profile.vaccines.last?.id {
-                        Divider().overlay(.white.opacity(0.08))
+                        Divider().overlay(DetailPalette.fill)
                     }
                 }
             }
@@ -185,7 +185,7 @@ struct HealthSection: View {
                         }
                         .frame(maxWidth: .infinity, alignment: .leading)
                         .padding(12)
-                        .background(.white.opacity(0.05), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+                        .background(DetailPalette.fill, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
                         .accessibilityElement(children: .combine)
                     }
                 }
@@ -236,7 +236,7 @@ struct HealthSection: View {
         }
         .padding(.horizontal, 10)
         .padding(.vertical, 7)
-        .background(.white.opacity(0.06), in: Capsule())
+        .background(DetailPalette.fill, in: Capsule())
     }
 }
 
@@ -293,7 +293,7 @@ struct WeightSection: View {
             }
             .chartYAxis {
                 AxisMarks(position: .leading, values: [27, 30, 33]) {
-                    AxisGridLine().foregroundStyle(.white.opacity(0.08))
+                    AxisGridLine().foregroundStyle(DetailPalette.fill)
                     AxisValueLabel().foregroundStyle(DetailPalette.secondaryText)
                 }
             }
@@ -329,7 +329,7 @@ struct PersonalitySection: View {
                         HStack(spacing: 4) {
                             ForEach(1...5, id: \.self) { level in
                                 Capsule()
-                                    .fill(level <= trait.level ? DetailPalette.gold : .white.opacity(0.12))
+                                    .fill(level <= trait.level ? DetailPalette.gold : DetailPalette.hairline)
                                     .frame(width: 26, height: 8)
                             }
                         }
@@ -348,7 +348,7 @@ struct PersonalitySection: View {
                             .font(.caption.weight(.semibold))
                             .padding(.horizontal, 10)
                             .padding(.vertical, 7)
-                            .background(.white.opacity(0.08), in: Capsule())
+                            .background(DetailPalette.fill, in: Capsule())
                     }
                 }
             }
@@ -387,7 +387,7 @@ struct PersonalitySection: View {
         }
         .frame(maxWidth: .infinity, minHeight: 72, alignment: .topLeading)
         .padding(12)
-        .background(.white.opacity(0.05), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+        .background(DetailPalette.fill, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
         .accessibilityElement(children: .combine)
     }
 }
@@ -418,7 +418,7 @@ struct CareSection: View {
                 }
             }
 
-            Divider().overlay(.white.opacity(0.12))
+            Divider().overlay(DetailPalette.hairline)
 
             HStack(alignment: .center, spacing: 20) {
                 Chart(profile.monthlyCosts) { cost in
@@ -487,11 +487,11 @@ struct AdoptionSection: View {
                         }
                         .padding(.horizontal, 10)
                         .padding(.vertical, 7)
-                        .background(.white.opacity(0.08), in: Capsule())
+                        .background(DetailPalette.fill, in: Capsule())
                     }
                 }
 
-                Divider().overlay(.white.opacity(0.12))
+                Divider().overlay(DetailPalette.hairline)
 
                 VStack(alignment: .leading, spacing: 0) {
                     ForEach(Array(profile.steps.enumerated()), id: \.element.id) { index, step in
@@ -499,12 +499,12 @@ struct AdoptionSection: View {
                             VStack(spacing: 0) {
                                 Text(verbatim: "\(index + 1)")
                                     .font(.caption.weight(.bold))
-                                    .foregroundStyle(.black)
+                                    .foregroundStyle(index == 0 ? .white : .primary)
                                     .frame(width: 26, height: 26)
-                                    .background(index == 0 ? DetailPalette.gold : .white.opacity(0.85), in: Circle())
+                                    .background(index == 0 ? DetailPalette.gold : DetailPalette.hairline, in: Circle())
                                 if index < profile.steps.count - 1 {
                                     Rectangle()
-                                        .fill(.white.opacity(0.15))
+                                        .fill(DetailPalette.hairline)
                                         .frame(width: 2)
                                         .frame(maxHeight: .infinity)
                                 }
@@ -521,7 +521,7 @@ struct AdoptionSection: View {
                     }
                 }
 
-                Divider().overlay(.white.opacity(0.12))
+                Divider().overlay(DetailPalette.hairline)
 
                 VStack(alignment: .leading, spacing: 10) {
                     DetailLabel("You'll need")
@@ -563,11 +563,11 @@ struct AdoptionSection: View {
         Link(destination: url) {
             Label(title, systemImage: icon)
                 .font(.subheadline.weight(.semibold))
-                .foregroundStyle(.white)
+                .foregroundStyle(.primary)
                 .frame(maxWidth: .infinity)
                 .frame(height: 44)
-                .background(.white.opacity(0.08), in: Capsule())
-                .overlay(Capsule().strokeBorder(.white.opacity(0.12)))
+                .background(DetailPalette.fill, in: Capsule())
+                .overlay(Capsule().strokeBorder(DetailPalette.hairline))
         }
     }
 }
