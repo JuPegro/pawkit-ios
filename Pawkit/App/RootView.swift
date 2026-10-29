@@ -5,17 +5,27 @@ struct RootView: View {
     @State private var selection: AppTab = .home
 
     var body: some View {
-        // Todas las pestañas quedan vivas para conservar su estado al cambiar.
-        ZStack(alignment: .bottom) {
-            ForEach(AppTab.allCases, id: \.self) { tab in
-                let isSelected = tab == selection
-                content(for: tab)
-                    .opacity(isSelected ? 1 : 0)
-                    .allowsHitTesting(isSelected)
-                    .accessibilityHidden(!isSelected)
-            }
+        GeometryReader { proxy in
+            // Con indicador de inicio la barra baja hasta quedar justo encima de él;
+            // sin indicador se separa un poco del borde.
+            let drop: CGFloat = proxy.safeAreaInsets.bottom > 0 ? proxy.safeAreaInsets.bottom - 14 : -10
 
-            PawkitTabBar(selection: $selection, cartCount: cart.itemCount)
+            // Todas las pestañas quedan vivas para conservar su estado al cambiar.
+            ZStack(alignment: .bottom) {
+                ForEach(AppTab.allCases, id: \.self) { tab in
+                    let isSelected = tab == selection
+                    content(for: tab)
+                        .opacity(isSelected ? 1 : 0)
+                        // El cambio de pestaña es instantáneo; solo la barra anima su indicador.
+                        .animation(nil, value: selection)
+                        .allowsHitTesting(isSelected)
+                        .accessibilityHidden(!isSelected)
+                }
+                .environment(\.tabBarReservedSpace, PawkitTabBar.height - drop + 8)
+
+                PawkitTabBar(selection: $selection, cartCount: cart.itemCount)
+                    .offset(y: drop)
+            }
         }
     }
 

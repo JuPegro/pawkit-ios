@@ -26,53 +26,83 @@ enum AppTab: Hashable, CaseIterable {
     }
 }
 
+extension EnvironmentValues {
+    /// Alto que el contenido debe dejar libre abajo para no quedar tapado por la barra.
+    @Entry var tabBarReservedSpace: CGFloat = PawkitTabBar.height
+}
+
 extension View {
     /// Reserva el espacio de la barra flotante. Se aplica dentro del NavigationStack,
     /// sobre el ScrollView o List, porque el NavigationStack no propaga insets externos.
     func reservesTabBarSpace() -> some View {
-        safeAreaInset(edge: .bottom, spacing: 0) {
-            Color.clear.frame(height: PawkitTabBar.height)
+        modifier(TabBarSpace())
+    }
+}
+
+private struct TabBarSpace: ViewModifier {
+    @Environment(\.tabBarReservedSpace) private var space
+
+    func body(content: Content) -> some View {
+        content.safeAreaInset(edge: .bottom, spacing: 0) {
+            Color.clear.frame(height: space)
         }
     }
 }
 
 struct PawkitTabBar: View {
-    static let height: CGFloat = 72
+    private static let itemSize: CGFloat = 44
+    private static let itemSpacing: CGFloat = 4
+    private static let capsulePadding: CGFloat = 4
+    private static let cartTrailingPadding: CGFloat = 16
+
+    static let height = itemSize + capsulePadding * 2
+
+    private static var capsuleWidth: CGFloat {
+        let count = CGFloat(AppTab.barTabs.count)
+        return count * itemSize + (count - 1) * itemSpacing + capsulePadding * 2
+    }
 
     @Binding var selection: AppTab
     let cartCount: Int
     @Namespace private var indicator
 
     var body: some View {
-        // La cápsula siempre queda centrada; el carrito entra a la derecha sin desplazarla.
-        tabsCapsule
-            .frame(maxWidth: .infinity)
-            .overlay(alignment: .trailing) {
-                if cartCount > 0 {
-                    cartButton
-                        .padding(.trailing, 14)
-                        .transition(.scale(scale: 0.4).combined(with: .opacity))
+        GeometryReader { proxy in
+            // Distancia desde el borde derecho de la cápsula hasta la posición final del carrito.
+            let cartTravel = proxy.size.width / 2 - Self.cartTrailingPadding - Self.capsuleWidth / 2
+
+            GlassGroup(spacing: 16) {
+                // La cápsula siempre queda centrada; el carrito sale de debajo de ella hacia la derecha.
+                ZStack(alignment: .trailing) {
+                    if cartCount > 0 {
+                        cartButton
+                            .padding(.trailing, Self.cartTrailingPadding)
+                            .transition(.emerge(fromX: -cartTravel))
+                    }
+                    tabsCapsule
+                        .frame(maxWidth: .infinity)
                 }
             }
-            .animation(.spring(duration: 0.35, bounce: 0.3), value: cartCount > 0)
-            .sensoryFeedback(.selection, trigger: selection)
-            .padding(.bottom, 4)
+            .animation(.spring(duration: 0.5, bounce: 0.3), value: cartCount > 0)
+        }
+        .frame(height: Self.height)
+        .sensoryFeedback(.selection, trigger: selection)
     }
 
     private var tabsCapsule: some View {
-        HStack(spacing: 4) {
+        HStack(spacing: Self.itemSpacing) {
             ForEach(AppTab.barTabs, id: \.self) { tab in
                 Button {
                     withAnimation(.snappy) { selection = tab }
                 } label: {
-                    IconlyImage(tab.icon, style: selection == tab ? .bold : .light)
+                    IconlyImage(tab.icon, style: .bold, size: 22)
                         .foregroundStyle(selection == tab ? Theme.green : .primary)
-                        .frame(width: 54, height: 54)
+                        .frame(width: Self.itemSize, height: Self.itemSize)
                         .background {
                             if selection == tab {
                                 Circle()
                                     .fill(.white)
-                                    .shadow(color: .black.opacity(0.12), radius: 6, y: 2)
+                                    .shadow(color: .black.opacity(0.12), radius: 5, y: 2)
                                     .matchedGeometryEffect(id: "indicator", in: indicator)
                             }
                         }
@@ -83,7 +113,7 @@ struct PawkitTabBar: View {
                 .accessibilityAddTraits(selection == tab ? .isSelected : [])
             }
         }
-        .padding(5)
+        .padding(Self.capsulePadding)
         .glassBackground(in: Capsule())
     }
 
@@ -91,16 +121,16 @@ struct PawkitTabBar: View {
         Button {
             withAnimation(.snappy) { selection = .cart }
         } label: {
-            IconlyImage(AppTab.cart.icon, style: .bold, size: 24)
+            IconlyImage(AppTab.cart.icon, style: .bold, size: 22)
                 .foregroundStyle(.white)
-                .frame(width: 58, height: 58)
+                .frame(width: Self.height, height: Self.height)
                 .overlay(alignment: .topTrailing) {
                     Text("\(cartCount)")
                         .font(.caption2.bold())
                         .foregroundStyle(Theme.green)
-                        .frame(minWidth: 18, minHeight: 18)
+                        .frame(minWidth: 17, minHeight: 17)
                         .background(.white, in: Capsule())
-                        .offset(x: -6, y: 6)
+                        .offset(x: -3, y: 3)
                         .contentTransition(.numericText())
                 }
                 .contentShape(Circle())
@@ -108,6 +138,29 @@ struct PawkitTabBar: View {
         .buttonStyle(.plain)
         .glassBackground(in: Circle(), tint: Theme.green)
         .accessibilityLabel("Carrito, \(cartCount) productos")
+    }
+}
+
+private struct EmergeModifier: ViewModifier {
+    let offsetX: CGFloat
+    let scale: CGFloat
+    let opacity: Double
+
+    func body(content: Content) -> some View {
+        content
+            .scaleEffect(scale)
+            .offset(x: offsetX)
+            .opacity(opacity)
+    }
+}
+
+private extension AnyTransition {
+    /// Aparece desde `fromX` (relativo a su posición final) creciendo hasta su lugar.
+    static func emerge(fromX x: CGFloat) -> AnyTransition {
+        .modifier(
+            active: EmergeModifier(offsetX: x, scale: 0.5, opacity: 0),
+            identity: EmergeModifier(offsetX: 0, scale: 1, opacity: 1)
+        )
     }
 }
 

@@ -20,3 +20,17 @@ extension View {
         }
     }
 }
+
+/// Agrupa piezas de vidrio para que en iOS 26 se fundan al acercarse.
+struct GlassGroup<Content: View>: View {
+    var spacing: CGFloat
+    @ViewBuilder var content: Content
+
+    var body: some View {
+        if #available(iOS 26.0, *) {
+            GlassEffectContainer(spacing: spacing) { content }
+        } else {
+            content
+        }
+    }
+}
