@@ -200,15 +200,11 @@ struct PetDetailView: View {
                             proxy.scrollTo(section, anchor: .top)
                         }
                     } label: {
-                        HStack(spacing: 8) {
-                            chipThumbnail(for: section)
-                            Text(section.title)
-                                .font(.subheadline.weight(.semibold))
-                        }
-                        .foregroundStyle(.primary)
-                        .padding(.leading, section == .overview ? 16 : 5)
-                        .padding(.trailing, 16)
-                        .frame(height: 44)
+                        Text(section.title)
+                            .font(.subheadline.weight(.semibold))
+                            .foregroundStyle(.primary)
+                            .padding(.horizontal, 16)
+                            .frame(height: 40)
                         .background(DetailPalette.surface)
                         .cardStyle(in: Capsule())
                     }
@@ -218,41 +214,6 @@ struct PetDetailView: View {
         }
         .contentMargins(.horizontal, 16, for: .scrollContent)
         .padding(.bottom, 4)
-    }
-
-    /// Miniatura redonda del chip: una foto de la mascota o un ícono.
-    @ViewBuilder
-    private func chipThumbnail(for section: Section) -> some View {
-        switch section {
-        case .overview:
-            EmptyView()
-        case .gallery:
-            chipPhoto(profile.photos.dropFirst().first)
-        case .personality:
-            chipPhoto(profile.photos.dropFirst(2).first)
-        case .health:
-            chipIcon(.shieldDone, tint: DetailPalette.positive)
-        case .adoption:
-            chipIcon(.heart, tint: DetailPalette.gold)
-        }
-    }
-
-    @ViewBuilder
-    private func chipPhoto(_ name: String?) -> some View {
-        if let name {
-            Image(name)
-                .resizable()
-                .scaledToFill()
-                .frame(width: 34, height: 34)
-                .clipShape(Circle())
-        }
-    }
-
-    private func chipIcon(_ icon: Iconly, tint: Color) -> some View {
-        IconlyImage(icon, style: .bold, size: 16)
-            .foregroundStyle(tint)
-            .frame(width: 34, height: 34)
-            .background(tint.opacity(0.14), in: Circle())
     }
 }
 
