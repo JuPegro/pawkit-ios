@@ -14,13 +14,13 @@ struct EdgeFade: View {
             Rectangle()
                 .fill(.ultraThinMaterial)
                 .mask(LinearGradient(stops: [
-                    .init(color: .black, location: 0),
-                    .init(color: .black, location: 0.45),
+                    .init(color: .black.opacity(0.8), location: 0),
+                    .init(color: .black.opacity(0.3), location: 0.5),
                     .init(color: .clear, location: 1),
                 ], startPoint: start, endPoint: end))
             LinearGradient(stops: [
-                .init(color: color, location: 0),
-                .init(color: color.opacity(0.8), location: 0.45),
+                .init(color: color.opacity(0.85), location: 0),
+                .init(color: color.opacity(0.4), location: 0.4),
                 .init(color: color.opacity(0), location: 1),
             ], startPoint: start, endPoint: end)
         }
