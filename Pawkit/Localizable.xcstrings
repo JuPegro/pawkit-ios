@@ -124,26 +124,6 @@
         }
       }
     },
-    "BEACH DAYS": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "DÍAS DE PLAYA"
-          }
-        }
-      }
-    },
-    "Beach = happiness 🏖️ Luna's favorite ball survived another day at sea.": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Playa = felicidad 🏖️ La pelota favorita de Luna sobrevivió otro día en el mar."
-          }
-        }
-      }
-    },
     "Bird": {
       "localizations": {
         "es": {
@@ -454,32 +434,12 @@
         }
       }
     },
-    "Is your cat up to date on vaccines? 💉 This week every check-up comes with a free deworming.": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "¿Tu gato tiene sus vacunas al día? 💉 Esta semana cada chequeo incluye desparasitación gratis."
-          }
-        }
-      }
-    },
     "Low prices": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
             "value": "Precios bajos"
-          }
-        }
-      }
-    },
-    "Luna × Playa Bávaro": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Luna × Playa Bávaro"
           }
         }
       }
@@ -654,16 +614,6 @@
         }
       }
     },
-    "Protect them all year": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Protégelos todo el año"
-          }
-        }
-      }
-    },
     "RD$100 gift": {
       "localizations": {
         "es": {
@@ -830,16 +780,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Usar"
-          }
-        }
-      }
-    },
-    "VACCINE WEEK": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "SEMANA DE VACUNAS"
           }
         }
       }

@@ -105,31 +105,5 @@ enum FeedCatalog {
             caption: "Spa day for Max 🛁🐶 Fresh cut and ready for the weekend. Book your grooming in the app!",
             products: [recommended[0], recommended[3], deals[2]]
         )),
-        .shop(FeedShop(name: "Pawkit Store", rating: 4.9, reviews: 2_100, products: deals, isFollowed: true)),
-        .shop(FeedShop(name: "VetPlus Pharmacy", rating: 4.7, reviews: 860, products: recommended)),
-        .post(FeedPost(
-            author: FeedAuthor(name: "Dr. Ana Reyes", initials: "AR", color: .blue),
-            date: ago(hours: 26),
-            slides: [
-                FeedSlide(symbol: "cat.fill", colors: [.indigo, .teal],
-                          headline: "VACCINE WEEK", subheadline: "Protect them all year"),
-                FeedSlide(symbol: "cross.case.fill", colors: [.blue, .cyan]),
-            ],
-            caption: "Is your cat up to date on vaccines? 💉 This week every check-up comes with a free deworming.",
-            products: [deals[1], recommended[0]]
-        )),
-        .post(FeedPost(
-            author: FeedAuthor(name: "Luna's Adventures", initials: "LA", color: .pink, isFollowed: true),
-            date: ago(hours: 24 * 30 * 6),
-            slides: [
-                FeedSlide(symbol: "figure.walk", colors: [.cyan, .mint],
-                          headline: "BEACH DAYS", subheadline: "Luna × Playa Bávaro"),
-                FeedSlide(symbol: "tennisball.fill", colors: [.yellow, .green]),
-                FeedSlide(symbol: "sun.max.fill", colors: [.orange, .yellow]),
-                FeedSlide(symbol: "bed.double.fill", colors: [.indigo, .purple]),
-            ],
-            caption: "Beach = happiness 🏖️ Luna's favorite ball survived another day at sea.",
-            products: [deals[2], deals[3], recommended[1]]
-        )),
     ]
 }
