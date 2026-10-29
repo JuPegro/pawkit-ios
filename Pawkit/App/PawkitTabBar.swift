@@ -5,7 +5,7 @@ enum AppTab: Hashable, CaseIterable {
 
     static let barTabs: [AppTab] = [.home, .pets, .appointments, .profile]
 
-    var title: String {
+    var title: LocalizedStringResource {
         switch self {
         case .home: "Inicio"
         case .pets: "Mascotas"
@@ -113,7 +113,7 @@ struct PawkitTabBar: View {
                         .contentShape(Circle())
                 }
                 .buttonStyle(.plain)
-                .accessibilityLabel(tab.title)
+                .accessibilityLabel(Text(tab.title))
                 .accessibilityAddTraits(selection == tab ? .isSelected : [])
             }
         }
@@ -129,7 +129,7 @@ struct PawkitTabBar: View {
                 .foregroundStyle(.white)
                 .overlay {
                     // Centrado sobre la canasta del ícono, no sobre el ícono completo.
-                    Text(cartCount > 99 ? "99+" : "\(cartCount)")
+                    Text(verbatim: cartCount > 99 ? "99+" : "\(cartCount)")
                         .font(.system(size: 10, weight: .heavy, design: .rounded))
                         .foregroundStyle(Theme.green)
                         .minimumScaleFactor(0.6)

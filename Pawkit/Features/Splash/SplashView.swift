@@ -65,7 +65,7 @@ struct SplashView: View {
         .opacity(fadedOut ? 0 : 1)
         .allowsHitTesting(!revealing)
         .accessibilityElement()
-        .accessibilityLabel("Pawkit")
+        .accessibilityLabel(Text(verbatim: "Pawkit"))
         .task { await run() }
     }
 

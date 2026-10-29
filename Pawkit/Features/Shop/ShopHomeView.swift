@@ -44,14 +44,14 @@ private struct ShopHeader: View {
             HStack(spacing: 10) {
                 HStack(spacing: 6) {
                     IconlyImage(.paw, style: .bold, size: 28)
-                    Text("Pawkit").font(.title2.weight(.heavy))
+                    Text(verbatim: "Pawkit").font(.title2.weight(.heavy))
                 }
                 .foregroundStyle(.white)
                 Spacer()
                 HStack(spacing: 4) {
                     IconlyImage(.location, style: .bold, size: 16)
                         .foregroundStyle(Theme.green)
-                    Text("Santo Domingo")
+                    Text(verbatim: "Santo Domingo")
                 }
                 .font(.caption.weight(.semibold))
                 .padding(.horizontal, 10)
@@ -61,7 +61,7 @@ private struct ShopHeader: View {
                 IconlyImage(.notification, size: 26)
                     .foregroundStyle(.white)
                     .overlay(alignment: .topTrailing) {
-                        Text("3")
+                        Text(verbatim: "3")
                             .font(.caption2.bold())
                             .foregroundStyle(Theme.green)
                             .padding(4)
@@ -92,7 +92,7 @@ private struct ShopHeader: View {
                 HStack(spacing: 22) {
                     ForEach(ShopCategory.allCases) { category in
                         Button { selectedCategory = category } label: {
-                            Text(category.rawValue)
+                            Text(category.title)
                                 .font(.headline)
                                 .foregroundStyle(category == .sale ? Theme.highlight : .white)
                                 .padding(.bottom, 8)
@@ -132,7 +132,7 @@ private struct PromoBanner: View {
                     Text("HASTA")
                         .font(.caption.weight(.heavy))
                     .foregroundStyle(.white)
-                    Text("50%")
+                    Text(verbatim: "50%")
                         .foregroundStyle(Theme.highlight)
                     Text("OFF")
                         .foregroundStyle(.white)
@@ -149,7 +149,7 @@ private struct PromoBanner: View {
                 Button {
                     withAnimation(.snappy) { claimed = true }
                 } label: {
-                    Text(claimed ? "¡Cupones reclamados!" : "Reclamar todos: \(total.pesos)")
+                    (claimed ? Text("¡Cupones reclamados!") : Text("Reclamar todos: \(total.pesos)"))
                         .font(.headline)
                         .foregroundStyle(.white)
                         .frame(maxWidth: .infinity)
@@ -228,7 +228,7 @@ private struct SavingsStrip: View {
         .padding(.horizontal)
     }
 
-    private func item(icon: Iconly, title: String, subtitle: String) -> some View {
+    private func item(icon: Iconly, title: LocalizedStringKey, subtitle: LocalizedStringKey) -> some View {
         HStack(spacing: 10) {
             IconlyImage(icon, style: .bold, size: 26)
                 .foregroundStyle(Theme.green)
@@ -247,11 +247,11 @@ private struct SavingsStrip: View {
 
 private struct QuickActionsRow: View {
     private struct Action: Identifiable {
-        let title: String
+        let title: LocalizedStringKey
         let icon: Iconly
         let color: Color
         var badge: String?
-        var id: String { title }
+        var id: Iconly { icon }
     }
 
     private let actions = [
@@ -295,8 +295,8 @@ private struct QuickActionsRow: View {
 // MARK: - Products
 
 private struct SectionHeader: View {
-    let title: String
-    var badge: String?
+    let title: LocalizedStringKey
+    var badge: LocalizedStringKey?
 
     var body: some View {
         HStack(spacing: 8) {
@@ -321,8 +321,8 @@ private struct SectionHeader: View {
 }
 
 private struct ProductCarousel: View {
-    let title: String
-    var badge: String?
+    let title: LocalizedStringKey
+    var badge: LocalizedStringKey?
     let products: [Product]
 
     var body: some View {
@@ -339,7 +339,7 @@ private struct ProductCarousel: View {
 }
 
 private struct ProductGrid: View {
-    let title: String
+    let title: LocalizedStringKey
     let products: [Product]
 
     private let columns = [GridItem(.flexible(), spacing: 12), GridItem(.flexible(), spacing: 12)]
@@ -372,7 +372,7 @@ private struct ProductCard: View {
                 }
                 .overlay(alignment: .topLeading) {
                     if let discount = product.discountPercent {
-                        Text("-\(discount)%")
+                        Text(verbatim: "-\(discount)%")
                             .font(.caption.bold())
                             .foregroundStyle(Theme.greenDark)
                             .padding(.horizontal, 6)

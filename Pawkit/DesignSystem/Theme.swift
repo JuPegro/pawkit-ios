@@ -9,7 +9,8 @@ enum Theme {
 
 extension Decimal {
     /// Monto en pesos dominicanos sin decimales, p. ej. "RD$1,250".
+    /// Usa el formato dominicano sin importar el idioma de la app.
     var pesos: String {
-        "RD$" + formatted(.number.precision(.fractionLength(0)))
+        "RD$" + formatted(.number.precision(.fractionLength(0)).locale(Locale(identifier: "es_DO")))
     }
 }

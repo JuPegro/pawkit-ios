@@ -18,7 +18,7 @@ struct AddPetView: View {
             Form {
                 TextField("Nombre", text: $name)
                 Picker("Especie", selection: $species) {
-                    ForEach(Species.allCases) { Text($0.rawValue).tag($0) }
+                    ForEach(Species.allCases) { Text($0.title).tag($0) }
                 }
                 TextField("Raza", text: $breed)
                 DatePicker("Nacimiento", selection: $birthDate, in: ...Date.now, displayedComponents: .date)

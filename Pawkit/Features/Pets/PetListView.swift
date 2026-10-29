@@ -45,7 +45,7 @@ private struct PetRow: View {
                 .frame(width: 40)
             VStack(alignment: .leading) {
                 Text(pet.name).font(.headline)
-                Text("\(pet.breed) · \(pet.age()) años")
+                Text("\(pet.breed) · \(Text("\(pet.age()) años"))")
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
             }

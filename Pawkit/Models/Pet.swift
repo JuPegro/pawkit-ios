@@ -1,12 +1,18 @@
 import Foundation
 
 enum Species: String, CaseIterable, Identifiable, Codable {
-    case dog = "Perro"
-    case cat = "Gato"
-    case bird = "Ave"
-    case other = "Otro"
+    case dog, cat, bird, other
 
     var id: String { rawValue }
+
+    var title: LocalizedStringResource {
+        switch self {
+        case .dog: "Perro"
+        case .cat: "Gato"
+        case .bird: "Ave"
+        case .other: "Otro"
+        }
+    }
 
     var symbol: String {
         switch self {

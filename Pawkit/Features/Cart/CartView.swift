@@ -21,7 +21,7 @@ struct CartView: View {
                                     .frame(width: 36)
                                 VStack(alignment: .leading) {
                                     Text(line.product.name).lineLimit(1)
-                                    Text("\(line.quantity) × \(line.product.price.pesos)")
+                                    Text(verbatim: "\(line.quantity) × \(line.product.price.pesos)")
                                         .font(.caption)
                                         .foregroundStyle(.secondary)
                                 }
