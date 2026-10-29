@@ -53,6 +53,37 @@ enum FeedItem: Identifiable {
     }
 }
 
+/// Lo que ocupa una pantalla del feed: una tarjeta grande o dos medianas.
+enum FeedPage: Identifiable {
+    case single(FeedItem)
+    case pair(FeedShop, FeedShop)
+
+    var id: UUID {
+        switch self {
+        case .single(let item): item.id
+        case .pair(let first, _): first.id
+        }
+    }
+
+    /// Agrupa tiendas consecutivas de dos en dos; el resto va de a una por página.
+    static func paginate(_ items: [FeedItem]) -> [FeedPage] {
+        var pages: [FeedPage] = []
+        var index = items.startIndex
+        while index < items.endIndex {
+            if case .shop(let first) = items[index],
+               index + 1 < items.endIndex,
+               case .shop(let second) = items[index + 1] {
+                pages.append(.pair(first, second))
+                index += 2
+            } else {
+                pages.append(.single(items[index]))
+                index += 1
+            }
+        }
+        return pages
+    }
+}
+
 enum FeedCatalog {
     private static func ago(hours: Double) -> Date {
         .now.addingTimeInterval(-hours * 3_600)

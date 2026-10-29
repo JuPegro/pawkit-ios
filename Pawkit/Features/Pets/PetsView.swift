@@ -154,21 +154,25 @@ struct PetsView: View {
             )
             .padding(.top, 40)
         } else {
+            // Cada página ocupa el alto visible: una tarjeta grande o dos medianas.
+            // El snapping va por página, así las dos medianas entran y salen juntas.
             LazyVStack(spacing: Self.cardSpacing) {
-                ForEach(items) { item in
-                    switch item {
-                    case .post(let post):
-                        // Completa: ocupa todo el alto visible del feed.
-                        FeedPostCard(post: post)
-                            .containerRelativeFrame(.vertical) { length, _ in
-                                length - Self.feedTopMargin
+                ForEach(FeedPage.paginate(items)) { page in
+                    Group {
+                        switch page {
+                        case .single(.post(let post)):
+                            FeedPostCard(post: post)
+                        case .single(.shop(let shop)):
+                            FeedShopCard(shop: shop)
+                        case .pair(let first, let second):
+                            VStack(spacing: Self.cardSpacing) {
+                                FeedShopCard(shop: first)
+                                FeedShopCard(shop: second)
                             }
-                    case .shop(let shop):
-                        // Mediana: caben dos en la misma vista.
-                        FeedShopCard(shop: shop)
-                            .containerRelativeFrame(.vertical) { length, _ in
-                                (length - Self.feedTopMargin - Self.cardSpacing) / 2
-                            }
+                        }
+                    }
+                    .containerRelativeFrame(.vertical) { length, _ in
+                        length - Self.feedTopMargin
                     }
                 }
             }
