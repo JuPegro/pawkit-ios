@@ -60,7 +60,7 @@ struct FeedPostCard: View {
             }
         }
         .tabViewStyle(.page(indexDisplayMode: .never))
-        .frame(height: 360)
+        .frame(minHeight: 240, maxHeight: .infinity)
         .overlay(alignment: .bottom) {
             VStack(alignment: .leading, spacing: 12) {
                 if post.slides.count > 1 {

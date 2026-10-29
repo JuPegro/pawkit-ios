@@ -6,12 +6,12 @@ struct FeedShopCard: View {
     @State private var savedProducts: Set<UUID> = []
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 18) {
+        VStack(alignment: .leading, spacing: 12) {
             HStack(spacing: 12) {
                 Text(verbatim: String(shop.name.prefix(1)))
-                    .font(.title2.weight(.bold))
+                    .font(.headline.weight(.bold))
                     .foregroundStyle(.white)
-                    .frame(width: 48, height: 48)
+                    .frame(width: 40, height: 40)
                     .background(Theme.green.gradient, in: Circle())
                 VStack(alignment: .leading, spacing: 2) {
                     Text(verbatim: shop.name)
@@ -38,17 +38,20 @@ struct FeedShopCard: View {
             }
             .contentMargins(.horizontal, 16, for: .scrollContent)
 
+            Spacer(minLength: 0)
+
             HStack {
                 Text("Shop all")
-                    .font(.title2.bold())
+                    .font(.title3.bold())
                 Spacer()
-                IconlyImage(.arrowRight, size: 22)
-                    .frame(width: 44, height: 44)
+                IconlyImage(.arrowRight, size: 18)
+                    .frame(width: 36, height: 36)
                     .background(Color(.secondarySystemFill), in: Circle())
             }
             .padding(.horizontal, 16)
         }
-        .padding(.vertical, 16)
+        .padding(.vertical, 14)
+        .frame(maxHeight: .infinity, alignment: .top)
         .background(Color(.systemBackground))
         .cardStyle(cornerRadius: 28)
     }
@@ -57,10 +60,10 @@ struct FeedShopCard: View {
         let isSaved = savedProducts.contains(product.id)
         return RoundedRectangle(cornerRadius: 22, style: .continuous)
             .fill(product.tint.opacity(0.12))
-            .frame(width: 160, height: 160)
+            .frame(width: 132, height: 132)
             .overlay {
                 Image(systemName: product.symbol)
-                    .font(.system(size: 56))
+                    .font(.system(size: 46))
                     .foregroundStyle(product.tint)
             }
             .overlay(alignment: .topLeading) {
@@ -78,13 +81,13 @@ struct FeedShopCard: View {
                         if isSaved { savedProducts.remove(product.id) } else { savedProducts.insert(product.id) }
                     }
                 } label: {
-                    IconlyImage(.heart, style: isSaved ? .bold : .light, size: 22)
+                    IconlyImage(.heart, style: isSaved ? .bold : .light, size: 18)
                         .foregroundStyle(isSaved ? .pink : .white)
-                        .frame(width: 42, height: 42)
+                        .frame(width: 34, height: 34)
                         .background(.black.opacity(0.2), in: Circle())
                 }
                 .buttonStyle(.plain)
-                .padding(10)
+                .padding(8)
                 .accessibilityLabel(Text(isSaved ? "Saved" : "Save"))
                 .sensoryFeedback(.selection, trigger: isSaved)
             }

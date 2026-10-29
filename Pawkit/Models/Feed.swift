@@ -75,6 +75,7 @@ enum FeedCatalog {
             products: [recommended[0], recommended[3], deals[2]]
         )),
         .shop(FeedShop(name: "Pawkit Store", rating: 4.9, reviews: 2_100, products: deals, isFollowed: true)),
+        .shop(FeedShop(name: "VetPlus Pharmacy", rating: 4.7, reviews: 860, products: recommended)),
         .post(FeedPost(
             author: FeedAuthor(name: "Dr. Ana Reyes", initials: "AR", color: .blue),
             date: ago(hours: 26),
