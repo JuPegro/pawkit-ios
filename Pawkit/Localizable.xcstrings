@@ -1,12 +1,32 @@
 {
   "sourceLanguage": "en",
   "strings": {
+    "%@ adoption fee": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ de cuota de adopción"
+          }
+        }
+      }
+    },
     "%@ kg since last month": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
             "value": "%@ kg desde el mes pasado"
+          }
+        }
+      }
+    },
+    "%@ kg · within the healthy range": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ kg · dentro del rango saludable"
           }
         }
       }
@@ -57,12 +77,32 @@
         }
       }
     },
+    "%lld of %lld current": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld de %lld vigentes"
+          }
+        }
+      }
+    },
     "%lld of 5": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
             "value": "%lld de 5"
+          }
+        }
+      }
+    },
+    "%lld to watch · %@": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld para vigilar · %@"
           }
         }
       }
@@ -187,16 +227,6 @@
         }
       }
     },
-    "Adoption fee": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Cuota de adopción"
-          }
-        }
-      }
-    },
     "Affection": {
       "localizations": {
         "es": {
@@ -223,6 +253,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Que todos en casa estén de acuerdo"
+          }
+        }
+      }
+    },
+    "All clear · %@": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Todo en orden · %@"
           }
         }
       }
@@ -293,6 +333,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tener 21 años o más"
+          }
+        }
+      }
+    },
+    "Best as an only pet": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mejor como única mascota"
           }
         }
       }
@@ -383,6 +433,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Llamar"
+          }
+        }
+      }
+    },
+    "Calm and balanced": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tranquilo y equilibrado"
           }
         }
       }
@@ -857,12 +917,12 @@
         }
       }
     },
-    "Healthy %@ kg": {
+    "Healthy %@–%@ kg": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Saludable %@ kg"
+            "value": "Saludable %@–%@ kg"
           }
         }
       }
@@ -1637,6 +1697,16 @@
         }
       }
     },
+    "The fee includes": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La cuota incluye"
+          }
+        }
+      }
+    },
     "Today's deals": {
       "localizations": {
         "es": {
@@ -1773,16 +1843,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Dónde vive ahora"
-          }
-        }
-      }
-    },
-    "Within the healthy range for his size": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Dentro del rango saludable para su tamaño"
           }
         }
       }
