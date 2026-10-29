@@ -17,9 +17,6 @@
     "%@ · %@ · %@": {
       "shouldTranslate": false
     },
-    "%@ · %@ · %@ · %@": {
-      "shouldTranslate": false
-    },
     "%lld days at the shelter": {
       "localizations": {
         "en": {
@@ -340,12 +337,12 @@
         }
       }
     },
-    "At the shelter since %@": {
+    "At the shelter since": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "En el refugio desde el %@"
+            "value": "En el refugio desde"
           }
         }
       }
@@ -420,12 +417,12 @@
         }
       }
     },
-    "Born %@": {
+    "Born": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nació el %@"
+            "value": "Nació"
           }
         }
       }
@@ -1456,16 +1453,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Normal"
-          }
-        }
-      }
-    },
-    "Not neutered": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sin esterilizar"
           }
         }
       }

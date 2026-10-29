@@ -30,9 +30,13 @@ struct OverviewSection: View {
             DetailSectionHeader("At a glance")
             WhiteCard {
                 VStack(alignment: .leading, spacing: 16) {
-                    Text("\(Text(pet.sex.title)) · \(Text("\(pet.ageInYears) years")) · \(Text("Born \(profile.birthDate.shortDay)")) · \(Text(profile.isNeutered ? "Neutered" : "Not neutered"))")
-                        .font(.subheadline)
-                        .foregroundStyle(DetailPalette.secondaryText)
+                    FlowLayout(spacing: 8) {
+                        chip(Text(pet.sex.title))
+                        chip(Text("\(pet.ageInYears) years"))
+                        if profile.isNeutered {
+                            chip(Text("Neutered"), checked: true)
+                        }
+                    }
 
                     HStack(spacing: 0) {
                         InfoColumn(label: Text("Last weight · \(profile.lastCheckup.dayMonth)"),
@@ -45,20 +49,48 @@ struct OverviewSection: View {
                     .padding(14)
                     .background(DetailPalette.fill, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
 
-                    HStack(alignment: .top, spacing: 12) {
-                        InfoColumn(label: Text("Size"), value: Text(pet.size.title))
-                        InfoColumn(label: Text("Coat"), value: Text(profile.coat))
-                        InfoColumn(label: Text("Color"), value: Text(profile.color))
+                    VStack(spacing: 0) {
+                        row("Born", profile.birthDate.shortDay)
+                        Divider().overlay(DetailPalette.hairline)
+                        row("Size", Text(pet.size.title))
+                        Divider().overlay(DetailPalette.hairline)
+                        row("Coat", Text(profile.coat))
+                        Divider().overlay(DetailPalette.hairline)
+                        row("Color", Text(profile.color))
+                        Divider().overlay(DetailPalette.hairline)
+                        row("At the shelter since", profile.arrivedOn.shortDay)
                     }
-
-                    Divider().overlay(DetailPalette.hairline)
-
-                    Text("At the shelter since \(profile.arrivedOn.shortDay)")
-                        .font(.caption)
-                        .foregroundStyle(DetailPalette.secondaryText)
                 }
             }
         }
+    }
+
+    private func chip(_ text: Text, checked: Bool = false) -> some View {
+        HStack(spacing: 5) {
+            if checked {
+                Image(systemName: "checkmark")
+                    .font(.caption2.weight(.bold))
+                    .foregroundStyle(DetailPalette.positive)
+            }
+            text.font(.subheadline.weight(.medium))
+        }
+        .padding(.horizontal, 12)
+        .padding(.vertical, 7)
+        .background(DetailPalette.fill, in: Capsule())
+    }
+
+    private func row(_ label: LocalizedStringKey, _ value: Text) -> some View {
+        HStack(alignment: .firstTextBaseline) {
+            Text(label)
+                .font(.subheadline)
+                .foregroundStyle(DetailPalette.secondaryText)
+            Spacer(minLength: 16)
+            value
+                .font(.subheadline.weight(.semibold))
+                .multilineTextAlignment(.trailing)
+        }
+        .padding(.vertical, 12)
+        .accessibilityElement(children: .combine)
     }
 }
 
