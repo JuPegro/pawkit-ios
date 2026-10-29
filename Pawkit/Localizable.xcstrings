@@ -104,6 +104,26 @@
         }
       }
     },
+    "Adopt %@": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adoptar a %@"
+          }
+        }
+      }
+    },
+    "Age": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Edad"
+          }
+        }
+      }
+    },
     "Appointments": {
       "localizations": {
         "es": {
@@ -344,6 +364,16 @@
         }
       }
     },
+    "Female": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hembra"
+          }
+        }
+      }
+    },
     "Flea shampoo 500 ml": {
       "localizations": {
         "es": {
@@ -424,6 +454,16 @@
         }
       }
     },
+    "Large": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grande"
+          }
+        }
+      }
+    },
     "Low prices": {
       "localizations": {
         "es": {
@@ -434,12 +474,32 @@
         }
       }
     },
+    "Male": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Macho"
+          }
+        }
+      }
+    },
     "Max is looking for a forever home 🏡 Friendly, vaccinated and great with kids.": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
             "value": "Max busca un hogar para siempre 🏡 Cariñoso, vacunado y excelente con niños."
+          }
+        }
+      }
+    },
+    "Medium": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mediano"
           }
         }
       }
@@ -634,6 +694,16 @@
         }
       }
     },
+    "Request sent": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Solicitud enviada"
+          }
+        }
+      }
+    },
     "Sale starts: Nov 1, 00:00": {
       "localizations": {
         "es": {
@@ -684,6 +754,16 @@
         }
       }
     },
+    "Sex": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sexo"
+          }
+        }
+      }
+    },
     "Shop all": {
       "localizations": {
         "es": {
@@ -700,6 +780,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Inicia sesión para gestionar tu cuenta."
+          }
+        }
+      }
+    },
+    "Size": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tamaño"
+          }
+        }
+      }
+    },
+    "Small": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pequeño"
           }
         }
       }

@@ -18,10 +18,37 @@ struct FeedSlide: Identifiable {
     var video: String?
 }
 
-/// La mascota protagonista de una publicación.
+/// La mascota en adopción de una publicación.
 struct FeedPet {
+    enum Sex {
+        case male, female
+
+        var title: LocalizedStringResource {
+            switch self {
+            case .male: "Male"
+            case .female: "Female"
+            }
+        }
+    }
+
+    enum Size {
+        case small, medium, large
+
+        var title: LocalizedStringResource {
+            switch self {
+            case .small: "Small"
+            case .medium: "Medium"
+            case .large: "Large"
+            }
+        }
+    }
+
     let name: String
     let breed: LocalizedStringResource
+    let ageInYears: Int
+    let sex: Sex
+    let size: Size
+    let location: String
 }
 
 struct FeedPost: Identifiable {
@@ -103,7 +130,8 @@ enum FeedCatalog {
     static let items: [FeedItem] = [
         .post(FeedPost(
             author: FeedAuthor(name: "Hogar Animal RD", initials: "HA", color: .orange, isFollowed: true),
-            pet: FeedPet(name: "Max", breed: "Golden Retriever"),
+            pet: FeedPet(name: "Max", breed: "Golden Retriever", ageInYears: 2, sex: .male, size: .large,
+                         location: "Santo Domingo"),
             date: ago(hours: 3),
             slides: [
                 FeedSlide(symbol: "dog.fill", colors: [.orange, .pink], video: "golden-spa"),
