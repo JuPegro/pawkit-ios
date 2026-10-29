@@ -5,10 +5,11 @@ extension View {
     @ViewBuilder
     func glassBackground<S: Shape>(in shape: S, tint: Color? = nil) -> some View {
         if #available(iOS 26.0, *) {
+            // Sin `.interactive()`: deforma el vidrio al tocar y la barra parece moverse.
             if let tint {
-                glassEffect(.regular.tint(tint).interactive(), in: shape)
+                glassEffect(.regular.tint(tint), in: shape)
             } else {
-                glassEffect(.regular.interactive(), in: shape)
+                glassEffect(.regular, in: shape)
             }
         } else {
             if let tint {

@@ -44,57 +44,70 @@ struct PawkitTabBar: View {
     @Namespace private var indicator
 
     var body: some View {
-        HStack(spacing: 14) {
-            HStack(spacing: 4) {
-                ForEach(AppTab.barTabs, id: \.self) { tab in
-                    Button {
-                        withAnimation(.snappy) { selection = tab }
-                    } label: {
-                        IconlyImage(tab.icon, style: selection == tab ? .bold : .light)
-                            .foregroundStyle(selection == tab ? Theme.green : .primary)
-                            .frame(width: 54, height: 54)
-                            .background {
-                                if selection == tab {
-                                    Circle()
-                                        .fill(.white)
-                                        .shadow(color: .black.opacity(0.12), radius: 6, y: 2)
-                                        .matchedGeometryEffect(id: "indicator", in: indicator)
-                                }
-                            }
-                            .contentShape(Circle())
-                    }
-                    .buttonStyle(.plain)
-                    .accessibilityLabel(tab.title)
-                    .accessibilityAddTraits(selection == tab ? .isSelected : [])
+        // La cápsula siempre queda centrada; el carrito entra a la derecha sin desplazarla.
+        tabsCapsule
+            .frame(maxWidth: .infinity)
+            .overlay(alignment: .trailing) {
+                if cartCount > 0 {
+                    cartButton
+                        .padding(.trailing, 14)
+                        .transition(.scale(scale: 0.4).combined(with: .opacity))
                 }
             }
-            .padding(5)
-            .glassBackground(in: Capsule())
+            .animation(.spring(duration: 0.35, bounce: 0.3), value: cartCount > 0)
+            .sensoryFeedback(.selection, trigger: selection)
+            .padding(.bottom, 4)
+    }
 
-            Button {
-                withAnimation(.snappy) { selection = .cart }
-            } label: {
-                IconlyImage(AppTab.cart.icon, style: .bold, size: 26)
-                    .foregroundStyle(.white)
-                    .frame(width: 64, height: 64)
-                    .overlay(alignment: .topTrailing) {
-                        if cartCount > 0 {
-                            Text("\(cartCount)")
-                                .font(.caption2.bold())
-                                .foregroundStyle(Theme.green)
-                                .frame(minWidth: 18, minHeight: 18)
-                                .background(.white, in: Capsule())
-                                .offset(x: -8, y: 8)
+    private var tabsCapsule: some View {
+        HStack(spacing: 4) {
+            ForEach(AppTab.barTabs, id: \.self) { tab in
+                Button {
+                    withAnimation(.snappy) { selection = tab }
+                } label: {
+                    IconlyImage(tab.icon, style: selection == tab ? .bold : .light)
+                        .foregroundStyle(selection == tab ? Theme.green : .primary)
+                        .frame(width: 54, height: 54)
+                        .background {
+                            if selection == tab {
+                                Circle()
+                                    .fill(.white)
+                                    .shadow(color: .black.opacity(0.12), radius: 6, y: 2)
+                                    .matchedGeometryEffect(id: "indicator", in: indicator)
+                            }
                         }
-                    }
-                    .contentShape(Circle())
+                        .contentShape(Circle())
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel(tab.title)
+                .accessibilityAddTraits(selection == tab ? .isSelected : [])
             }
-            .buttonStyle(.plain)
-            .glassBackground(in: Circle(), tint: Theme.green)
-            .accessibilityLabel("Carrito, \(cartCount) productos")
         }
-        .sensoryFeedback(.selection, trigger: selection)
-        .padding(.bottom, 4)
+        .padding(5)
+        .glassBackground(in: Capsule())
+    }
+
+    private var cartButton: some View {
+        Button {
+            withAnimation(.snappy) { selection = .cart }
+        } label: {
+            IconlyImage(AppTab.cart.icon, style: .bold, size: 24)
+                .foregroundStyle(.white)
+                .frame(width: 58, height: 58)
+                .overlay(alignment: .topTrailing) {
+                    Text("\(cartCount)")
+                        .font(.caption2.bold())
+                        .foregroundStyle(Theme.green)
+                        .frame(minWidth: 18, minHeight: 18)
+                        .background(.white, in: Capsule())
+                        .offset(x: -6, y: 6)
+                        .contentTransition(.numericText())
+                }
+                .contentShape(Circle())
+        }
+        .buttonStyle(.plain)
+        .glassBackground(in: Circle(), tint: Theme.green)
+        .accessibilityLabel("Carrito, \(cartCount) productos")
     }
 }
 
