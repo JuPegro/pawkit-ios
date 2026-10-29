@@ -91,7 +91,6 @@ struct PetDetailView: View {
                         WeightSection(profile: profile)
                         PersonalitySection(profile: profile)
                             .id(Section.personality)
-                        CareSection(profile: profile)
                         AdoptionSection(pet: pet, profile: profile, applicationStarted: $applicationStarted)
                             .id(Section.adoption)
                     }

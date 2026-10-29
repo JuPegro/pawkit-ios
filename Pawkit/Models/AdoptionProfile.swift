@@ -41,21 +41,6 @@ struct AdoptionProfile {
         let note: LocalizedStringResource
     }
 
-    struct CareNeed: Identifiable {
-        let id = UUID()
-        let icon: Iconly
-        let title: LocalizedStringResource
-        /// Dato principal, en grande (p. ej. "90 min").
-        let value: LocalizedStringResource
-        let detail: LocalizedStringResource
-    }
-
-    struct Step: Identifiable {
-        let id = UUID()
-        let title: LocalizedStringResource
-        let detail: LocalizedStringResource
-    }
-
     struct Shelter {
         let name: String
         let address: String
@@ -88,11 +73,9 @@ struct AdoptionProfile {
     let skills: [LocalizedStringResource]
     let compatibility: [Compatibility]
 
-    let care: [CareNeed]
 
     let fee: Decimal
     let feeIncludes: [LocalizedStringResource]
-    let steps: [Step]
     let requirements: [LocalizedStringResource]
     let shelter: Shelter
 
@@ -157,21 +140,8 @@ extension AdoptionProfile {
             Compatibility(subject: "Cats", verdict: .caution, note: "Needs a slow introduction"),
             Compatibility(subject: "Apartment", verdict: .no, note: "Needs a yard or long walks"),
         ],
-        care: [
-            CareNeed(icon: .activity, title: "Exercise", value: "90 min", detail: "A day, split in two walks"),
-            CareNeed(icon: .bag, title: "Food", value: "2 × 1½ cups", detail: "Large-breed formula"),
-            CareNeed(icon: .star, title: "Grooming", value: "3× a week", detail: "Brushing, bath monthly"),
-            CareNeed(icon: .calendar, title: "Vet", value: "Every 6 mo", detail: "Routine check-up"),
-        ],
         fee: 3_500,
         feeIncludes: ["Vaccines", "Microchip", "Neutering", "First check-up"],
-        steps: [
-            Step(title: "Apply", detail: "A short form about your home and routine"),
-            Step(title: "Interview", detail: "A 20-minute call with the shelter"),
-            Step(title: "Meet Max", detail: "Visit him and go for a walk together"),
-            Step(title: "Home visit", detail: "We check the space is safe for him"),
-            Step(title: "Welcome home", detail: "Sign the agreement and take him home"),
-        ],
         requirements: ["Be 21 or older", "ID and proof of address", "A yard or time for daily walks",
                        "Agreement from everyone at home"],
         shelter: Shelter(name: "Hogar Animal RD", address: "Av. Anacaona 27, Santo Domingo",

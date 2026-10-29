@@ -180,8 +180,7 @@ struct HealthSection: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 28) {
             VStack(alignment: .leading, spacing: 10) {
-                DetailSectionHeader("Vaccinations",
-                                    trailing: Text("Last check-up \(profile.lastCheckup.dayMonth)"))
+                DetailSectionHeader("Vaccinations")
                 WhiteCard(padding: 0) {
                     VStack(spacing: 0) {
                         ForEach(profile.vaccines) { vaccine in
@@ -362,45 +361,6 @@ struct WeightSection: View {
     }
 }
 
-// MARK: - Cuidado diario
-
-struct CareSection: View {
-    let profile: AdoptionProfile
-
-    private let columns = [GridItem(.flexible(), spacing: 12), GridItem(.flexible(), spacing: 12)]
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: 28) {
-            VStack(alignment: .leading, spacing: 10) {
-                DetailSectionHeader("Daily care")
-                LazyVGrid(columns: columns, spacing: 12) {
-                    ForEach(profile.care) { need in
-                        WhiteCard {
-                            VStack(alignment: .leading, spacing: 10) {
-                                IconlyImage(need.icon, style: .bold, size: 22)
-                                    .foregroundStyle(DetailPalette.gold)
-                                Text(need.title)
-                                    .font(.caption)
-                                    .foregroundStyle(DetailPalette.secondaryText)
-                                Text(need.value)
-                                    .font(.title3.weight(.semibold))
-                                    .lineLimit(1)
-                                    .minimumScaleFactor(0.8)
-                                Text(need.detail)
-                                    .font(.caption)
-                                    .foregroundStyle(DetailPalette.secondaryText)
-                                    .lineLimit(2, reservesSpace: true)
-                            }
-                            .frame(maxWidth: .infinity, alignment: .leading)
-                        }
-                        .accessibilityElement(children: .combine)
-                    }
-                }
-            }
-        }
-    }
-}
-
 // MARK: - Personalidad
 
 struct PersonalitySection: View {
@@ -522,39 +482,6 @@ struct AdoptionSection: View {
                                 .padding(.vertical, 7)
                                 .background(DetailPalette.fill, in: Capsule())
                             }
-                        }
-                    }
-                }
-            }
-
-            VStack(alignment: .leading, spacing: 10) {
-                DetailSectionHeader("Steps")
-                WhiteCard {
-                    VStack(alignment: .leading, spacing: 0) {
-                        ForEach(Array(profile.steps.enumerated()), id: \.element.id) { index, step in
-                            HStack(alignment: .top, spacing: 14) {
-                                VStack(spacing: 0) {
-                                    Text(verbatim: "\(index + 1)")
-                                        .font(.caption.weight(.bold))
-                                        .foregroundStyle(index == 0 ? .white : .primary)
-                                        .frame(width: 26, height: 26)
-                                        .background(index == 0 ? DetailPalette.gold : DetailPalette.hairline, in: Circle())
-                                    if index < profile.steps.count - 1 {
-                                        Rectangle()
-                                            .fill(DetailPalette.hairline)
-                                            .frame(width: 2)
-                                            .frame(maxHeight: .infinity)
-                                    }
-                                }
-                                VStack(alignment: .leading, spacing: 2) {
-                                    Text(step.title).font(.subheadline.weight(.semibold))
-                                    Text(step.detail)
-                                        .font(.caption)
-                                        .foregroundStyle(DetailPalette.secondaryText)
-                                }
-                                .padding(.bottom, index < profile.steps.count - 1 ? 18 : 0)
-                            }
-                            .fixedSize(horizontal: false, vertical: true)
                         }
                     }
                 }

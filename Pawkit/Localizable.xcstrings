@@ -117,72 +117,12 @@
         }
       }
     },
-    "2 × 1½ cups": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "2 × 1½ tazas"
-          }
-        }
-      }
-    },
     "3 for RD$499": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
             "value": "3 por RD$499"
-          }
-        }
-      }
-    },
-    "3× a week": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "3 veces por semana"
-          }
-        }
-      }
-    },
-    "90 min": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "90 min"
-          }
-        }
-      }
-    },
-    "A 20-minute call with the shelter": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Una llamada de 20 minutos con el refugio"
-          }
-        }
-      }
-    },
-    "A day, split in two walks": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Al día, en dos paseos"
-          }
-        }
-      }
-    },
-    "A short form about your home and routine": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Un formulario corto sobre tu hogar y tu rutina"
           }
         }
       }
@@ -303,16 +243,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Solicitud iniciada"
-          }
-        }
-      }
-    },
-    "Apply": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Solicitar"
           }
         }
       }
@@ -443,16 +373,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Kit de cepillado y uñas"
-          }
-        }
-      }
-    },
-    "Brushing, bath monthly": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Cepillado, baño mensual"
           }
         }
       }
@@ -637,16 +557,6 @@
         }
       }
     },
-    "Daily care": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Cuidado diario"
-          }
-        }
-      }
-    },
     "Delete": {
       "localizations": {
         "es": {
@@ -777,26 +687,6 @@
         }
       }
     },
-    "Every 6 mo": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Cada 6 meses"
-          }
-        }
-      }
-    },
-    "Exercise": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ejercicio"
-          }
-        }
-      }
-    },
     "Explore": {
       "localizations": {
         "es": {
@@ -853,16 +743,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Siguiendo"
-          }
-        }
-      }
-    },
-    "Food": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Comida"
           }
         }
       }
@@ -967,16 +847,6 @@
         }
       }
     },
-    "Grooming": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Aseo"
-          }
-        }
-      }
-    },
     "Health": {
       "localizations": {
         "es": {
@@ -1037,16 +907,6 @@
         }
       }
     },
-    "Home visit": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Visita al hogar"
-          }
-        }
-      }
-    },
     "House-trained": {
       "localizations": {
         "es": {
@@ -1073,16 +933,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Cédula y comprobante de domicilio"
-          }
-        }
-      }
-    },
-    "Interview": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Entrevista"
           }
         }
       }
@@ -1123,26 +973,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Grande"
-          }
-        }
-      }
-    },
-    "Large-breed formula": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Fórmula para razas grandes"
-          }
-        }
-      }
-    },
-    "Last check-up %@": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Último chequeo %@"
           }
         }
       }
@@ -1243,16 +1073,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Cama ortopédica mediana"
-          }
-        }
-      }
-    },
-    "Meet Max": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Conoce a Max"
           }
         }
       }
@@ -1667,16 +1487,6 @@
         }
       }
     },
-    "Routine check-up": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Chequeo de rutina"
-          }
-        }
-      }
-    },
     "Sale starts: Nov 1, 00:00": {
       "localizations": {
         "es": {
@@ -1757,16 +1567,6 @@
         }
       }
     },
-    "Sign the agreement and take him home": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Firma el acuerdo y llévalo a casa"
-          }
-        }
-      }
-    },
     "Sit · stay · paw": {
       "localizations": {
         "es": {
@@ -1833,16 +1633,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Iniciar adopción"
-          }
-        }
-      }
-    },
-    "Steps": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Pasos"
           }
         }
       }
@@ -1927,16 +1717,6 @@
         }
       }
     },
-    "Vet": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Veterinario"
-          }
-        }
-      }
-    },
     "Vet chat": {
       "localizations": {
         "es": {
@@ -1957,32 +1737,12 @@
         }
       }
     },
-    "Visit him and go for a walk together": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Visítalo y salgan a pasear juntos"
-          }
-        }
-      }
-    },
     "Walks on leash": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
             "value": "Camina con correa"
-          }
-        }
-      }
-    },
-    "We check the space is safe for him": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Revisamos que el espacio sea seguro para él"
           }
         }
       }
@@ -2003,16 +1763,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Peso en el tiempo"
-          }
-        }
-      }
-    },
-    "Welcome home": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bienvenido a casa"
           }
         }
       }
