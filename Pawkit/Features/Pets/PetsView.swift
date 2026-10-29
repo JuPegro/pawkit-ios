@@ -22,7 +22,7 @@ struct PetsView: View {
     var body: some View {
         NavigationStack {
             ScrollView {
-                VStack(spacing: 18) {
+                VStack(spacing: 14) {
                     header
                     segmentPicker
 
@@ -48,32 +48,33 @@ struct PetsView: View {
     }
 
     private var header: some View {
-        HStack(spacing: 10) {
+        HStack(spacing: 8) {
             Text(verbatim: "JP")
-                .font(.headline.weight(.bold))
+                .font(.footnote.weight(.bold))
                 .foregroundStyle(.white)
-                .frame(width: 48, height: 48)
+                .frame(width: 36, height: 36)
                 .background(LinearGradient(colors: [Theme.green, Theme.greenDark],
-                                           startPoint: .topLeading, endPoint: .bottomTrailing),
-                            in: Circle())
+                                           startPoint: .topLeading, endPoint: .bottomTrailing))
+                .cardStyle(in: Circle(), border: .white, borderWidth: 2)
 
-            HStack(spacing: 10) {
-                IconlyImage(.search, size: 22)
+            HStack(spacing: 8) {
+                IconlyImage(.search, size: 18)
                     .foregroundStyle(.secondary)
                 TextField("Search", text: $searchText)
+                    .font(.subheadline)
                     .submitLabel(.search)
             }
-            .padding(.horizontal, 16)
-            .frame(height: 48)
+            .padding(.horizontal, 14)
+            .frame(height: 38)
             .background(Color(.systemBackground))
-            .cardStyle(in: Capsule())
+            .cardStyle(in: Capsule(), border: .white, borderWidth: 1.5)
 
-            IconlyImage(.notification, style: .bold, size: 24)
-                .frame(width: 48, height: 48)
+            IconlyImage(.notification, style: .bold, size: 20)
+                .frame(width: 38, height: 38)
                 .background(Color(.systemBackground))
-                .cardStyle(in: Circle())
+                .cardStyle(in: Circle(), border: .white, borderWidth: 1.5)
         }
-        .padding(.top, 8)
+        .padding(.top, 4)
     }
 
     private var segmentPicker: some View {
@@ -83,10 +84,10 @@ struct PetsView: View {
                     withAnimation(.snappy) { segment = item }
                 } label: {
                     Text(item.title)
-                        .font(.headline.weight(segment == item ? .semibold : .medium))
+                        .font(.subheadline.weight(segment == item ? .semibold : .medium))
                         .foregroundStyle(segment == item ? .primary : .secondary)
-                        .padding(.horizontal, 20)
-                        .padding(.vertical, 12)
+                        .padding(.horizontal, 16)
+                        .padding(.vertical, 8)
                         .background {
                             if segment == item {
                                 Capsule()
