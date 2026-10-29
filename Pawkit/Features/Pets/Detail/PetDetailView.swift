@@ -42,7 +42,7 @@ struct PetDetailView: View {
     @State private var applicationStarted = false
     @State private var heroOnScreen = true
 
-    private static let heroHeight: CGFloat = 400
+    private static let heroHeight: CGFloat = 440
 
     @Environment(\.isTabActive) private var isTabActive
     @Environment(\.scenePhase) private var scenePhase
@@ -83,11 +83,9 @@ struct PetDetailView: View {
             .reservesTabBarSpace()
         }
 
-        // Sobre el video: barra transparente con hora y botones en blanco. Al pasar el
-        // contenido claro por debajo, vuelve la barra normal con su desenfoque.
+        // Sobre la portada la barra es transparente (la portada ya se funde con el fondo arriba);
+        // al pasar el contenido por debajo vuelve la barra normal con su desenfoque.
         .toolbarBackground(heroOnScreen ? .hidden : .automatic, for: .navigationBar)
-        .toolbarColorScheme(heroOnScreen ? .dark : nil, for: .navigationBar)
-        .animation(.easeInOut(duration: 0.2), value: heroOnScreen)
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
@@ -95,7 +93,7 @@ struct PetDetailView: View {
                     withAnimation(.snappy) { isSaved.toggle() }
                 } label: {
                     IconlyImage(.heart, style: isSaved ? .bold : .light, size: 22)
-                        .foregroundStyle(isSaved ? .pink : (heroOnScreen ? .white : .primary))
+                        .foregroundStyle(isSaved ? .pink : .primary)
                 }
                 .accessibilityLabel(Text(isSaved ? "Saved" : "Save"))
                 .sensoryFeedback(.selection, trigger: isSaved)
@@ -121,10 +119,15 @@ struct PetDetailView: View {
             .clipped()
             .tracksOnScreen($heroOnScreen, threshold: 0.35)
 
+            // Video atenuado (como la portada de una tienda) que se funde con el fondo arriba,
+            // donde van la hora y los botones, y abajo.
+            Color.black.opacity(0.38)
             LinearGradient(stops: [
-                .init(color: .black.opacity(0.4), location: 0),
-                .init(color: .clear, location: 0.3),
-                .init(color: .black.opacity(0.65), location: 1),
+                .init(color: DetailPalette.background, location: 0),
+                .init(color: DetailPalette.background.opacity(0.6), location: 0.08),
+                .init(color: DetailPalette.background.opacity(0), location: 0.2),
+                .init(color: DetailPalette.background.opacity(0), location: 0.8),
+                .init(color: DetailPalette.background, location: 1),
             ], startPoint: .top, endPoint: .bottom)
 
             VStack(spacing: 8) {
@@ -143,13 +146,14 @@ struct PetDetailView: View {
                 .opacity(0.85)
 
                 StartAdoptionButton(isStarted: $applicationStarted, onMedia: true)
-                    .padding(.top, 6)
+                    .padding(.top, 8)
             }
             .foregroundStyle(.white)
-            .padding(.bottom, 24)
+            .shadow(color: .black.opacity(0.25), radius: 8, y: 2)
+            .padding(.bottom, Self.heroHeight * 0.2 + 8)
         }
         .frame(height: Self.heroHeight)
-        .clipShape(UnevenRoundedRectangle(bottomLeadingRadius: 32, bottomTrailingRadius: 32, style: .continuous))
+        .clipped()
     }
 
     private func sectionChips(_ proxy: ScrollViewProxy) -> some View {
@@ -159,13 +163,17 @@ struct PetDetailView: View {
                     Button {
                         withAnimation(.snappy) { proxy.scrollTo(section, anchor: .top) }
                     } label: {
-                        Text(section.title)
-                            .font(.subheadline.weight(.semibold))
-                            .foregroundStyle(.primary)
-                            .padding(.horizontal, 16)
-                            .padding(.vertical, 10)
-                            .background(DetailPalette.surface)
-                            .cardStyle(in: Capsule())
+                        HStack(spacing: 8) {
+                            chipThumbnail(for: section)
+                            Text(section.title)
+                                .font(.subheadline.weight(.semibold))
+                        }
+                        .foregroundStyle(.primary)
+                        .padding(.leading, section == .overview ? 16 : 5)
+                        .padding(.trailing, 16)
+                        .frame(height: 44)
+                        .background(DetailPalette.surface)
+                        .cardStyle(in: Capsule())
                     }
                     .buttonStyle(.plain)
                 }
@@ -173,6 +181,41 @@ struct PetDetailView: View {
         }
         .contentMargins(.horizontal, 16, for: .scrollContent)
         .padding(.bottom, 4)
+    }
+
+    /// Miniatura redonda del chip: una foto de la mascota o un ícono.
+    @ViewBuilder
+    private func chipThumbnail(for section: Section) -> some View {
+        switch section {
+        case .overview:
+            EmptyView()
+        case .gallery:
+            chipPhoto(profile.photos.dropFirst().first)
+        case .personality:
+            chipPhoto(profile.photos.dropFirst(2).first)
+        case .health:
+            chipIcon(.shieldDone, tint: DetailPalette.positive)
+        case .adoption:
+            chipIcon(.heart, tint: DetailPalette.gold)
+        }
+    }
+
+    @ViewBuilder
+    private func chipPhoto(_ name: String?) -> some View {
+        if let name {
+            Image(name)
+                .resizable()
+                .scaledToFill()
+                .frame(width: 34, height: 34)
+                .clipShape(Circle())
+        }
+    }
+
+    private func chipIcon(_ icon: Iconly, tint: Color) -> some View {
+        IconlyImage(icon, style: .bold, size: 16)
+            .foregroundStyle(tint)
+            .frame(width: 34, height: 34)
+            .background(tint.opacity(0.14), in: Circle())
     }
 }
 
@@ -195,9 +238,9 @@ struct StartAdoptionButton: View {
             }
             .font(.headline)
             .foregroundStyle(onMedia && !isStarted ? .black : .white)
-            .padding(.horizontal, 26)
+            .padding(.horizontal, onMedia ? 22 : 26)
             .frame(maxWidth: fullWidth ? .infinity : nil)
-            .frame(height: 50)
+            .frame(height: onMedia ? 44 : 50)
             .background(isStarted ? Theme.green : (onMedia ? .white : Theme.green), in: Capsule())
         }
         .buttonStyle(.plain)
