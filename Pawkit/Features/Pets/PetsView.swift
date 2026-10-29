@@ -19,11 +19,13 @@ struct PetsView: View {
     @State private var isAddingPet = false
     @Namespace private var segmentIndicator
 
-    private static let headerFadeHeight: CGFloat = 24
+    private static let headerFadeHeight: CGFloat = 14
     /// Mayor que `headerFadeHeight`: la tarjeta que se va queda bajo la parte sólida del encabezado.
     private static let cardSpacing: CGFloat = 28
     /// La tarjeta empieza justo donde termina el degradado del encabezado, sin quedar debajo.
     private static var feedTopMargin: CGFloat { headerFadeHeight }
+    /// Las publicaciones bajan un poco más que el resto, quedando justo encima de la barra.
+    private static let postExtraHeight: CGFloat = 12
 
     /// Degradado con curva ease-out: se desvanece sin dejar un borde marcado.
     private static func easedFade(_ color: Color) -> LinearGradient {
@@ -60,12 +62,12 @@ struct PetsView: View {
             .background(Color(.systemGroupedBackground))
             // Encabezado fijo; el feed pasa por debajo difuminándose.
             .safeAreaInset(edge: .top, spacing: 0) {
-                VStack(spacing: 14) {
+                VStack(spacing: 10) {
                     header
                     segmentPicker
                 }
                 .padding(.horizontal, 16)
-                .padding(.bottom, 6)
+                .padding(.bottom, 4)
                 .background {
                     // Sólido detrás del encabezado (no se ve lo que ya pasó) y una franja corta
                     // de degradado debajo para que la siguiente tarjeta entre suave.
@@ -173,7 +175,11 @@ struct PetsView: View {
                         }
                     }
                     .containerRelativeFrame(.vertical) { length, _ in
-                        length - Self.feedTopMargin
+                        if case .single(.post) = page {
+                            length - Self.feedTopMargin + Self.postExtraHeight
+                        } else {
+                            length - Self.feedTopMargin
+                        }
                     }
                 }
             }
