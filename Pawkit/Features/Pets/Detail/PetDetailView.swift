@@ -42,6 +42,8 @@ struct PetDetailView: View {
     @State private var applicationStarted = false
     @State private var heroOnScreen = true
 
+    private static let heroHeight: CGFloat = 400
+
     @Environment(\.isTabActive) private var isTabActive
     @Environment(\.scenePhase) private var scenePhase
 
@@ -55,6 +57,7 @@ struct PetDetailView: View {
                 VStack(spacing: 14) {
                     hero
                     sectionChips(proxy)
+                        .padding(.top, 4)
 
                     Group {
                         OverviewSection(pet: pet, profile: profile)
@@ -75,10 +78,16 @@ struct PetDetailView: View {
                 .padding(.bottom, 24)
             }
             .scrollIndicators(.hidden)
+            .ignoresSafeArea(edges: .top)
             .background(DetailPalette.background.ignoresSafeArea())
             .reservesTabBarSpace()
         }
 
+        // Sobre el video: barra transparente con hora y botones en blanco. Al pasar el
+        // contenido claro por debajo, vuelve la barra normal con su desenfoque.
+        .toolbarBackground(heroOnScreen ? .hidden : .automatic, for: .navigationBar)
+        .toolbarColorScheme(heroOnScreen ? .dark : nil, for: .navigationBar)
+        .animation(.easeInOut(duration: 0.2), value: heroOnScreen)
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
@@ -86,7 +95,7 @@ struct PetDetailView: View {
                     withAnimation(.snappy) { isSaved.toggle() }
                 } label: {
                     IconlyImage(.heart, style: isSaved ? .bold : .light, size: 22)
-                        .foregroundStyle(isSaved ? .pink : .primary)
+                        .foregroundStyle(isSaved ? .pink : (heroOnScreen ? .white : .primary))
                 }
                 .accessibilityLabel(Text(isSaved ? "Saved" : "Save"))
                 .sensoryFeedback(.selection, trigger: isSaved)
@@ -96,50 +105,51 @@ struct PetDetailView: View {
 
     // MARK: - Hero
 
-    /// Encabezado compacto: el video ya se vio en el feed, aquí va como miniatura junto al nombre.
+    /// Portada: el video de fondo con el nombre encima, más baja que en el feed.
     private var hero: some View {
-        VStack(alignment: .leading, spacing: 18) {
-            HStack(alignment: .bottom, spacing: 16) {
-                Group {
-                    if let coverVideo {
-                        LoopingVideoView(resource: coverVideo,
-                                         isPlaying: heroOnScreen && isTabActive && scenePhase == .active)
-                    } else if let photo = profile.photos.first {
-                        Image(photo).resizable().scaledToFill()
-                    }
+        ZStack(alignment: .bottom) {
+            Group {
+                if let coverVideo {
+                    LoopingVideoView(resource: coverVideo,
+                                     isPlaying: heroOnScreen && isTabActive && scenePhase == .active)
+                } else if let photo = profile.photos.first {
+                    Image(photo).resizable().scaledToFill()
                 }
-                .frame(width: 124, height: 168)
-                .clipped()
-                .cardStyle(cornerRadius: 22)
-                .tracksOnScreen($heroOnScreen, threshold: 0.2)
-
-                VStack(alignment: .leading, spacing: 6) {
-                    Text(verbatim: pet.name)
-                        .font(.system(size: 48, weight: .black, design: .rounded))
-                        .tracking(-1)
-                    Text("\(Text(pet.breed)) · \(Text("\(pet.ageInYears) years")) · \(Text(pet.sex.title))")
-                        .font(.subheadline.weight(.semibold))
-                    HStack(spacing: 4) {
-                        IconlyImage(.location, style: .bold, size: 13)
-                            .foregroundStyle(Theme.green)
-                        Text(verbatim: pet.location)
-                    }
-                    .font(.subheadline)
-                    .foregroundStyle(DetailPalette.secondaryText)
-                    Text("\(daysAtShelter) days at the shelter")
-                        .font(.caption.weight(.semibold))
-                        .foregroundStyle(DetailPalette.gold)
-                        .padding(.horizontal, 8)
-                        .padding(.vertical, 4)
-                        .background(DetailPalette.gold.opacity(0.12), in: Capsule())
-                }
-                .padding(.bottom, 4)
             }
+            .frame(height: Self.heroHeight)
+            .frame(maxWidth: .infinity)
+            .clipped()
+            .tracksOnScreen($heroOnScreen, threshold: 0.35)
 
-            StartAdoptionButton(isStarted: $applicationStarted, fullWidth: true)
+            LinearGradient(stops: [
+                .init(color: .black.opacity(0.4), location: 0),
+                .init(color: .clear, location: 0.3),
+                .init(color: .black.opacity(0.65), location: 1),
+            ], startPoint: .top, endPoint: .bottom)
+
+            VStack(spacing: 8) {
+                Text(verbatim: pet.name)
+                    .font(.system(size: 64, weight: .black, design: .rounded))
+                    .tracking(-2)
+                Text("\(Text(pet.breed)) · \(Text("\(pet.ageInYears) years")) · \(Text(pet.sex.title))")
+                    .font(.headline)
+                HStack(spacing: 6) {
+                    IconlyImage(.location, style: .bold, size: 14)
+                    Text(verbatim: pet.location)
+                    Text(verbatim: "·")
+                    Text("\(daysAtShelter) days at the shelter")
+                }
+                .font(.subheadline)
+                .opacity(0.85)
+
+                StartAdoptionButton(isStarted: $applicationStarted, onMedia: true)
+                    .padding(.top, 6)
+            }
+            .foregroundStyle(.white)
+            .padding(.bottom, 24)
         }
-        .padding(.horizontal, 16)
-        .padding(.top, 8)
+        .frame(height: Self.heroHeight)
+        .clipShape(UnevenRoundedRectangle(bottomLeadingRadius: 32, bottomTrailingRadius: 32, style: .continuous))
     }
 
     private func sectionChips(_ proxy: ScrollViewProxy) -> some View {
@@ -170,6 +180,8 @@ struct PetDetailView: View {
 struct StartAdoptionButton: View {
     @Binding var isStarted: Bool
     var fullWidth = false
+    /// Sobre una foto o video: botón blanco.
+    var onMedia = false
 
     var body: some View {
         Button {
@@ -182,11 +194,11 @@ struct StartAdoptionButton: View {
                 Text(isStarted ? "Application started" : "Start adoption")
             }
             .font(.headline)
-            .foregroundStyle(.white)
+            .foregroundStyle(onMedia && !isStarted ? .black : .white)
             .padding(.horizontal, 26)
             .frame(maxWidth: fullWidth ? .infinity : nil)
             .frame(height: 50)
-            .background(isStarted ? Theme.greenDark : Theme.green, in: Capsule())
+            .background(isStarted ? Theme.green : (onMedia ? .white : Theme.green), in: Capsule())
         }
         .buttonStyle(.plain)
         .disabled(isStarted)
