@@ -50,13 +50,6 @@ struct AdoptionProfile {
         let detail: LocalizedStringResource
     }
 
-    struct MonthlyCost: Identifiable {
-        let id = UUID()
-        let category: LocalizedStringResource
-        let amount: Decimal
-        let color: Color
-    }
-
     struct Step: Identifiable {
         let id = UUID()
         let title: LocalizedStringResource
@@ -96,7 +89,6 @@ struct AdoptionProfile {
     let compatibility: [Compatibility]
 
     let care: [CareNeed]
-    let monthlyCosts: [MonthlyCost]
 
     let fee: Decimal
     let feeIncludes: [LocalizedStringResource]
@@ -104,7 +96,6 @@ struct AdoptionProfile {
     let requirements: [LocalizedStringResource]
     let shelter: Shelter
 
-    var monthlyTotal: Decimal { monthlyCosts.reduce(0) { $0 + $1.amount } }
 }
 
 extension AdoptionProfile {
@@ -171,12 +162,6 @@ extension AdoptionProfile {
             CareNeed(icon: .bag, title: "Food", value: "2 × 1½ cups", detail: "Large-breed formula"),
             CareNeed(icon: .star, title: "Grooming", value: "3× a week", detail: "Brushing, bath monthly"),
             CareNeed(icon: .calendar, title: "Vet", value: "Every 6 mo", detail: "Routine check-up"),
-        ],
-        monthlyCosts: [
-            MonthlyCost(category: "Food", amount: 3_450, color: Color(red: 0.88, green: 0.64, blue: 0.35)),
-            MonthlyCost(category: "Grooming", amount: 1_500, color: Color(red: 0.55, green: 0.70, blue: 0.45)),
-            MonthlyCost(category: "Vet & meds", amount: 1_200, color: Color(red: 0.45, green: 0.62, blue: 0.68)),
-            MonthlyCost(category: "Toys & treats", amount: 600, color: Color(red: 0.80, green: 0.48, blue: 0.40)),
         ],
         fee: 3_500,
         feeIncludes: ["Vaccines", "Microchip", "Neutering", "First check-up"],

@@ -11,10 +11,6 @@ private extension Date {
     }
 }
 
-private extension Decimal {
-    var doubleValue: Double { (self as NSDecimalNumber).doubleValue }
-}
-
 // MARK: - Datos básicos
 
 struct OverviewSection: View {
@@ -334,7 +330,7 @@ struct WeightSection: View {
     }
 }
 
-// MARK: - Cuidados y costos
+// MARK: - Cuidado diario
 
 struct CareSection: View {
     let profile: AdoptionProfile
@@ -366,46 +362,6 @@ struct CareSection: View {
                             .frame(maxWidth: .infinity, alignment: .leading)
                         }
                         .accessibilityElement(children: .combine)
-                    }
-                }
-            }
-
-            VStack(alignment: .leading, spacing: 10) {
-                DetailSectionHeader("Monthly costs", trailing: Text("\(profile.monthlyTotal.pesos) per month"))
-                WhiteCard {
-                    HStack(alignment: .center, spacing: 20) {
-                        Chart(profile.monthlyCosts) { cost in
-                            SectorMark(angle: .value("Amount", cost.amount.doubleValue),
-                                       innerRadius: .ratio(0.64),
-                                       angularInset: 2)
-                                .cornerRadius(4)
-                                .foregroundStyle(cost.color)
-                        }
-                        .chartLegend(.hidden)
-                        .frame(width: 128, height: 128)
-                        .overlay {
-                            VStack(spacing: 0) {
-                                Text(verbatim: profile.monthlyTotal.pesos)
-                                    .font(.subheadline.weight(.semibold))
-                                    .monospacedDigit()
-                                Text("per month")
-                                    .font(.caption2)
-                                    .foregroundStyle(DetailPalette.secondaryText)
-                            }
-                        }
-
-                        VStack(alignment: .leading, spacing: 10) {
-                            ForEach(profile.monthlyCosts) { cost in
-                                HStack(spacing: 8) {
-                                    Circle().fill(cost.color).frame(width: 8, height: 8)
-                                    Text(cost.category).font(.caption)
-                                    Spacer(minLength: 4)
-                                    Text(verbatim: cost.amount.pesos)
-                                        .font(.caption.weight(.semibold))
-                                        .monospacedDigit()
-                                }
-                            }
-                        }
                     }
                 }
             }

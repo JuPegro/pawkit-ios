@@ -11,16 +11,6 @@
         }
       }
     },
-    "%@ per month": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ al mes"
-          }
-        }
-      }
-    },
     "%@ · %@": {
       "shouldTranslate": false
     },
@@ -296,16 +286,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Que todos en casa estén de acuerdo"
-          }
-        }
-      }
-    },
-    "Amount": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Monto"
           }
         }
       }
@@ -1340,16 +1320,6 @@
         }
       }
     },
-    "Monthly costs": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Costos mensuales"
-          }
-        }
-      }
-    },
     "Mon–Sat · 9:00–17:00": {
       "localizations": {
         "es": {
@@ -1920,16 +1890,6 @@
         }
       }
     },
-    "Toys & treats": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Juguetes y premios"
-          }
-        }
-      }
-    },
     "Trainability": {
       "localizations": {
         "es": {
@@ -1986,16 +1946,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Veterinario"
-          }
-        }
-      }
-    },
-    "Vet & meds": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Veterinario y medicinas"
           }
         }
       }
@@ -2146,16 +2096,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "pedidos %@+"
-          }
-        }
-      }
-    },
-    "per month": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "al mes"
           }
         }
       }
