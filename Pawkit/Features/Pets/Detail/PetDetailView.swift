@@ -38,6 +38,8 @@ struct PetDetailView: View {
     @State private var isSaved = false
     @State private var applicationStarted = false
     @State private var heroOnScreen = true
+    /// Acordeones abiertos; el primero arranca abierto para invitar a explorar.
+    @State private var openPanels: Set<DetailPanel> = [.vaccines]
     @State private var heroEdgeColor = DetailPalette.background
 
     private static let heroHeight: CGFloat = 440
@@ -86,13 +88,16 @@ struct PetDetailView: View {
                             .id(Section.overview)
                         GallerySection(profile: profile)
                             .id(Section.gallery)
-                        HealthSection(profile: profile)
-                            .id(Section.health)
-                        WeightSection(profile: profile)
-                        PersonalitySection(profile: profile)
-                            .id(Section.personality)
-                        AdoptionSection(pet: pet, profile: profile, applicationStarted: $applicationStarted)
-                            .id(Section.adoption)
+                        VStack(spacing: 12) {
+                            HealthSection(profile: profile, openPanels: $openPanels)
+                                .id(Section.health)
+                            WeightSection(profile: profile, openPanels: $openPanels)
+                            PersonalitySection(profile: profile, openPanels: $openPanels)
+                                .id(Section.personality)
+                            AdoptionSection(pet: pet, profile: profile, applicationStarted: $applicationStarted,
+                                            openPanels: $openPanels)
+                                .id(Section.adoption)
+                        }
                     }
                     .padding(.horizontal, 16)
                 }
@@ -180,7 +185,16 @@ struct PetDetailView: View {
             HStack(spacing: 8) {
                 ForEach(Section.allCases, id: \.self) { section in
                     Button {
-                        withAnimation(.snappy) { proxy.scrollTo(section, anchor: .top) }
+                        withAnimation(.snappy) {
+                            // Abrir el acordeón de la sección antes de ir a ella.
+                            switch section {
+                            case .health: openPanels.insert(.vaccines)
+                            case .personality: openPanels.insert(.personality)
+                            case .adoption: openPanels.insert(.adoption)
+                            case .overview, .gallery: break
+                            }
+                            proxy.scrollTo(section, anchor: .top)
+                        }
                     } label: {
                         HStack(spacing: 8) {
                             chipThumbnail(for: section)

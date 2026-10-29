@@ -170,68 +170,82 @@ struct GallerySection: View {
     }
 }
 
+// MARK: - Acordeones
+
+/// Secciones plegables del perfil (de la galería hacia abajo).
+enum DetailPanel: Hashable {
+    case vaccines, labs, weight, personality, compatibility, adoption, shelter
+}
+
 // MARK: - Salud
 
 struct HealthSection: View {
     let profile: AdoptionProfile
+    @Binding var openPanels: Set<DetailPanel>
 
     private let columns = [GridItem(.flexible(), spacing: 10), GridItem(.flexible(), spacing: 10)]
 
+    private var currentCount: Int {
+        profile.vaccines.filter { $0.status == .upToDate }.count
+    }
+
+    private var toWatch: Int {
+        profile.labTests.filter { !$0.isClear }.count
+    }
+
     var body: some View {
-        VStack(alignment: .leading, spacing: 28) {
-            VStack(alignment: .leading, spacing: 10) {
-                DetailSectionHeader("Vaccinations")
-                WhiteCard(padding: 0) {
-                    VStack(spacing: 0) {
-                        ForEach(profile.vaccines) { vaccine in
-                            vaccineRow(vaccine)
-                            if vaccine.id != profile.vaccines.last?.id {
-                                Divider().overlay(DetailPalette.hairline).padding(.leading, 16)
-                            }
+        VStack(spacing: 12) {
+            AccordionCard(title: "Vaccinations", icon: .shieldDone, tint: DetailPalette.positive,
+                          summary: Text("\(currentCount) of \(profile.vaccines.count) current"),
+                          panel: .vaccines, openPanels: $openPanels) {
+                VStack(spacing: 0) {
+                    ForEach(profile.vaccines) { vaccine in
+                        vaccineRow(vaccine)
+                        if vaccine.id != profile.vaccines.last?.id {
+                            Divider().overlay(DetailPalette.hairline)
                         }
                     }
                 }
             }
 
-            VStack(alignment: .leading, spacing: 10) {
-                DetailSectionHeader("Lab results", trailing: Text(verbatim: profile.clinic))
-                WhiteCard {
-                    VStack(alignment: .leading, spacing: 14) {
-                        LazyVGrid(columns: columns, spacing: 10) {
-                            ForEach(profile.labTests) { test in
-                                VStack(alignment: .leading, spacing: 6) {
-                                    Text(test.name)
-                                        .font(.caption)
-                                        .foregroundStyle(DetailPalette.secondaryText)
-                                        .lineLimit(1)
-                                    HStack(spacing: 6) {
-                                        Circle()
-                                            .fill(test.isClear ? DetailPalette.positive : DetailPalette.warning)
-                                            .frame(width: 7, height: 7)
-                                        Text(test.result).font(.subheadline.weight(.semibold))
-                                    }
+            AccordionCard(title: "Lab results", icon: .activity, tint: DetailPalette.gold,
+                          summary: toWatch == 0
+                              ? Text("All clear · \(profile.clinic)")
+                              : Text("\(toWatch) to watch · \(profile.clinic)"),
+                          panel: .labs, openPanels: $openPanels) {
+                VStack(alignment: .leading, spacing: 14) {
+                    LazyVGrid(columns: columns, spacing: 10) {
+                        ForEach(profile.labTests) { test in
+                            VStack(alignment: .leading, spacing: 6) {
+                                Text(test.name)
+                                    .font(.caption)
+                                    .foregroundStyle(DetailPalette.secondaryText)
+                                    .lineLimit(1)
+                                HStack(spacing: 6) {
+                                    Circle()
+                                        .fill(test.isClear ? DetailPalette.positive : DetailPalette.warning)
+                                        .frame(width: 7, height: 7)
+                                    Text(test.result).font(.subheadline.weight(.semibold))
                                 }
-                                .frame(maxWidth: .infinity, alignment: .leading)
-                                .padding(12)
-                                .background(DetailPalette.fill, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
-                                .accessibilityElement(children: .combine)
                             }
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .padding(12)
+                            .background(DetailPalette.fill, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+                            .accessibilityElement(children: .combine)
                         }
-
-                        FlowLayout(spacing: 8) {
-                            if profile.isNeutered { flag(Text("Neutered")) }
-                            if let microchip = profile.microchip {
-                                flag(Text("Microchip \(microchip)"))
-                            }
-                            flag(Text("Dewormed \(profile.dewormedOn.dayMonth)"))
-                        }
-
-                        Divider().overlay(DetailPalette.hairline)
-
-                        Text("Reviewed by \(profile.vet)")
-                            .font(.caption)
-                            .foregroundStyle(DetailPalette.secondaryText)
                     }
+
+                    FlowLayout(spacing: 8) {
+                        if profile.isNeutered { flag(Text("Neutered")) }
+                        if let microchip = profile.microchip {
+                            flag(Text("Microchip \(microchip)"))
+                        }
+                        flag(Text("Dewormed \(profile.dewormedOn.dayMonth)"))
+                    }
+
+                    Text("Reviewed by \(profile.vet)")
+                        .font(.caption)
+                        .foregroundStyle(DetailPalette.secondaryText)
                 }
             }
         }
@@ -253,8 +267,7 @@ struct HealthSection: View {
                     .font(.caption.weight(.semibold))
             }
         }
-        .padding(.horizontal, 16)
-        .padding(.vertical, 14)
+        .padding(.vertical, 12)
         .accessibilityElement(children: .combine)
     }
 
@@ -284,6 +297,7 @@ struct HealthSection: View {
 
 struct WeightSection: View {
     let profile: AdoptionProfile
+    @Binding var openPanels: Set<DetailPanel>
 
     private var change: Double {
         guard profile.weightHistory.count > 1 else { return 0 }
@@ -292,70 +306,67 @@ struct WeightSection: View {
         return last - previous
     }
 
-    private var range: String {
-        "\(profile.healthyWeight.lowerBound.formatted())–\(profile.healthyWeight.upperBound.formatted())"
+    private var weight: String {
+        profile.weightKilograms.formatted(.number.precision(.fractionLength(1)))
     }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 10) {
-            DetailSectionHeader("Weight over time", trailing: Text("Healthy \(range) kg"))
-            WhiteCard {
-                VStack(alignment: .leading, spacing: 16) {
-                    HStack(alignment: .firstTextBaseline, spacing: 6) {
-                        Text(profile.weightKilograms.formatted(.number.precision(.fractionLength(1))))
-                            .font(.system(size: 40, weight: .semibold, design: .rounded))
-                            .monospacedDigit()
-                        Text(verbatim: "kg")
-                            .font(.subheadline)
-                            .foregroundStyle(DetailPalette.secondaryText)
-                        Spacer()
-                        Text("\(change.formatted(.number.precision(.fractionLength(1)).sign(strategy: .always()))) kg since last month")
-                            .font(.caption.weight(.semibold))
-                            .foregroundStyle(DetailPalette.positive)
-                    }
-
-                    Chart {
-                        if let first = profile.weightHistory.first, let last = profile.weightHistory.last {
-                            RectangleMark(
-                                xStart: .value("Start", first.date),
-                                xEnd: .value("End", last.date),
-                                yStart: .value("Minimum", profile.healthyWeight.lowerBound),
-                                yEnd: .value("Maximum", profile.healthyWeight.upperBound)
-                            )
-                            .foregroundStyle(DetailPalette.positive.opacity(0.1))
-                        }
-                        ForEach(profile.weightHistory) { point in
-                            LineMark(x: .value("Month", point.date), y: .value("Weight", point.kilograms))
-                                .interpolationMethod(.catmullRom)
-                                .lineStyle(StrokeStyle(lineWidth: 3, lineCap: .round))
-                                .foregroundStyle(DetailPalette.gold)
-                            PointMark(x: .value("Month", point.date), y: .value("Weight", point.kilograms))
-                                .symbolSize(28)
-                                .foregroundStyle(DetailPalette.gold)
-                        }
-                    }
-                    .chartYScale(domain: 26...35)
-                    .chartXAxis {
-                        AxisMarks(values: .stride(by: .month, count: 2)) {
-                            AxisValueLabel(format: .dateTime.month(.abbreviated))
-                                .foregroundStyle(DetailPalette.secondaryText)
-                        }
-                    }
-                    .chartYAxis {
-                        AxisMarks(position: .leading, values: [27, 30, 33]) {
-                            AxisGridLine().foregroundStyle(DetailPalette.hairline)
-                            AxisValueLabel().foregroundStyle(DetailPalette.secondaryText)
-                        }
-                    }
-                    .frame(height: 170)
-
-                    Divider().overlay(DetailPalette.hairline)
-
-                    Text("Within the healthy range for his size")
-                        .font(.caption)
+        AccordionCard(title: "Weight over time", icon: .chart, tint: DetailPalette.gold,
+                      summary: Text("\(weight) kg · within the healthy range"),
+                      panel: .weight, openPanels: $openPanels) {
+            VStack(alignment: .leading, spacing: 16) {
+                HStack(alignment: .firstTextBaseline, spacing: 6) {
+                    Text(verbatim: weight)
+                        .font(.system(size: 40, weight: .semibold, design: .rounded))
+                        .monospacedDigit()
+                    Text(verbatim: "kg")
+                        .font(.subheadline)
                         .foregroundStyle(DetailPalette.secondaryText)
-                        .frame(maxWidth: .infinity)
+                    Spacer()
+                    Text("\(change.formatted(.number.precision(.fractionLength(1)).sign(strategy: .always()))) kg since last month")
+                        .font(.caption.weight(.semibold))
+                        .foregroundStyle(DetailPalette.positive)
                 }
+
+                Chart {
+                    if let first = profile.weightHistory.first, let last = profile.weightHistory.last {
+                        RectangleMark(
+                            xStart: .value("Start", first.date),
+                            xEnd: .value("End", last.date),
+                            yStart: .value("Minimum", profile.healthyWeight.lowerBound),
+                            yEnd: .value("Maximum", profile.healthyWeight.upperBound)
+                        )
+                        .foregroundStyle(DetailPalette.positive.opacity(0.1))
+                    }
+                    ForEach(profile.weightHistory) { point in
+                        LineMark(x: .value("Month", point.date), y: .value("Weight", point.kilograms))
+                            .interpolationMethod(.catmullRom)
+                            .lineStyle(StrokeStyle(lineWidth: 3, lineCap: .round))
+                            .foregroundStyle(DetailPalette.gold)
+                        PointMark(x: .value("Month", point.date), y: .value("Weight", point.kilograms))
+                            .symbolSize(28)
+                            .foregroundStyle(DetailPalette.gold)
+                    }
+                }
+                .chartYScale(domain: 26...35)
+                .chartXAxis {
+                    AxisMarks(values: .stride(by: .month, count: 2)) {
+                        AxisValueLabel(format: .dateTime.month(.abbreviated))
+                            .foregroundStyle(DetailPalette.secondaryText)
+                    }
+                }
+                .chartYAxis {
+                    AxisMarks(position: .leading, values: [27, 30, 33]) {
+                        AxisGridLine().foregroundStyle(DetailPalette.hairline)
+                        AxisValueLabel().foregroundStyle(DetailPalette.secondaryText)
+                    }
+                }
+                .frame(height: 170)
+
+                Text("Healthy \(profile.healthyWeight.lowerBound.formatted())–\(profile.healthyWeight.upperBound.formatted()) kg")
+                    .font(.caption)
+                    .foregroundStyle(DetailPalette.secondaryText)
+                    .frame(maxWidth: .infinity)
             }
         }
     }
@@ -365,55 +376,71 @@ struct WeightSection: View {
 
 struct PersonalitySection: View {
     let profile: AdoptionProfile
+    @Binding var openPanels: Set<DetailPanel>
 
-    private let columns = [GridItem(.flexible(), spacing: 12), GridItem(.flexible(), spacing: 12)]
+    private let columns = [GridItem(.flexible(), spacing: 10), GridItem(.flexible(), spacing: 10)]
+
+    /// Los rasgos más fuertes, para el resumen.
+    private var topTraits: Text {
+        let names = profile.traits.filter { $0.level == 5 }.prefix(2).map { Text($0.name) }
+        switch names.count {
+        case 0: return Text("Calm and balanced")
+        case 1: return names[0]
+        default: return Text("\(names[0]) · \(names[1])")
+        }
+    }
+
+    private var friends: Text {
+        let names = profile.compatibility.filter { $0.verdict == .yes }.prefix(2).map { Text($0.subject) }
+        switch names.count {
+        case 0: return Text("Best as an only pet")
+        case 1: return names[0]
+        default: return Text("\(names[0]) · \(names[1])")
+        }
+    }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 28) {
-            VStack(alignment: .leading, spacing: 10) {
-                DetailSectionHeader("Personality")
-                WhiteCard {
-                    VStack(alignment: .leading, spacing: 16) {
-                        VStack(spacing: 12) {
-                            ForEach(profile.traits) { trait in
-                                HStack {
-                                    Text(trait.name).font(.subheadline.weight(.medium))
-                                    Spacer()
-                                    HStack(spacing: 4) {
-                                        ForEach(1...5, id: \.self) { level in
-                                            Capsule()
-                                                .fill(level <= trait.level ? DetailPalette.gold : DetailPalette.hairline)
-                                                .frame(width: 26, height: 8)
-                                        }
+        VStack(spacing: 12) {
+            AccordionCard(title: "Personality", icon: .star, tint: DetailPalette.gold, summary: topTraits,
+                          panel: .personality, openPanels: $openPanels) {
+                VStack(alignment: .leading, spacing: 16) {
+                    VStack(spacing: 12) {
+                        ForEach(profile.traits) { trait in
+                            HStack {
+                                Text(trait.name).font(.subheadline.weight(.medium))
+                                Spacer()
+                                HStack(spacing: 4) {
+                                    ForEach(1...5, id: \.self) { level in
+                                        Capsule()
+                                            .fill(level <= trait.level ? DetailPalette.gold : DetailPalette.hairline)
+                                            .frame(width: 26, height: 8)
                                     }
                                 }
-                                .accessibilityElement(children: .ignore)
-                                .accessibilityLabel(Text(trait.name))
-                                .accessibilityValue(Text("\(trait.level) of 5"))
                             }
+                            .accessibilityElement(children: .ignore)
+                            .accessibilityLabel(Text(trait.name))
+                            .accessibilityValue(Text("\(trait.level) of 5"))
                         }
+                    }
 
-                        Divider().overlay(DetailPalette.hairline)
-
-                        VStack(alignment: .leading, spacing: 10) {
-                            DetailLabel("Knows how to")
-                            FlowLayout(spacing: 8) {
-                                ForEach(Array(profile.skills.enumerated()), id: \.offset) { _, skill in
-                                    Text(skill)
-                                        .font(.caption.weight(.semibold))
-                                        .padding(.horizontal, 10)
-                                        .padding(.vertical, 7)
-                                        .background(DetailPalette.fill, in: Capsule())
-                                }
+                    VStack(alignment: .leading, spacing: 10) {
+                        DetailLabel("Knows how to")
+                        FlowLayout(spacing: 8) {
+                            ForEach(Array(profile.skills.enumerated()), id: \.offset) { _, skill in
+                                Text(skill)
+                                    .font(.caption.weight(.semibold))
+                                    .padding(.horizontal, 10)
+                                    .padding(.vertical, 7)
+                                    .background(DetailPalette.fill, in: Capsule())
                             }
                         }
                     }
                 }
             }
 
-            VStack(alignment: .leading, spacing: 10) {
-                DetailSectionHeader("Gets along with")
-                LazyVGrid(columns: columns, spacing: 12) {
+            AccordionCard(title: "Gets along with", icon: .heart, tint: .pink, summary: friends,
+                          panel: .compatibility, openPanels: $openPanels) {
+                LazyVGrid(columns: columns, spacing: 10) {
                     ForEach(profile.compatibility) { item in
                         compatibilityTile(item)
                     }
@@ -428,24 +455,24 @@ struct PersonalitySection: View {
         case .caution: ("exclamationmark", DetailPalette.warning)
         case .no: ("xmark", DetailPalette.negative)
         }
-        return WhiteCard {
-            VStack(alignment: .leading, spacing: 6) {
-                HStack {
-                    Text(item.subject).font(.subheadline.weight(.semibold))
-                    Spacer()
-                    Image(systemName: symbol)
-                        .font(.caption.weight(.bold))
-                        .foregroundStyle(color)
-                        .frame(width: 22, height: 22)
-                        .background(color.opacity(0.14), in: Circle())
-                }
-                Text(item.note)
-                    .font(.caption)
-                    .foregroundStyle(DetailPalette.secondaryText)
-                    .lineLimit(2, reservesSpace: true)
+        return VStack(alignment: .leading, spacing: 6) {
+            HStack {
+                Text(item.subject).font(.subheadline.weight(.semibold))
+                Spacer()
+                Image(systemName: symbol)
+                    .font(.caption.weight(.bold))
+                    .foregroundStyle(color)
+                    .frame(width: 22, height: 22)
+                    .background(color.opacity(0.14), in: Circle())
             }
-            .frame(maxWidth: .infinity, alignment: .leading)
+            Text(item.note)
+                .font(.caption)
+                .foregroundStyle(DetailPalette.secondaryText)
+                .lineLimit(2, reservesSpace: true)
         }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(12)
+        .background(DetailPalette.fill, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
         .accessibilityElement(children: .combine)
     }
 }
@@ -456,20 +483,16 @@ struct AdoptionSection: View {
     let pet: FeedPet
     let profile: AdoptionProfile
     @Binding var applicationStarted: Bool
+    @Binding var openPanels: Set<DetailPanel>
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 28) {
-            VStack(alignment: .leading, spacing: 10) {
-                DetailSectionHeader("How to adopt \(pet.name)")
-                WhiteCard {
-                    VStack(alignment: .leading, spacing: 14) {
-                        HStack(alignment: .firstTextBaseline) {
-                            DetailLabel("Adoption fee")
-                            Spacer()
-                            Text(verbatim: profile.fee.pesos)
-                                .font(.title2.weight(.semibold))
-                                .monospacedDigit()
-                        }
+        VStack(spacing: 12) {
+            AccordionCard(title: "How to adopt \(pet.name)", icon: .document, tint: Theme.green,
+                          summary: Text("\(profile.fee.pesos) adoption fee"),
+                          panel: .adoption, openPanels: $openPanels) {
+                VStack(alignment: .leading, spacing: 16) {
+                    VStack(alignment: .leading, spacing: 10) {
+                        DetailLabel("The fee includes")
                         FlowLayout(spacing: 8) {
                             ForEach(Array(profile.feeIncludes.enumerated()), id: \.offset) { _, item in
                                 HStack(spacing: 6) {
@@ -484,13 +507,10 @@ struct AdoptionSection: View {
                             }
                         }
                     }
-                }
-            }
 
-            VStack(alignment: .leading, spacing: 10) {
-                DetailSectionHeader("You'll need")
-                WhiteCard(padding: 0) {
-                    VStack(spacing: 0) {
+                    VStack(alignment: .leading, spacing: 0) {
+                        DetailLabel("You'll need")
+                            .padding(.bottom, 4)
                         ForEach(Array(profile.requirements.enumerated()), id: \.offset) { index, requirement in
                             HStack(spacing: 12) {
                                 Image(systemName: "checkmark.circle")
@@ -498,42 +518,39 @@ struct AdoptionSection: View {
                                 Text(requirement).font(.subheadline)
                                 Spacer()
                             }
-                            .padding(.horizontal, 16)
-                            .padding(.vertical, 14)
+                            .padding(.vertical, 12)
                             if index < profile.requirements.count - 1 {
-                                Divider().overlay(DetailPalette.hairline).padding(.leading, 46)
+                                Divider().overlay(DetailPalette.hairline).padding(.leading, 30)
                             }
+                        }
+                    }
+                }
+            }
+
+            AccordionCard(title: "Where he lives now", icon: .location, tint: Theme.green,
+                          summary: Text(verbatim: profile.shelter.name),
+                          panel: .shelter, openPanels: $openPanels) {
+                VStack(alignment: .leading, spacing: 14) {
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text(verbatim: profile.shelter.address)
+                            .font(.subheadline)
+                        Text(profile.shelter.hours)
+                            .font(.subheadline)
+                            .foregroundStyle(DetailPalette.secondaryText)
+                    }
+                    HStack(spacing: 10) {
+                        if let phone = URL(string: "tel:\(profile.shelter.phone.filter(\.isNumber))") {
+                            shelterLink("Call", icon: "phone.fill", url: phone)
+                        }
+                        if let maps = URL(string: "maps://?q=\(profile.shelter.address.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? "")") {
+                            shelterLink("Directions", icon: "map.fill", url: maps)
                         }
                     }
                 }
             }
 
             StartAdoptionButton(isStarted: $applicationStarted, fullWidth: true)
-
-            VStack(alignment: .leading, spacing: 10) {
-                DetailSectionHeader("Where he lives now")
-                WhiteCard {
-                    VStack(alignment: .leading, spacing: 14) {
-                        VStack(alignment: .leading, spacing: 4) {
-                            Text(verbatim: profile.shelter.name).font(.headline)
-                            Text(verbatim: profile.shelter.address)
-                                .font(.subheadline)
-                                .foregroundStyle(DetailPalette.secondaryText)
-                            Text(profile.shelter.hours)
-                                .font(.subheadline)
-                                .foregroundStyle(DetailPalette.secondaryText)
-                        }
-                        HStack(spacing: 10) {
-                            if let phone = URL(string: "tel:\(profile.shelter.phone.filter(\.isNumber))") {
-                                shelterLink("Call", icon: "phone.fill", url: phone)
-                            }
-                            if let maps = URL(string: "maps://?q=\(profile.shelter.address.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? "")") {
-                                shelterLink("Directions", icon: "map.fill", url: maps)
-                            }
-                        }
-                    }
-                }
-            }
+                .padding(.top, 8)
         }
     }
 
@@ -546,6 +563,64 @@ struct AdoptionSection: View {
                 .frame(height: 44)
                 .background(DetailPalette.fill, in: Capsule())
         }
+    }
+}
+
+/// Tarjeta plegable: encabezado con ícono, título y resumen; al tocarla muestra el detalle.
+struct AccordionCard<Content: View>: View {
+    let title: LocalizedStringKey
+    let icon: Iconly
+    let tint: Color
+    let summary: Text
+    let panel: DetailPanel
+    @Binding var openPanels: Set<DetailPanel>
+    @ViewBuilder var content: Content
+
+    private var isOpen: Bool { openPanels.contains(panel) }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            Button {
+                withAnimation(.snappy(duration: 0.3)) {
+                    if isOpen { openPanels.remove(panel) } else { openPanels.insert(panel) }
+                }
+            } label: {
+                HStack(spacing: 12) {
+                    IconlyImage(icon, style: .bold, size: 18)
+                        .foregroundStyle(tint)
+                        .frame(width: 40, height: 40)
+                        .background(tint.opacity(0.12), in: Circle())
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(title)
+                            .font(.headline)
+                        summary
+                            .font(.subheadline)
+                            .foregroundStyle(DetailPalette.secondaryText)
+                            .lineLimit(1)
+                    }
+                    Spacer(minLength: 8)
+                    Image(systemName: "chevron.down")
+                        .font(.subheadline.weight(.semibold))
+                        .foregroundStyle(DetailPalette.secondaryText)
+                        .rotationEffect(.degrees(isOpen ? 180 : 0))
+                }
+                .padding(16)
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityAddTraits(isOpen ? [.isButton, .isSelected] : .isButton)
+            .sensoryFeedback(.selection, trigger: isOpen)
+
+            if isOpen {
+                Divider().overlay(DetailPalette.hairline)
+                content
+                    .padding(16)
+                    .transition(.opacity.combined(with: .move(edge: .top)))
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(DetailPalette.surface)
+        .cardStyle(cornerRadius: 22)
     }
 }
 
