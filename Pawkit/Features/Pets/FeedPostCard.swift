@@ -8,10 +8,9 @@ struct FeedPostCard: View {
     @State private var page = 0
     @State private var captionExpanded = false
     @State private var isSaved = false
-    @State private var adoptionRequested = false
 
     /// Alto (en puntos, desde abajo) que se desenfoca: lo justo para el contenido inferior.
-    private static let blurHeight: CGFloat = 250
+    private static let blurHeight: CGFloat = 190
 
     var body: some View {
         GeometryReader { proxy in
@@ -44,6 +43,17 @@ struct FeedPostCard: View {
 
     /// Arriba va la mascota en adopción (nombre, raza, fecha y ubicación); sin mascota, quien publica.
     private var header: some View {
+        HStack(alignment: .top) {
+            headerInfo
+            Spacer(minLength: 12)
+            saveButton
+        }
+        .padding(16)
+        .background(LinearGradient(colors: [.black.opacity(0.35), .clear],
+                                   startPoint: .top, endPoint: .bottom))
+    }
+
+    private var headerInfo: some View {
         VStack(alignment: .leading, spacing: 1) {
             if let pet = post.pet {
                 Text(verbatim: pet.name)
@@ -67,10 +77,6 @@ struct FeedPostCard: View {
             }
         }
         .foregroundStyle(.white)
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(16)
-        .background(LinearGradient(colors: [.black.opacity(0.35), .clear],
-                                   startPoint: .top, endPoint: .bottom))
     }
 
     private var footer: some View {
@@ -90,7 +96,6 @@ struct FeedPostCard: View {
                 caption
                 if let pet = post.pet {
                     profile(of: pet)
-                    actions(for: pet)
                 }
             }
             .padding(.horizontal, 16)
@@ -151,40 +156,19 @@ struct FeedPostCard: View {
             .frame(width: 1, height: 28)
     }
 
-    private func actions(for pet: FeedPet) -> some View {
-        HStack(spacing: 10) {
-            Button {
-                withAnimation(.snappy) { adoptionRequested = true }
-            } label: {
-                HStack(spacing: 6) {
-                    if adoptionRequested {
-                        Image(systemName: "checkmark")
-                    }
-                    Text(adoptionRequested ? "Request sent" : "Adopt \(pet.name)")
-                }
-                .font(.headline)
-                .foregroundStyle(.white)
-                .frame(maxWidth: .infinity)
-                .frame(height: 48)
-                .background(adoptionRequested ? Theme.greenDark : Theme.green, in: Capsule())
-            }
-            .buttonStyle(.plain)
-            .disabled(adoptionRequested)
-            .sensoryFeedback(.success, trigger: adoptionRequested)
-
-            Button {
-                withAnimation(.snappy) { isSaved.toggle() }
-            } label: {
-                IconlyImage(.heart, style: isSaved ? .bold : .light, size: 22)
-                    .foregroundStyle(isSaved ? .pink : .white)
-                    .frame(width: 48, height: 48)
-                    .background(.white.opacity(0.12), in: Circle())
-                    .overlay(Circle().strokeBorder(.white.opacity(0.7), lineWidth: 1))
-            }
-            .buttonStyle(.plain)
-            .accessibilityLabel(Text(isSaved ? "Saved" : "Save"))
-            .sensoryFeedback(.selection, trigger: isSaved)
+    private var saveButton: some View {
+        Button {
+            withAnimation(.snappy) { isSaved.toggle() }
+        } label: {
+            IconlyImage(.heart, style: isSaved ? .bold : .light, size: 22)
+                .foregroundStyle(isSaved ? .pink : .white)
+                .frame(width: 44, height: 44)
+                .background(.white.opacity(0.12), in: Circle())
+                .overlay(Circle().strokeBorder(.white.opacity(0.7), lineWidth: 1))
         }
+        .buttonStyle(.plain)
+        .accessibilityLabel(Text(isSaved ? "Saved" : "Save"))
+        .sensoryFeedback(.selection, trigger: isSaved)
     }
 }
 

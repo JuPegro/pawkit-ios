@@ -104,16 +104,6 @@
         }
       }
     },
-    "Adopt %@": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Adoptar a %@"
-          }
-        }
-      }
-    },
     "Age": {
       "localizations": {
         "es": {
@@ -690,16 +680,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Recomendado para ti"
-          }
-        }
-      }
-    },
-    "Request sent": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Solicitud enviada"
           }
         }
       }
