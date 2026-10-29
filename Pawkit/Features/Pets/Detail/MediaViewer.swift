@@ -64,6 +64,16 @@ struct MediaViewer: View {
                 .padding(.vertical, 6)
                 .background(.white.opacity(0.15), in: Capsule())
             Spacer()
+            if case .photo(let name) = media[index] {
+                ShareLink(item: Image(name), preview: SharePreview(Text("Photo"), image: Image(name))) {
+                    Image(systemName: "square.and.arrow.up")
+                        .font(.headline)
+                        .foregroundStyle(.white)
+                        .frame(width: 40, height: 40)
+                        .background(.white.opacity(0.15), in: Circle())
+                }
+                .accessibilityLabel(Text("Share"))
+            }
             Button {
                 dismiss()
             } label: {

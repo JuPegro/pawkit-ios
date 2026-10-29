@@ -1147,6 +1147,16 @@
         }
       }
     },
+    "Meet %@, a %@ looking for a home at %@. Found on Pawkit.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conoce a %1$@, un %2$@ que busca hogar en %3$@. Lo encontré en Pawkit."
+          }
+        }
+      }
+    },
     "Microchip": {
       "localizations": {
         "es": {
@@ -1623,6 +1633,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sexo"
+          }
+        }
+      }
+    },
+    "Share": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Compartir"
           }
         }
       }

@@ -63,6 +63,10 @@ struct PetDetailView: View {
         return Color(red: red * keep, green: green * keep, blue: blue * keep)
     }
 
+    private var shareMessage: Text {
+        Text("Meet \(pet.name), a \(Text(pet.breed)) looking for a home at \(profile.shelter.name). Found on Pawkit.")
+    }
+
     private var daysAtShelter: Int {
         Calendar.current.dateComponents([.day], from: profile.arrivedOn, to: .now).day ?? 0
     }
@@ -119,7 +123,16 @@ struct PetDetailView: View {
         .navigationBarTitleDisplayMode(.inline)
         .task { heroEdgeColor = sampledHeroEdgeColor() }
         .toolbar {
-            ToolbarItem(placement: .topBarTrailing) {
+            ToolbarItemGroup(placement: .topBarTrailing) {
+                if let photo = profile.photos.first {
+                    ShareLink(item: Image(photo),
+                              subject: Text(verbatim: pet.name),
+                              message: shareMessage,
+                              preview: SharePreview(Text(verbatim: pet.name), image: Image(photo))) {
+                        Image(systemName: "square.and.arrow.up")
+                    }
+                    .accessibilityLabel(Text("Share"))
+                }
                 Button {
                     withAnimation(.snappy) { isSaved.toggle() }
                 } label: {
