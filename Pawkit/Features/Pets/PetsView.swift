@@ -23,9 +23,6 @@ struct PetsView: View {
         NavigationStack {
             ScrollView {
                 VStack(spacing: 14) {
-                    header
-                    segmentPicker
-
                     switch segment {
                     case .forYou:
                         feed(FeedCatalog.items)
@@ -36,9 +33,24 @@ struct PetsView: View {
                     }
                 }
                 .padding(.horizontal, 16)
+                .padding(.top, 8)
                 .padding(.bottom, 16)
             }
             .background(Color(.systemGroupedBackground))
+            // Encabezado fijo; el feed pasa por debajo difuminándose.
+            .safeAreaInset(edge: .top, spacing: 0) {
+                VStack(spacing: 14) {
+                    header
+                    segmentPicker
+                }
+                .padding(.horizontal, 16)
+                .padding(.bottom, 6)
+                .background {
+                    EdgeFade(edge: .top, color: Color(.systemGroupedBackground))
+                        .padding(.bottom, -32)
+                        .ignoresSafeArea(edges: .top)
+                }
+            }
             .reservesTabBarSpace()
             .toolbar(.hidden, for: .navigationBar)
             .sheet(isPresented: $isAddingPet) {
