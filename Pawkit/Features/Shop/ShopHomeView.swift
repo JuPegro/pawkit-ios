@@ -42,18 +42,23 @@ private struct ShopHeader: View {
     var body: some View {
         VStack(spacing: 12) {
             HStack(spacing: 10) {
-                Label("Pawkit", systemImage: "pawprint.fill")
-                    .font(.title2.weight(.heavy))
-                    .foregroundStyle(.white)
+                HStack(spacing: 6) {
+                    IconlyImage(.paw, style: .bold, size: 28)
+                    Text("Pawkit").font(.title2.weight(.heavy))
+                }
+                .foregroundStyle(.white)
                 Spacer()
-                Label("Santo Domingo", systemImage: "location.fill")
-                    .font(.caption.weight(.semibold))
-                    .padding(.horizontal, 10)
-                    .padding(.vertical, 6)
-                    .background(.white, in: Capsule())
-                    .foregroundStyle(.primary)
-                Image(systemName: "bell")
-                    .font(.title3)
+                HStack(spacing: 4) {
+                    IconlyImage(.location, style: .bold, size: 16)
+                        .foregroundStyle(Theme.green)
+                    Text("Santo Domingo")
+                }
+                .font(.caption.weight(.semibold))
+                .padding(.horizontal, 10)
+                .padding(.vertical, 6)
+                .background(.white, in: Capsule())
+                .foregroundStyle(.primary)
+                IconlyImage(.notification, size: 26)
                     .foregroundStyle(.white)
                     .overlay(alignment: .topTrailing) {
                         Text("3")
@@ -66,14 +71,13 @@ private struct ShopHeader: View {
             }
 
             HStack(spacing: 10) {
-                Image(systemName: "camera")
+                IconlyImage(.camera, size: 22)
                     .foregroundStyle(.secondary)
                 Divider().frame(height: 20)
                 TextField("Alimento para perros", text: $searchText)
                     .submitLabel(.search)
                 Button {} label: {
-                    Image(systemName: "magnifyingglass")
-                        .font(.headline)
+                    IconlyImage(.search, size: 20)
                         .foregroundStyle(.white)
                         .padding(.horizontal, 18)
                         .padding(.vertical, 8)
@@ -215,19 +219,18 @@ private struct CouponCard: View {
 private struct SavingsStrip: View {
     var body: some View {
         HStack(spacing: 12) {
-            item(symbol: "tag.fill", title: "Precios bajos", subtitle: "Ahorra en alimento ›")
+            item(icon: .discount, title: "Precios bajos", subtitle: "Ahorra en alimento ›")
             Divider().frame(height: 34)
-            item(symbol: "shippingbox.fill", title: "Envío gratis", subtitle: "Desde RD$1,500")
+            item(icon: .bag, title: "Envío gratis", subtitle: "Desde RD$1,500")
         }
         .padding(12)
         .background(Theme.greenLight.opacity(0.7), in: RoundedRectangle(cornerRadius: 14))
         .padding(.horizontal)
     }
 
-    private func item(symbol: String, title: String, subtitle: String) -> some View {
+    private func item(icon: Iconly, title: String, subtitle: String) -> some View {
         HStack(spacing: 10) {
-            Image(systemName: symbol)
-                .font(.title3)
+            IconlyImage(icon, style: .bold, size: 26)
                 .foregroundStyle(Theme.green)
             VStack(alignment: .leading, spacing: 2) {
                 Text(title).font(.subheadline.weight(.semibold))
@@ -245,26 +248,25 @@ private struct SavingsStrip: View {
 private struct QuickActionsRow: View {
     private struct Action: Identifiable {
         let title: String
-        let symbol: String
+        let icon: Iconly
         let color: Color
         var badge: String?
         var id: String { title }
     }
 
     private let actions = [
-        Action(title: "Puntos", symbol: "star.fill", color: .orange, badge: "+10"),
-        Action(title: "Vacunas", symbol: "syringe.fill", color: .blue),
-        Action(title: "Farmacia", symbol: "cross.case.fill", color: .red),
-        Action(title: "Grooming", symbol: "scissors", color: .purple),
-        Action(title: "Adopta", symbol: "heart.fill", color: .pink),
+        Action(title: "Puntos", icon: .star, color: .orange, badge: "+10"),
+        Action(title: "Vacunas", icon: .shieldDone, color: .blue),
+        Action(title: "Farmacia", icon: .activity, color: .red),
+        Action(title: "Consulta", icon: .chat, color: .purple),
+        Action(title: "Adopta", icon: .heart, color: .pink),
     ]
 
     var body: some View {
         HStack(alignment: .top) {
             ForEach(actions) { action in
                 VStack(spacing: 6) {
-                    Image(systemName: action.symbol)
-                        .font(.title2)
+                    IconlyImage(action.icon, style: .bold, size: 26)
                         .foregroundStyle(.white)
                         .frame(width: 52, height: 52)
                         .background(action.color.gradient, in: RoundedRectangle(cornerRadius: 14))
@@ -300,15 +302,18 @@ private struct SectionHeader: View {
         HStack(spacing: 8) {
             Text(title).font(.title2.bold())
             if let badge {
-                Label(badge, systemImage: "bag.fill")
-                    .font(.caption.weight(.semibold))
+                HStack(spacing: 4) {
+                    IconlyImage(.bag, style: .bold, size: 14)
+                    Text(badge)
+                }
+                .font(.caption.weight(.semibold))
                     .foregroundStyle(Theme.greenDark)
                     .padding(.horizontal, 8)
                     .padding(.vertical, 4)
                     .background(Theme.greenLight, in: Capsule())
             }
             Spacer()
-            Image(systemName: "chevron.right")
+            IconlyImage(.arrowRight, size: 22)
                 .foregroundStyle(.secondary)
         }
         .padding(.horizontal)
@@ -394,7 +399,7 @@ private struct ProductCard: View {
             }
 
             HStack(spacing: 4) {
-                Image(systemName: "star.fill").foregroundStyle(.orange)
+                IconlyImage(.star, style: .bold, size: 12).foregroundStyle(.orange)
                 Text(product.rating.formatted(.number.precision(.fractionLength(1))))
                 Text("· \(product.sold.formatted(.number.notation(.compactName))) vendidos")
                     .lineLimit(1)
@@ -403,10 +408,9 @@ private struct ProductCard: View {
                     cart.add(product)
                     addedCount += 1
                 } label: {
-                    Image(systemName: "cart.badge.plus")
-                        .font(.subheadline.weight(.semibold))
+                    IconlyImage(.buy, style: .bold, size: 16)
                         .foregroundStyle(.white)
-                        .padding(6)
+                        .padding(7)
                         .background(Theme.green, in: Circle())
                 }
                 .sensoryFeedback(.increase, trigger: addedCount)
@@ -424,8 +428,7 @@ private struct PerkBanner: View {
 
     var body: some View {
         HStack(spacing: 10) {
-            Image(systemName: "gift.fill")
-                .font(.headline)
+            IconlyImage(.ticketStar, style: .bold, size: 22)
                 .foregroundStyle(Theme.greenDark)
                 .frame(width: 34, height: 34)
                 .background(Theme.highlight, in: RoundedRectangle(cornerRadius: 8))

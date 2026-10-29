@@ -15,13 +15,13 @@ enum AppTab: Hashable, CaseIterable {
         }
     }
 
-    var symbol: String {
+    var icon: Iconly {
         switch self {
-        case .home: "house.fill"
-        case .pets: "pawprint.fill"
-        case .appointments: "calendar"
-        case .profile: "person.fill"
-        case .cart: "cart.fill"
+        case .home: .home
+        case .pets: .paw
+        case .appointments: .calendar
+        case .profile: .user
+        case .cart: .buy
         }
     }
 }
@@ -50,8 +50,7 @@ struct PawkitTabBar: View {
                     Button {
                         withAnimation(.snappy) { selection = tab }
                     } label: {
-                        Image(systemName: tab.symbol)
-                            .font(.system(size: 20, weight: .semibold))
+                        IconlyImage(tab.icon, style: selection == tab ? .bold : .light)
                             .foregroundStyle(selection == tab ? Theme.green : .primary)
                             .frame(width: 54, height: 54)
                             .background {
@@ -75,8 +74,7 @@ struct PawkitTabBar: View {
             Button {
                 withAnimation(.snappy) { selection = .cart }
             } label: {
-                Image(systemName: AppTab.cart.symbol)
-                    .font(.system(size: 22, weight: .semibold))
+                IconlyImage(AppTab.cart.icon, style: .bold, size: 26)
                     .foregroundStyle(.white)
                     .frame(width: 64, height: 64)
                     .overlay(alignment: .topTrailing) {
