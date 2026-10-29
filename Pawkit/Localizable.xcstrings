@@ -434,6 +434,16 @@
         }
       }
     },
+    "Max is looking for a forever home 🏡 Friendly, vaccinated and great with kids.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Max busca un hogar para siempre 🏡 Cariñoso, vacunado y excelente con niños."
+          }
+        }
+      }
+    },
     "Medium orthopedic bed": {
       "localizations": {
         "es": {
@@ -690,16 +700,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Inicia sesión para gestionar tu cuenta."
-          }
-        }
-      }
-    },
-    "Spa day for Max 🛁🐶 Fresh cut and ready for the weekend. Book your grooming in the app!": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Día de spa para Max 🛁🐶 Recién cortado y listo para el fin de semana. ¡Agenda tu grooming en la app!"
           }
         }
       }

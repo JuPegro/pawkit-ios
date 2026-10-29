@@ -9,7 +9,7 @@ struct FeedPostCard: View {
     @State private var captionExpanded = false
 
     /// Desde qué fracción de la altura empieza el desenfoque.
-    private static let blurStart: CGFloat = 0.64
+    private static let blurStart: CGFloat = 0.75
 
     var body: some View {
         carousel
@@ -37,13 +37,22 @@ struct FeedPostCard: View {
         .tabViewStyle(.page(indexDisplayMode: .never))
     }
 
+    /// Arriba va la mascota en adopción (nombre, raza y fecha); sin mascota, quien publica.
     private var header: some View {
         VStack(alignment: .leading, spacing: 1) {
-            Text(verbatim: post.author.name)
-                .font(.headline)
-            Text(post.date, format: .relative(presentation: .named))
-                .font(.subheadline)
-                .opacity(0.8)
+            if let pet = post.pet {
+                Text(verbatim: pet.name)
+                    .font(.system(size: 28, weight: .bold, design: .rounded))
+                Text("\(Text(pet.breed)) · \(Text(post.date, format: .relative(presentation: .named)))")
+                    .font(.subheadline.weight(.medium))
+                    .opacity(0.85)
+            } else {
+                Text(verbatim: post.author.name)
+                    .font(.headline)
+                Text(post.date, format: .relative(presentation: .named))
+                    .font(.subheadline)
+                    .opacity(0.8)
+            }
         }
         .foregroundStyle(.white)
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -65,20 +74,8 @@ struct FeedPostCard: View {
                 .frame(maxWidth: .infinity)
             }
 
-            VStack(alignment: .leading, spacing: 6) {
-                if let pet = post.pet {
-                    VStack(alignment: .leading, spacing: 0) {
-                        Text(verbatim: pet.name)
-                            .font(.system(size: 34, weight: .bold, design: .rounded))
-                        Text(pet.breed)
-                            .font(.subheadline.weight(.medium))
-                            .opacity(0.85)
-                    }
-                    .foregroundStyle(.white)
-                }
-                caption
-            }
-            .padding(.horizontal, 16)
+            caption
+                .padding(.horizontal, 16)
         }
         .padding(.bottom, 20)
     }

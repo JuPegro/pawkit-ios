@@ -102,7 +102,7 @@ enum FeedCatalog {
 
     static let items: [FeedItem] = [
         .post(FeedPost(
-            author: FeedAuthor(name: "Happy Tails Grooming", initials: "HT", color: .orange, isFollowed: true),
+            author: FeedAuthor(name: "Hogar Animal RD", initials: "HA", color: .orange, isFollowed: true),
             pet: FeedPet(name: "Max", breed: "Golden Retriever"),
             date: ago(hours: 3),
             slides: [
@@ -110,7 +110,7 @@ enum FeedCatalog {
                 FeedSlide(symbol: "bubbles.and.sparkles.fill", colors: [.teal, .blue]),
                 FeedSlide(symbol: "scissors", colors: [.purple, .pink]),
             ],
-            caption: "Spa day for Max 🛁🐶 Fresh cut and ready for the weekend. Book your grooming in the app!"
+            caption: "Max is looking for a forever home 🏡 Friendly, vaccinated and great with kids."
         )),
     ]
 }
