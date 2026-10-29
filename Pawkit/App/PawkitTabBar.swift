@@ -64,9 +64,12 @@ struct PawkitTabBar: View {
     let cartCount: Int
     @Namespace private var indicator
     @Namespace private var glass
+    /// Mientras el carrito entra o sale el vidrio se funde con la cápsula;
+    /// en reposo el spacing queda por debajo de `cartGap` y son dos piezas separadas.
+    @State private var glassMerges = false
 
     var body: some View {
-        GlassGroup(spacing: 20) {
+        GlassGroup(spacing: glassMerges ? 24 : Self.cartGap - 4) {
             // La cápsula siempre queda centrada; el carrito brota de su borde derecho.
             tabsCapsule
                 .overlay(alignment: .trailing) {
@@ -80,6 +83,13 @@ struct PawkitTabBar: View {
         .frame(maxWidth: .infinity)
         .frame(height: Self.height)
         .animation(.spring(duration: 0.55, bounce: 0.3), value: cartCount > 0)
+        .onChange(of: cartCount > 0) {
+            glassMerges = true
+            Task {
+                try? await Task.sleep(for: .seconds(0.45))
+                withAnimation(.smooth(duration: 0.3)) { glassMerges = false }
+            }
+        }
         .sensoryFeedback(.selection, trigger: selection)
     }
 
