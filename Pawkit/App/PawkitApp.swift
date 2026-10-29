@@ -1,7 +1,7 @@
 import SwiftUI
 
 @main
-struct VeterinaryApp: App {
+struct PawkitApp: App {
     @State private var petStore = PetStore()
 
     var body: some Scene {

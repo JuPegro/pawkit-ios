@@ -12,24 +12,24 @@
 			containerPortal = A10000000000000000000001 /* Project object */;
 			proxyType = 1;
 			remoteGlobalIDString = A10000000000000000000010;
-			remoteInfo = Veterinary;
+			remoteInfo = Pawkit;
 		};
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
-		A10000000000000000000004 /* Veterinary.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Veterinary.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		A10000000000000000000005 /* VeterinaryTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = VeterinaryTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		A10000000000000000000004 /* Pawkit.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Pawkit.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		A10000000000000000000005 /* PawkitTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = PawkitTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
-		A10000000000000000000006 /* Veterinary */ = {
+		A10000000000000000000006 /* Pawkit */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
-			path = Veterinary;
+			path = Pawkit;
 			sourceTree = "<group>";
 		};
-		A10000000000000000000007 /* VeterinaryTests */ = {
+		A10000000000000000000007 /* PawkitTests */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
-			path = VeterinaryTests;
+			path = PawkitTests;
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
@@ -55,8 +55,8 @@
 		A10000000000000000000002 = {
 			isa = PBXGroup;
 			children = (
-				A10000000000000000000006 /* Veterinary */,
-				A10000000000000000000007 /* VeterinaryTests */,
+				A10000000000000000000006 /* Pawkit */,
+				A10000000000000000000007 /* PawkitTests */,
 				A10000000000000000000003 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -64,8 +64,8 @@
 		A10000000000000000000003 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				A10000000000000000000004 /* Veterinary.app */,
-				A10000000000000000000005 /* VeterinaryTests.xctest */,
+				A10000000000000000000004 /* Pawkit.app */,
+				A10000000000000000000005 /* PawkitTests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -73,9 +73,9 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		A10000000000000000000010 /* Veterinary */ = {
+		A10000000000000000000010 /* Pawkit */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = A10000000000000000000043 /* Build configuration list for PBXNativeTarget "Veterinary" */;
+			buildConfigurationList = A10000000000000000000043 /* Build configuration list for PBXNativeTarget "Pawkit" */;
 			buildPhases = (
 				A10000000000000000000011 /* Sources */,
 				A10000000000000000000012 /* Frameworks */,
@@ -86,16 +86,16 @@
 			dependencies = (
 			);
 			fileSystemSynchronizedGroups = (
-				A10000000000000000000006 /* Veterinary */,
+				A10000000000000000000006 /* Pawkit */,
 			);
-			name = Veterinary;
-			productName = Veterinary;
-			productReference = A10000000000000000000004 /* Veterinary.app */;
+			name = Pawkit;
+			productName = Pawkit;
+			productReference = A10000000000000000000004 /* Pawkit.app */;
 			productType = "com.apple.product-type.application";
 		};
-		A10000000000000000000020 /* VeterinaryTests */ = {
+		A10000000000000000000020 /* PawkitTests */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = A10000000000000000000046 /* Build configuration list for PBXNativeTarget "VeterinaryTests" */;
+			buildConfigurationList = A10000000000000000000046 /* Build configuration list for PBXNativeTarget "PawkitTests" */;
 			buildPhases = (
 				A10000000000000000000021 /* Sources */,
 				A10000000000000000000022 /* Frameworks */,
@@ -107,11 +107,11 @@
 				A10000000000000000000031 /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
-				A10000000000000000000007 /* VeterinaryTests */,
+				A10000000000000000000007 /* PawkitTests */,
 			);
-			name = VeterinaryTests;
-			productName = VeterinaryTests;
-			productReference = A10000000000000000000005 /* VeterinaryTests.xctest */;
+			name = PawkitTests;
+			productName = PawkitTests;
+			productReference = A10000000000000000000005 /* PawkitTests.xctest */;
 			productType = "com.apple.product-type.bundle.unit-test";
 		};
 /* End PBXNativeTarget section */
@@ -133,7 +133,7 @@
 					};
 				};
 			};
-			buildConfigurationList = A10000000000000000000040 /* Build configuration list for PBXProject "Veterinary" */;
+			buildConfigurationList = A10000000000000000000040 /* Build configuration list for PBXProject "Pawkit" */;
 			developmentRegion = es;
 			hasScannedForEncodings = 0;
 			knownRegions = (
@@ -148,8 +148,8 @@
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				A10000000000000000000010 /* Veterinary */,
-				A10000000000000000000020 /* VeterinaryTests */,
+				A10000000000000000000010 /* Pawkit */,
+				A10000000000000000000020 /* PawkitTests */,
 			);
 		};
 /* End PBXProject section */
@@ -191,7 +191,7 @@
 /* Begin PBXTargetDependency section */
 		A10000000000000000000031 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
-			target = A10000000000000000000010 /* Veterinary */;
+			target = A10000000000000000000010 /* Pawkit */;
 			targetProxy = A10000000000000000000030 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
@@ -257,7 +257,7 @@
 				CURRENT_PROJECT_VERSION = 1;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_CFBundleDisplayName = Veterinary;
+				INFOPLIST_KEY_CFBundleDisplayName = Pawkit;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -268,7 +268,7 @@
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 0.1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.jupegro.veterinary;
+				PRODUCT_BUNDLE_IDENTIFIER = com.jupegro.pawkit;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
@@ -285,7 +285,7 @@
 				CURRENT_PROJECT_VERSION = 1;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_CFBundleDisplayName = Veterinary;
+				INFOPLIST_KEY_CFBundleDisplayName = Pawkit;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -296,7 +296,7 @@
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 0.1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.jupegro.veterinary;
+				PRODUCT_BUNDLE_IDENTIFIER = com.jupegro.pawkit;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
@@ -312,12 +312,12 @@
 				CURRENT_PROJECT_VERSION = 1;
 				GENERATE_INFOPLIST_FILE = YES;
 				MARKETING_VERSION = 0.1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.jupegro.veterinary.tests;
+				PRODUCT_BUNDLE_IDENTIFIER = com.jupegro.pawkit.tests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = NO;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Veterinary.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Veterinary";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Pawkit.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Pawkit";
 			};
 			name = Debug;
 		};
@@ -329,19 +329,19 @@
 				CURRENT_PROJECT_VERSION = 1;
 				GENERATE_INFOPLIST_FILE = YES;
 				MARKETING_VERSION = 0.1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.jupegro.veterinary.tests;
+				PRODUCT_BUNDLE_IDENTIFIER = com.jupegro.pawkit.tests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = NO;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Veterinary.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Veterinary";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Pawkit.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Pawkit";
 			};
 			name = Release;
 		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		A10000000000000000000040 /* Build configuration list for PBXProject "Veterinary" */ = {
+		A10000000000000000000040 /* Build configuration list for PBXProject "Pawkit" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				A10000000000000000000041 /* Debug */,
@@ -350,7 +350,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		A10000000000000000000043 /* Build configuration list for PBXNativeTarget "Veterinary" */ = {
+		A10000000000000000000043 /* Build configuration list for PBXNativeTarget "Pawkit" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				A10000000000000000000044 /* Debug */,
@@ -359,7 +359,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		A10000000000000000000046 /* Build configuration list for PBXNativeTarget "VeterinaryTests" */ = {
+		A10000000000000000000046 /* Build configuration list for PBXNativeTarget "PawkitTests" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				A10000000000000000000047 /* Debug */,

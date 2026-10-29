@@ -1,6 +1,6 @@
 import Foundation
 import Testing
-@testable import Veterinary
+@testable import Pawkit
 
 struct PetTests {
     @Test func ageIsComputedInFullYears() {
