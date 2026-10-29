@@ -394,6 +394,16 @@
         }
       }
     },
+    "Golden Retriever": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Golden Retriever"
+          }
+        }
+      }
+    },
     "Health": {
       "localizations": {
         "es": {

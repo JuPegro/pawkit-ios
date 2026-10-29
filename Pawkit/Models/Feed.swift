@@ -18,9 +18,16 @@ struct FeedSlide: Identifiable {
     var video: String?
 }
 
+/// La mascota protagonista de una publicación.
+struct FeedPet {
+    let name: String
+    let breed: LocalizedStringResource
+}
+
 struct FeedPost: Identifiable {
     let id = UUID()
     let author: FeedAuthor
+    var pet: FeedPet?
     let date: Date
     let slides: [FeedSlide]
     let caption: LocalizedStringResource
@@ -96,6 +103,7 @@ enum FeedCatalog {
     static let items: [FeedItem] = [
         .post(FeedPost(
             author: FeedAuthor(name: "Happy Tails Grooming", initials: "HT", color: .orange, isFollowed: true),
+            pet: FeedPet(name: "Max", breed: "Golden Retriever"),
             date: ago(hours: 3),
             slides: [
                 FeedSlide(symbol: "dog.fill", colors: [.orange, .pink], video: "golden-spa"),

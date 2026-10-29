@@ -9,14 +9,14 @@ struct FeedPostCard: View {
     @State private var captionExpanded = false
 
     /// Desde qué fracción de la altura empieza el desenfoque.
-    private static let blurStart: CGFloat = 0.5
+    private static let blurStart: CGFloat = 0.64
 
     var body: some View {
         carousel
             .overlay {
                 // Degradado oscuro sobre la parte desenfocada para el contraste del texto blanco.
                 LinearGradient(stops: [
-                    .init(color: .black.opacity(0), location: Self.blurStart - 0.05),
+                    .init(color: .black.opacity(0), location: Self.blurStart - 0.1),
                     .init(color: .black.opacity(0.5), location: 1),
                 ], startPoint: .top, endPoint: .bottom)
                 .allowsHitTesting(false)
@@ -65,8 +65,20 @@ struct FeedPostCard: View {
                 .frame(maxWidth: .infinity)
             }
 
-            caption
-                .padding(.horizontal, 16)
+            VStack(alignment: .leading, spacing: 6) {
+                if let pet = post.pet {
+                    VStack(alignment: .leading, spacing: 0) {
+                        Text(verbatim: pet.name)
+                            .font(.system(size: 34, weight: .bold, design: .rounded))
+                        Text(pet.breed)
+                            .font(.subheadline.weight(.medium))
+                            .opacity(0.85)
+                    }
+                    .foregroundStyle(.white)
+                }
+                caption
+            }
+            .padding(.horizontal, 16)
         }
         .padding(.bottom, 20)
     }
