@@ -100,24 +100,37 @@ struct GallerySection: View {
     let profile: AdoptionProfile
 
     @State private var videoOnScreen = false
+    @State private var viewerStart: MediaViewer.Start?
     @Environment(\.isTabActive) private var isTabActive
     @Environment(\.scenePhase) private var scenePhase
+
+    /// Lo mismo que muestra la galería, en el mismo orden, para el visor a pantalla completa.
+    private var media: [GalleryMedia] {
+        var items = profile.photos.prefix(3).map(GalleryMedia.photo)
+        if let video = profile.playVideo { items.append(.video(video)) }
+        items += profile.photos.dropFirst(3).map(GalleryMedia.photo)
+        return items
+    }
 
     var body: some View {
         VStack(spacing: 10) {
             HStack(spacing: 10) {
                 photo(profile.photos[0])
                     .frame(height: 320)
+                    .onTapGesture { open(.photo(profile.photos[0])) }
                 VStack(spacing: 10) {
                     photo(profile.photos[1])
+                        .onTapGesture { open(.photo(profile.photos[1])) }
                     photo(profile.photos[2])
+                        .onTapGesture { open(.photo(profile.photos[2])) }
                 }
                 .frame(height: 320)
             }
 
             if let video = profile.playVideo {
                 LoopingVideoView(resource: video,
-                                 isPlaying: videoOnScreen && isTabActive && scenePhase == .active)
+                                 isPlaying: videoOnScreen && isTabActive && scenePhase == .active
+                                     && viewerStart == nil)
                     .frame(height: 440)
                     .frame(maxWidth: .infinity)
                     .overlay(alignment: .topLeading) {
@@ -135,6 +148,8 @@ struct GallerySection: View {
                     }
                     .clipShape(RoundedRectangle(cornerRadius: 28, style: .continuous))
                     .tracksOnScreen($videoOnScreen, threshold: 0.4)
+                    .contentShape(Rectangle())
+                    .onTapGesture { open(.video(video)) }
             }
 
             photo(profile.photos[3])
@@ -143,8 +158,17 @@ struct GallerySection: View {
                     caption(title: "Gentle with kids", detail: "Here with Sofía, a shelter volunteer")
                 }
                 .clipShape(RoundedRectangle(cornerRadius: 28, style: .continuous))
+                .onTapGesture { open(.photo(profile.photos[3])) }
         }
         .foregroundStyle(.white)
+        .fullScreenCover(item: $viewerStart) { start in
+            MediaViewer(media: media, index: start.index)
+        }
+    }
+
+    private func open(_ item: GalleryMedia) {
+        guard let index = media.firstIndex(of: item) else { return }
+        viewerStart = MediaViewer.Start(index: index)
     }
 
     private func photo(_ name: String) -> some View {
@@ -155,7 +179,10 @@ struct GallerySection: View {
                     .scaledToFill()
             }
             .clipShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
-            .accessibilityHidden(true)
+            .contentShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
+            .accessibilityElement()
+            .accessibilityLabel(Text("Photo"))
+            .accessibilityAddTraits(.isButton)
     }
 
     private func caption(title: LocalizedStringKey, detail: LocalizedStringKey) -> some View {

@@ -537,6 +537,16 @@
         }
       }
     },
+    "Close": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cerrar"
+          }
+        }
+      }
+    },
     "Clumping cat litter 10 kg": {
       "localizations": {
         "es": {
@@ -1423,6 +1433,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Farmacia"
+          }
+        }
+      }
+    },
+    "Photo": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Foto"
           }
         }
       }

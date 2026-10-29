@@ -33,19 +33,21 @@ final class LoopingVideoCache {
 struct LoopingVideoView: View {
     let resource: String
     var isPlaying = true
+    /// `true` llena el espacio recortando; `false` muestra el video completo.
+    var fills = true
 
     var body: some View {
         ZStack {
             if let poster = UIImage(named: "\(resource)-poster.jpg") {
                 Image(uiImage: poster)
                     .resizable()
-                    .scaledToFill()
+                    .aspectRatio(contentMode: fills ? .fill : .fit)
             } else {
                 Color.black
             }
 
             if let player = LoopingVideoCache.shared.player(for: resource) {
-                PlayerLayerView(player: player)
+                PlayerLayerView(player: player, fills: fills)
                     .onAppear { update(player) }
                     .onChange(of: isPlaying) { update(player) }
             }
@@ -64,16 +66,18 @@ struct LoopingVideoView: View {
 
 private struct PlayerLayerView: UIViewRepresentable {
     let player: AVPlayer
+    var fills = true
 
     func makeUIView(context: Context) -> PlayerUIView {
         let view = PlayerUIView()
         view.playerLayer.player = player
-        view.playerLayer.videoGravity = .resizeAspectFill
+        view.playerLayer.videoGravity = fills ? .resizeAspectFill : .resizeAspect
         return view
     }
 
     func updateUIView(_ view: PlayerUIView, context: Context) {
         view.playerLayer.player = player
+        view.playerLayer.videoGravity = fills ? .resizeAspectFill : .resizeAspect
     }
 
     final class PlayerUIView: UIView {
