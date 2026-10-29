@@ -33,9 +33,11 @@ struct PetsView: View {
                     }
                 }
                 .padding(.horizontal, 16)
-                .padding(.top, 8)
                 .padding(.bottom, 16)
             }
+            // Margen como contentMargins (no padding) para que el snapping lo respete.
+            .contentMargins(.top, 8, for: .scrollContent)
+            .snapsToCards()
             .background(Color(.systemGroupedBackground))
             // Encabezado fijo; el feed pasa por debajo difuminándose.
             .safeAreaInset(edge: .top, spacing: 0) {
@@ -135,6 +137,19 @@ struct PetsView: View {
                     }
                 }
             }
+            .scrollTargetLayout()
+        }
+    }
+}
+
+private extension View {
+    /// Al soltar el scroll la tarjeta más cercana se acomoda arriba; en iOS 18+ avanza de a una.
+    @ViewBuilder
+    func snapsToCards() -> some View {
+        if #available(iOS 18.0, *) {
+            scrollTargetBehavior(.viewAligned(limitBehavior: .alwaysByOne))
+        } else {
+            scrollTargetBehavior(.viewAligned)
         }
     }
 }

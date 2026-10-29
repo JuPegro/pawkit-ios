@@ -60,7 +60,7 @@ struct FeedPostCard: View {
             }
         }
         .tabViewStyle(.page(indexDisplayMode: .never))
-        .frame(height: 420)
+        .frame(height: 360)
         .overlay(alignment: .bottom) {
             VStack(alignment: .leading, spacing: 12) {
                 if post.slides.count > 1 {
@@ -162,10 +162,10 @@ private struct FeedSlideView: View {
                 .offset(x: -130, y: 90)
 
             Image(systemName: slide.symbol)
-                .font(.system(size: 150, weight: .bold))
+                .font(.system(size: 120, weight: .bold))
                 .foregroundStyle(.white.opacity(0.95))
                 .shadow(color: .black.opacity(0.15), radius: 20, y: 10)
-                .offset(y: slide.headline == nil ? 0 : -40)
+                .offset(y: slide.headline == nil ? 0 : -50)
 
             if let headline = slide.headline {
                 VStack(spacing: 2) {
@@ -179,7 +179,7 @@ private struct FeedSlideView: View {
                 .foregroundStyle(.white)
                 .shadow(color: .black.opacity(0.2), radius: 6, y: 3)
                 .frame(maxHeight: .infinity, alignment: .bottom)
-                .padding(.bottom, 90)
+                .padding(.bottom, 78)
             }
         }
     }
