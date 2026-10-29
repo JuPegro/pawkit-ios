@@ -194,9 +194,8 @@ struct HealthSection: View {
     }
 
     var body: some View {
-        VStack(spacing: 12) {
-            AccordionCard(title: "Vaccinations", icon: .shieldDone, tint: DetailPalette.positive,
-                          summary: Text("\(currentCount) of \(profile.vaccines.count) current"),
+        VStack(spacing: 0) {
+            AccordionCard(title: "Vaccinations", isFirst: true, summary: Text("\(currentCount) of \(profile.vaccines.count) current"),
                           panel: .vaccines, openPanels: $openPanels) {
                 VStack(spacing: 0) {
                     ForEach(profile.vaccines) { vaccine in
@@ -208,8 +207,7 @@ struct HealthSection: View {
                 }
             }
 
-            AccordionCard(title: "Lab results", icon: .activity, tint: DetailPalette.gold,
-                          summary: toWatch == 0
+            AccordionCard(title: "Lab results", summary: toWatch == 0
                               ? Text("All clear · \(profile.clinic)")
                               : Text("\(toWatch) to watch · \(profile.clinic)"),
                           panel: .labs, openPanels: $openPanels) {
@@ -311,8 +309,7 @@ struct WeightSection: View {
     }
 
     var body: some View {
-        AccordionCard(title: "Weight over time", icon: .chart, tint: DetailPalette.gold,
-                      summary: Text("\(weight) kg · within the healthy range"),
+        AccordionCard(title: "Weight over time", summary: Text("\(weight) kg · within the healthy range"),
                       panel: .weight, openPanels: $openPanels) {
             VStack(alignment: .leading, spacing: 16) {
                 HStack(alignment: .firstTextBaseline, spacing: 6) {
@@ -400,8 +397,8 @@ struct PersonalitySection: View {
     }
 
     var body: some View {
-        VStack(spacing: 12) {
-            AccordionCard(title: "Personality", icon: .star, tint: DetailPalette.gold, summary: topTraits,
+        VStack(spacing: 0) {
+            AccordionCard(title: "Personality", summary: topTraits,
                           panel: .personality, openPanels: $openPanels) {
                 VStack(alignment: .leading, spacing: 16) {
                     VStack(spacing: 12) {
@@ -438,7 +435,7 @@ struct PersonalitySection: View {
                 }
             }
 
-            AccordionCard(title: "Gets along with", icon: .heart, tint: .pink, summary: friends,
+            AccordionCard(title: "Gets along with", summary: friends,
                           panel: .compatibility, openPanels: $openPanels) {
                 LazyVGrid(columns: columns, spacing: 10) {
                     ForEach(profile.compatibility) { item in
@@ -482,13 +479,11 @@ struct PersonalitySection: View {
 struct AdoptionSection: View {
     let pet: FeedPet
     let profile: AdoptionProfile
-    @Binding var applicationStarted: Bool
     @Binding var openPanels: Set<DetailPanel>
 
     var body: some View {
-        VStack(spacing: 12) {
-            AccordionCard(title: "How to adopt \(pet.name)", icon: .document, tint: Theme.green,
-                          summary: Text("\(profile.fee.pesos) adoption fee"),
+        VStack(spacing: 0) {
+            AccordionCard(title: "How to adopt \(pet.name)", summary: Text("\(profile.fee.pesos) adoption fee"),
                           panel: .adoption, openPanels: $openPanels) {
                 VStack(alignment: .leading, spacing: 16) {
                     VStack(alignment: .leading, spacing: 10) {
@@ -527,8 +522,7 @@ struct AdoptionSection: View {
                 }
             }
 
-            AccordionCard(title: "Where he lives now", icon: .location, tint: Theme.green,
-                          summary: Text(verbatim: profile.shelter.name),
+            AccordionCard(title: "Where he lives now", summary: Text(verbatim: profile.shelter.name),
                           panel: .shelter, openPanels: $openPanels) {
                 VStack(alignment: .leading, spacing: 14) {
                     VStack(alignment: .leading, spacing: 4) {
@@ -549,8 +543,6 @@ struct AdoptionSection: View {
                 }
             }
 
-            StartAdoptionButton(isStarted: $applicationStarted, fullWidth: true)
-                .padding(.top, 8)
         }
     }
 
@@ -566,11 +558,11 @@ struct AdoptionSection: View {
     }
 }
 
-/// Tarjeta plegable: encabezado con ícono, título y resumen; al tocarla muestra el detalle.
+/// Fila plegable de la lista de acordeones: título y resumen; al tocarla muestra el detalle.
+/// Las filas van pegadas dentro de una sola tarjeta (`AccordionGroup`), separadas por una línea.
 struct AccordionCard<Content: View>: View {
     let title: LocalizedStringKey
-    let icon: Iconly
-    let tint: Color
+    var isFirst = false
     let summary: Text
     let panel: DetailPanel
     @Binding var openPanels: Set<DetailPanel>
@@ -580,16 +572,15 @@ struct AccordionCard<Content: View>: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
+            if !isFirst {
+                Divider().overlay(DetailPalette.hairline).padding(.leading, 16)
+            }
             Button {
                 withAnimation(.snappy(duration: 0.3)) {
                     if isOpen { openPanels.remove(panel) } else { openPanels.insert(panel) }
                 }
             } label: {
                 HStack(spacing: 12) {
-                    IconlyImage(icon, style: .bold, size: 18)
-                        .foregroundStyle(tint)
-                        .frame(width: 40, height: 40)
-                        .background(tint.opacity(0.12), in: Circle())
                     VStack(alignment: .leading, spacing: 2) {
                         Text(title)
                             .font(.headline)
@@ -604,7 +595,8 @@ struct AccordionCard<Content: View>: View {
                         .foregroundStyle(DetailPalette.secondaryText)
                         .rotationEffect(.degrees(isOpen ? 180 : 0))
                 }
-                .padding(16)
+                .padding(.horizontal, 16)
+                .padding(.vertical, 14)
                 .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
@@ -612,15 +604,25 @@ struct AccordionCard<Content: View>: View {
             .sensoryFeedback(.selection, trigger: isOpen)
 
             if isOpen {
-                Divider().overlay(DetailPalette.hairline)
                 content
-                    .padding(16)
+                    .padding(.horizontal, 16)
+                    .padding(.bottom, 16)
                     .transition(.opacity.combined(with: .move(edge: .top)))
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(DetailPalette.surface)
-        .cardStyle(cornerRadius: 22)
+    }
+}
+
+/// Tarjeta blanca que agrupa las filas de acordeón.
+struct AccordionGroup<Content: View>: View {
+    @ViewBuilder var content: Content
+
+    var body: some View {
+        VStack(spacing: 0) { content }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(DetailPalette.surface)
+            .cardStyle(cornerRadius: 22)
     }
 }
 

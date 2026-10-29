@@ -6,7 +6,7 @@ import SwiftUI
 enum Iconly: String {
     case home, paw, calendar, user, buy, cartSolid, notification, search, camera, location
     case discount, bag, ticketStar, star, shieldDone, activity, chat, heart
-    case chevronRight, arrowRight, chart, document
+    case chevronRight, arrowRight
 
     enum Style: String {
         case light, bold

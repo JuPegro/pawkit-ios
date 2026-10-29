@@ -88,15 +88,17 @@ struct PetDetailView: View {
                             .id(Section.overview)
                         GallerySection(profile: profile)
                             .id(Section.gallery)
-                        VStack(spacing: 12) {
-                            HealthSection(profile: profile, openPanels: $openPanels)
-                                .id(Section.health)
-                            WeightSection(profile: profile, openPanels: $openPanels)
-                            PersonalitySection(profile: profile, openPanels: $openPanels)
-                                .id(Section.personality)
-                            AdoptionSection(pet: pet, profile: profile, applicationStarted: $applicationStarted,
-                                            openPanels: $openPanels)
-                                .id(Section.adoption)
+                        VStack(spacing: 16) {
+                            AccordionGroup {
+                                HealthSection(profile: profile, openPanels: $openPanels)
+                                    .id(Section.health)
+                                WeightSection(profile: profile, openPanels: $openPanels)
+                                PersonalitySection(profile: profile, openPanels: $openPanels)
+                                    .id(Section.personality)
+                                AdoptionSection(pet: pet, profile: profile, openPanels: $openPanels)
+                                    .id(Section.adoption)
+                            }
+                            StartAdoptionButton(isStarted: $applicationStarted, fullWidth: true)
                         }
                     }
                     .padding(.horizontal, 16)
