@@ -1,0 +1,23 @@
+import Foundation
+import Testing
+@testable import Veterinary
+
+struct PetTests {
+    @Test func ageIsComputedInFullYears() {
+        let calendar = Calendar(identifier: .gregorian)
+        let birth = calendar.date(from: DateComponents(year: 2020, month: 6, day: 15))!
+        let reference = calendar.date(from: DateComponents(year: 2026, month: 6, day: 14))!
+        let pet = Pet(name: "Luna", species: .dog, breed: "Labrador", birthDate: birth)
+
+        #expect(pet.age(at: reference, calendar: calendar) == 5)
+    }
+
+    @Test func storeAddsAndRemovesPets() {
+        let store = PetStore()
+        store.add(Pet(name: "Michi", species: .cat, breed: "Siamés", birthDate: .now))
+        #expect(store.pets.count == 1)
+
+        store.remove(atOffsets: IndexSet(integer: 0))
+        #expect(store.pets.isEmpty)
+    }
+}
