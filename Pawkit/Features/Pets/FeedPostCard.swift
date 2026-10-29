@@ -27,8 +27,7 @@ struct FeedPostCard: View {
             }
             .animation(.easeInOut, value: page)
         }
-        .clipShape(RoundedRectangle(cornerRadius: 28, style: .continuous))
-        .shadow(color: .black.opacity(0.12), radius: 12, y: 6)
+        .cardStyle(cornerRadius: 28)
         .sensoryFeedback(.increase, trigger: addedCount)
     }
 

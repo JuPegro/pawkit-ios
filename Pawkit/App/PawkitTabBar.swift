@@ -106,7 +106,7 @@ struct PawkitTabBar: View {
                             if selection == tab {
                                 Circle()
                                     .fill(.white)
-                                    .shadow(color: .black.opacity(0.12), radius: 5, y: 2)
+                                    .cardStyle(in: Circle())
                                     .matchedGeometryEffect(id: "indicator", in: indicator)
                             }
                         }

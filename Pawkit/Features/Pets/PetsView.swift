@@ -65,12 +65,13 @@ struct PetsView: View {
             }
             .padding(.horizontal, 16)
             .frame(height: 48)
-            .background(Color(.systemBackground), in: Capsule())
-            .overlay(Capsule().stroke(Color.primary.opacity(0.06)))
+            .background(Color(.systemBackground))
+            .cardStyle(in: Capsule())
 
             IconlyImage(.notification, style: .bold, size: 24)
                 .frame(width: 48, height: 48)
-                .background(Color(.systemBackground), in: Circle())
+                .background(Color(.systemBackground))
+                .cardStyle(in: Circle())
         }
         .padding(.top, 8)
     }
@@ -90,7 +91,7 @@ struct PetsView: View {
                             if segment == item {
                                 Capsule()
                                     .fill(Color(.systemBackground))
-                                    .shadow(color: .black.opacity(0.08), radius: 8, y: 2)
+                                    .cardStyle(in: Capsule())
                                     .matchedGeometryEffect(id: "segment", in: segmentIndicator)
                             }
                         }

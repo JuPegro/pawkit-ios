@@ -19,8 +19,8 @@ struct MyPetsSection: View {
                     PetRow(pet: pet)
                         .padding(14)
                         .frame(maxWidth: .infinity, alignment: .leading)
-                        .background(Color(.systemBackground),
-                                    in: RoundedRectangle(cornerRadius: 20, style: .continuous))
+                        .background(Color(.systemBackground))
+                        .cardStyle(cornerRadius: 20)
                         .contextMenu {
                             Button("Delete", systemImage: "trash", role: .destructive) {
                                 withAnimation { store.remove(pet) }

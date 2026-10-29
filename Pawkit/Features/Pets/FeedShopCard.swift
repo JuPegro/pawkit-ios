@@ -50,8 +50,7 @@ struct FeedShopCard: View {
         }
         .padding(.vertical, 16)
         .background(Color(.systemBackground))
-        .clipShape(RoundedRectangle(cornerRadius: 28, style: .continuous))
-        .shadow(color: .black.opacity(0.06), radius: 10, y: 4)
+        .cardStyle(cornerRadius: 28)
     }
 
     private func tile(for product: Product) -> some View {
