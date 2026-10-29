@@ -27,3 +27,8 @@ El ícono `paw` es propio.
     LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
     OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
     SOFTWARE.
+
+## Video de ejemplo (Pawkit/Resources/Videos/golden-spa.mp4)
+
+Video 7515875 de [Pexels](https://www.pexels.com), bajo la [Licencia de Pexels](https://www.pexels.com/license/).
+Re-codificado a 720p sin audio para la app.

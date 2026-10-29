@@ -1,0 +1,56 @@
+import AVFoundation
+import SwiftUI
+
+/// Reproductores en loop, uno por video: varias vistas del mismo video (como las copias del
+/// desenfoque progresivo) comparten el reproductor y se mantienen sincronizadas.
+@MainActor
+final class LoopingVideoCache {
+    static let shared = LoopingVideoCache()
+
+    private var players: [String: (player: AVQueuePlayer, looper: AVPlayerLooper)] = [:]
+
+    func player(for resource: String) -> AVQueuePlayer? {
+        if let cached = players[resource] { return cached.player }
+        guard let url = Bundle.main.url(forResource: resource, withExtension: "mp4") else { return nil }
+        let player = AVQueuePlayer()
+        player.isMuted = true
+        player.preventsDisplaySleepDuringVideoPlayback = false
+        let looper = AVPlayerLooper(player: player, templateItem: AVPlayerItem(url: url))
+        players[resource] = (player, looper)
+        return player
+    }
+}
+
+/// Video en loop, sin sonido ni controles, que llena su espacio (como una imagen "fill").
+struct LoopingVideoView: View {
+    let resource: String
+
+    var body: some View {
+        if let player = LoopingVideoCache.shared.player(for: resource) {
+            PlayerLayerView(player: player)
+                .onAppear { player.play() }
+        } else {
+            Color.black
+        }
+    }
+}
+
+private struct PlayerLayerView: UIViewRepresentable {
+    let player: AVPlayer
+
+    func makeUIView(context: Context) -> PlayerUIView {
+        let view = PlayerUIView()
+        view.playerLayer.player = player
+        view.playerLayer.videoGravity = .resizeAspectFill
+        return view
+    }
+
+    func updateUIView(_ view: PlayerUIView, context: Context) {
+        view.playerLayer.player = player
+    }
+
+    final class PlayerUIView: UIView {
+        override static var layerClass: AnyClass { AVPlayerLayer.self }
+        var playerLayer: AVPlayerLayer { layer as! AVPlayerLayer }
+    }
+}

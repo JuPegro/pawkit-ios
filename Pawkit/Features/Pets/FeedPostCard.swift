@@ -5,10 +5,8 @@ import SwiftUI
 struct FeedPostCard: View {
     let post: FeedPost
 
-    @Environment(CartStore.self) private var cart
     @State private var page = 0
     @State private var captionExpanded = false
-    @State private var addedCount = 0
 
     /// Desde qué fracción de la altura empieza el desenfoque.
     private static let blurStart: CGFloat = 0.5
@@ -26,7 +24,6 @@ struct FeedPostCard: View {
             .overlay(alignment: .top) { header }
             .overlay(alignment: .bottom) { footer }
             .cardStyle(cornerRadius: 28)
-            .sensoryFeedback(.increase, trigger: addedCount)
     }
 
     private var carousel: some View {
@@ -41,26 +38,17 @@ struct FeedPostCard: View {
     }
 
     private var header: some View {
-        HStack(spacing: 12) {
-            Text(verbatim: post.author.initials)
-                .font(.subheadline.weight(.bold))
-                .foregroundStyle(post.author.color)
-                .frame(width: 40, height: 40)
-                .background(.white, in: Circle())
-            VStack(alignment: .leading, spacing: 1) {
-                Text(verbatim: post.author.name)
-                    .font(.headline)
-                Text(post.date, format: .relative(presentation: .named))
-                    .font(.subheadline)
-                    .opacity(0.8)
-            }
-            Spacer()
-            Image(systemName: "ellipsis")
+        VStack(alignment: .leading, spacing: 1) {
+            Text(verbatim: post.author.name)
                 .font(.headline)
+            Text(post.date, format: .relative(presentation: .named))
+                .font(.subheadline)
+                .opacity(0.8)
         }
         .foregroundStyle(.white)
+        .frame(maxWidth: .infinity, alignment: .leading)
         .padding(16)
-        .background(LinearGradient(colors: [.black.opacity(0.3), .clear],
+        .background(LinearGradient(colors: [.black.opacity(0.35), .clear],
                                    startPoint: .top, endPoint: .bottom))
     }
 
@@ -79,10 +67,8 @@ struct FeedPostCard: View {
 
             caption
                 .padding(.horizontal, 16)
-
-            productStrip
         }
-        .padding(.bottom, 16)
+        .padding(.bottom, 20)
     }
 
     private var caption: some View {
@@ -103,56 +89,21 @@ struct FeedPostCard: View {
         }
         .buttonStyle(.plain)
     }
-
-    private var productStrip: some View {
-        ScrollView(.horizontal, showsIndicators: false) {
-            HStack(spacing: 10) {
-                ForEach(post.products) { product in
-                    Button {
-                        cart.add(product)
-                        addedCount += 1
-                    } label: {
-                        HStack(spacing: 12) {
-                            RoundedRectangle(cornerRadius: 12, style: .continuous)
-                                .fill(.white)
-                                .frame(width: 48, height: 48)
-                                .overlay {
-                                    Image(systemName: product.symbol)
-                                        .font(.title3)
-                                        .foregroundStyle(product.tint)
-                                }
-                            VStack(alignment: .leading, spacing: 2) {
-                                Text(product.name)
-                                    .font(.subheadline.weight(.semibold))
-                                    .lineLimit(1)
-                                Text(product.price.pesos)
-                                    .font(.subheadline)
-                                    .opacity(0.85)
-                            }
-                            .foregroundStyle(.white)
-                        }
-                        .padding(8)
-                        .padding(.trailing, 8)
-                        .frame(width: 240, alignment: .leading)
-                        .background(.white.opacity(0.08),
-                                    in: RoundedRectangle(cornerRadius: 18, style: .continuous))
-                        .overlay(RoundedRectangle(cornerRadius: 18, style: .continuous)
-                            .strokeBorder(.white.opacity(0.7), lineWidth: 1))
-                    }
-                    .buttonStyle(.plain)
-                    .accessibilityHint(Text("Adds to cart"))
-                }
-            }
-        }
-        .contentMargins(.horizontal, 16, for: .scrollContent)
-    }
 }
 
-/// Imagen de la publicación. Por ahora es una ilustración; luego será una foto.
+/// Imagen de la publicación: un video o, si no hay, una ilustración.
 private struct FeedSlideView: View {
     let slide: FeedSlide
 
     var body: some View {
+        if let video = slide.video {
+            LoopingVideoView(resource: video)
+        } else {
+            illustration
+        }
+    }
+
+    private var illustration: some View {
         ZStack {
             LinearGradient(colors: slide.colors, startPoint: .topLeading, endPoint: .bottomTrailing)
 

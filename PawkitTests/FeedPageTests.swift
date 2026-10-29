@@ -9,7 +9,7 @@ struct FeedPageTests {
 
     private func post() -> FeedItem {
         .post(FeedPost(author: FeedAuthor(name: "A", initials: "A", color: .green), date: .now,
-                       slides: [FeedSlide(symbol: "dog.fill", colors: [.green])], caption: "Hi", products: []))
+                       slides: [FeedSlide(symbol: "dog.fill", colors: [.green])], caption: "Hi"))
     }
 
     private func shape(_ pages: [FeedPage]) -> [String] {

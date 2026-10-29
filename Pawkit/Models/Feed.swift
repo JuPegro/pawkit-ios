@@ -14,6 +14,8 @@ struct FeedSlide: Identifiable {
     let colors: [Color]
     var headline: LocalizedStringResource?
     var subheadline: LocalizedStringResource?
+    /// Video del bundle (sin extensión, .mp4) que reemplaza la ilustración.
+    var video: String?
 }
 
 struct FeedPost: Identifiable {
@@ -22,7 +24,6 @@ struct FeedPost: Identifiable {
     let date: Date
     let slides: [FeedSlide]
     let caption: LocalizedStringResource
-    let products: [Product]
 }
 
 struct FeedShop: Identifiable {
@@ -97,13 +98,11 @@ enum FeedCatalog {
             author: FeedAuthor(name: "Happy Tails Grooming", initials: "HT", color: .orange, isFollowed: true),
             date: ago(hours: 3),
             slides: [
-                FeedSlide(symbol: "dog.fill", colors: [.orange, .pink],
-                          headline: "SPA DAY", subheadline: "Fresh cut, happy pup"),
+                FeedSlide(symbol: "dog.fill", colors: [.orange, .pink], video: "golden-spa"),
                 FeedSlide(symbol: "bubbles.and.sparkles.fill", colors: [.teal, .blue]),
                 FeedSlide(symbol: "scissors", colors: [.purple, .pink]),
             ],
-            caption: "Spa day for Max 🛁🐶 Fresh cut and ready for the weekend. Book your grooming in the app!",
-            products: [recommended[0], recommended[3], deals[2]]
+            caption: "Spa day for Max 🛁🐶 Fresh cut and ready for the weekend. Book your grooming in the app!"
         )),
     ]
 }
