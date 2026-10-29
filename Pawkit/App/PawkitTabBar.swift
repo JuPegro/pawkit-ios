@@ -7,11 +7,11 @@ enum AppTab: Hashable, CaseIterable {
 
     var title: LocalizedStringResource {
         switch self {
-        case .home: "Inicio"
-        case .pets: "Mascotas"
-        case .appointments: "Citas"
-        case .profile: "Perfil"
-        case .cart: "Carrito"
+        case .home: "Home"
+        case .pets: "Pets"
+        case .appointments: "Appointments"
+        case .profile: "Profile"
+        case .cart: "Cart"
         }
     }
 
@@ -142,7 +142,7 @@ struct PawkitTabBar: View {
         }
         .buttonStyle(.plain)
         .glassBackground(in: Circle(), tint: Theme.green, id: "cart", namespace: glass)
-        .accessibilityLabel("Carrito, \(cartCount) productos")
+        .accessibilityLabel("Cart, \(cartCount) items")
     }
 }
 

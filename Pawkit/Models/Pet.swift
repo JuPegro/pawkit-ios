@@ -7,10 +7,10 @@ enum Species: String, CaseIterable, Identifiable, Codable {
 
     var title: LocalizedStringResource {
         switch self {
-        case .dog: "Perro"
-        case .cat: "Gato"
-        case .bird: "Ave"
-        case .other: "Otro"
+        case .dog: "Dog"
+        case .cat: "Cat"
+        case .bird: "Bird"
+        case .other: "Other"
         }
     }
 

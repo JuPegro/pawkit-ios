@@ -1,37 +1,11 @@
 {
-  "sourceLanguage": "es",
+  "sourceLanguage": "en",
   "strings": {
     "%@ · %@": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ · %@"
-          }
-        }
-      },
       "shouldTranslate": false
     },
-    "%lld años": {
+    "%lld years": {
       "localizations": {
-        "es": {
-          "variations": {
-            "plural": {
-              "one": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%lld año"
-                }
-              },
-              "other": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%lld años"
-                }
-              }
-            }
-          }
-        },
         "en": {
           "variations": {
             "plural": {
@@ -49,179 +23,169 @@
               }
             }
           }
-        }
-      }
-    },
-    "3 por RD$499": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "3 for RD$499"
-          }
-        }
-      }
-    },
-    "Adopta": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Adopt"
-          }
-        }
-      }
-    },
-    "Agrega productos desde la tienda.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Add products from the shop."
-          }
-        }
-      }
-    },
-    "Agrega tu primera mascota con el botón +.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Add your first pet with the + button."
-          }
-        }
-      }
-    },
-    "Agregar": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Add"
-          }
-        }
-      }
-    },
-    "Ahorra en alimento ›": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Save on food ›"
-          }
-        }
-      }
-    },
-    "Alimento para perros": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Dog food"
-          }
-        }
-      }
-    },
-    "Alimento premium para perro adulto 15 kg": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Premium adult dog food 15 kg"
-          }
-        }
-      }
-    },
-    "Aquí verás tus próximas citas en la veterinaria.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Your upcoming vet appointments will show up here."
-          }
-        }
-      }
-    },
-    "Arena aglomerante para gato 10 kg": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Clumping cat litter 10 kg"
-          }
-        }
-      }
-    },
-    "Ave": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bird"
-          }
-        }
-      }
-    },
-    "Aves": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Birds"
-          }
-        }
-      }
-    },
-    "Cama ortopédica mediana": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Medium orthopedic bed"
-          }
-        }
-      }
-    },
-    "Cancelar": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Cancel"
-          }
-        }
-      }
-    },
-    "Carrito": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Cart"
-          }
-        }
-      }
-    },
-    "Carrito, %lld productos": {
-      "localizations": {
+        },
         "es": {
           "variations": {
             "plural": {
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "Carrito, %lld producto"
+                  "value": "%lld año"
                 }
               },
               "other": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "Carrito, %lld productos"
+                  "value": "%lld años"
                 }
               }
             }
           }
-        },
+        }
+      }
+    },
+    "11.11 Sale": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ofertas 11.11"
+          }
+        }
+      }
+    },
+    "3 for RD$499": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "3 por RD$499"
+          }
+        }
+      }
+    },
+    "Add": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Agregar"
+          }
+        }
+      }
+    },
+    "Add products from the shop.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Agrega productos desde la tienda."
+          }
+        }
+      }
+    },
+    "Add your first pet with the + button.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Agrega tu primera mascota con el botón +."
+          }
+        }
+      }
+    },
+    "Adopt": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adopta"
+          }
+        }
+      }
+    },
+    "Appointments": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Citas"
+          }
+        }
+      }
+    },
+    "Bird": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ave"
+          }
+        }
+      }
+    },
+    "Birds": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aves"
+          }
+        }
+      }
+    },
+    "Birth date": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nacimiento"
+          }
+        }
+      }
+    },
+    "Breed": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Raza"
+          }
+        }
+      }
+    },
+    "Brush & nail kit": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kit de cepillado y uñas"
+          }
+        }
+      }
+    },
+    "Cancel": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancelar"
+          }
+        }
+      }
+    },
+    "Cart": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Carrito"
+          }
+        }
+      }
+    },
+    "Cart, %lld items": {
+      "localizations": {
         "en": {
           "variations": {
             "plural": {
@@ -239,232 +203,260 @@
               }
             }
           }
-        }
-      }
-    },
-    "Champú antipulgas 500 ml": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Flea shampoo 500 ml"
+        },
+        "es": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Carrito, %lld producto"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Carrito, %lld productos"
+                }
+              }
+            }
           }
         }
       }
     },
-    "Citas": {
+    "Cat": {
       "localizations": {
-        "en": {
+        "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Appointments"
+            "value": "Gato"
           }
         }
       }
     },
-    "Consulta": {
+    "Cats": {
       "localizations": {
-        "en": {
+        "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Vet chat"
+            "value": "Gatos"
           }
         }
       }
     },
-    "Desde RD$1,500": {
+    "Claim all: %@": {
       "localizations": {
-        "en": {
+        "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "From RD$1,500"
+            "value": "Reclamar todos: %@"
           }
         }
       }
     },
-    "En pedidos desde RD$500": {
+    "Clumping cat litter 10 kg": {
       "localizations": {
-        "en": {
+        "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "On orders from RD$500"
+            "value": "Arena aglomerante para gato 10 kg"
           }
         }
       }
     },
-    "Envío gratis": {
+    "Coupons claimed!": {
       "localizations": {
-        "en": {
+        "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Free shipping"
+            "value": "¡Cupones reclamados!"
           }
         }
       }
     },
-    "Especie": {
+    "Dental dog treats": {
       "localizations": {
-        "en": {
+        "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Species"
+            "value": "Snacks dentales para perro"
           }
         }
       }
     },
-    "Explorar": {
+    "Dog": {
       "localizations": {
-        "en": {
+        "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Explore"
+            "value": "Perro"
           }
         }
       }
     },
-    "Farmacia": {
+    "Dog food": {
       "localizations": {
-        "en": {
+        "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pharmacy"
+            "value": "Alimento para perros"
           }
         }
       }
     },
-    "Gato": {
+    "Dogs": {
       "localizations": {
-        "en": {
+        "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Cat"
+            "value": "Perros"
           }
         }
       }
     },
-    "Gatos": {
+    "Durable rubber ball": {
       "localizations": {
-        "en": {
+        "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Cats"
+            "value": "Pelota de goma resistente"
           }
         }
       }
     },
-    "Guardar": {
+    "Explore": {
       "localizations": {
-        "en": {
+        "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Save"
+            "value": "Explorar"
           }
         }
       }
     },
-    "HASTA": {
+    "Flea shampoo 500 ml": {
       "localizations": {
-        "en": {
+        "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "UP TO"
+            "value": "Champú antipulgas 500 ml"
           }
         }
       }
     },
-    "Inicia sesión para gestionar tu cuenta.": {
+    "Free shipping": {
       "localizations": {
-        "en": {
+        "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sign in to manage your account."
+            "value": "Envío gratis"
           }
         }
       }
     },
-    "Inicio": {
+    "From RD$1,500": {
       "localizations": {
-        "en": {
+        "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Home"
+            "value": "Desde RD$1,500"
           }
         }
       }
     },
-    "Juguetes": {
+    "Health": {
       "localizations": {
-        "en": {
+        "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Toys"
+            "value": "Salud"
           }
         }
       }
     },
-    "Kit de cepillado y uñas": {
+    "Home": {
       "localizations": {
-        "en": {
+        "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Brush & nail kit"
+            "value": "Inicio"
           }
         }
       }
     },
-    "La venta empieza: 1 nov, 00:00": {
+    "Low prices": {
       "localizations": {
-        "en": {
+        "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sale starts: Nov 1, 00:00"
+            "value": "Precios bajos"
           }
         }
       }
     },
-    "Mascotas": {
+    "Medium orthopedic bed": {
       "localizations": {
-        "en": {
+        "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pets"
+            "value": "Cama ortopédica mediana"
           }
         }
       }
     },
-    "Nacimiento": {
+    "Mixed bird seed 2 kg": {
       "localizations": {
-        "en": {
+        "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Birth date"
+            "value": "Semillas mixtas para aves 2 kg"
           }
         }
       }
     },
-    "Nombre": {
+    "Name": {
       "localizations": {
-        "en": {
+        "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Name"
+            "value": "Nombre"
           }
         }
       }
     },
-    "Nueva mascota": {
+    "New pet": {
       "localizations": {
-        "en": {
+        "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "New pet"
+            "value": "Nueva mascota"
+          }
+        }
+      }
+    },
+    "No appointments": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sin citas"
+          }
+        }
+      }
+    },
+    "No pets": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sin mascotas"
           }
         }
       }
     },
     "OFF": {
       "localizations": {
-        "en": {
+        "es": {
           "stringUnit": {
             "state": "translated",
             "value": "OFF"
@@ -472,189 +464,159 @@
         }
       }
     },
-    "Ofertas 11.11": {
+    "On orders from RD$500": {
       "localizations": {
-        "en": {
+        "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "11.11 Sale"
+            "value": "En pedidos desde RD$500"
           }
         }
       }
     },
-    "Ofertas del día": {
+    "Other": {
       "localizations": {
-        "en": {
+        "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Today's deals"
+            "value": "Otro"
           }
         }
       }
     },
-    "Otro": {
+    "Pets": {
       "localizations": {
-        "en": {
+        "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Other"
+            "value": "Mascotas"
           }
         }
       }
     },
-    "Pelota de goma resistente": {
+    "Pharmacy": {
       "localizations": {
-        "en": {
+        "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Durable rubber ball"
+            "value": "Farmacia"
           }
         }
       }
     },
-    "Perfil": {
+    "Points": {
       "localizations": {
-        "en": {
+        "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Profile"
+            "value": "Puntos"
           }
         }
       }
     },
-    "Perro": {
+    "Premium adult dog food 15 kg": {
       "localizations": {
-        "en": {
+        "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Dog"
+            "value": "Alimento premium para perro adulto 15 kg"
           }
         }
       }
     },
-    "Perros": {
+    "Profile": {
       "localizations": {
-        "en": {
+        "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Dogs"
+            "value": "Perfil"
           }
         }
       }
     },
-    "Precios bajos": {
+    "RD$100 gift": {
       "localizations": {
-        "en": {
+        "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Low prices"
+            "value": "RD$100 de regalo"
           }
         }
       }
     },
-    "Puntos": {
+    "Recommended for you": {
       "localizations": {
-        "en": {
+        "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Points"
+            "value": "Recomendado para ti"
           }
         }
       }
     },
-    "RD$100 de regalo": {
+    "Sale starts: Nov 1, 00:00": {
       "localizations": {
-        "en": {
+        "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "RD$100 gift"
+            "value": "La venta empieza: 1 nov, 00:00"
           }
         }
       }
     },
-    "Raza": {
+    "Save": {
       "localizations": {
-        "en": {
+        "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Breed"
+            "value": "Guardar"
           }
         }
       }
     },
-    "Reclamar todos: %@": {
+    "Save on food ›": {
       "localizations": {
-        "en": {
+        "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Claim all: %@"
+            "value": "Ahorra en alimento ›"
           }
         }
       }
     },
-    "Recomendado para ti": {
+    "Sign in to manage your account.": {
       "localizations": {
-        "en": {
+        "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Recommended for you"
+            "value": "Inicia sesión para gestionar tu cuenta."
           }
         }
       }
     },
-    "Salud": {
+    "Species": {
       "localizations": {
-        "en": {
+        "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Health"
+            "value": "Especie"
           }
         }
       }
     },
-    "Semillas mixtas para aves 2 kg": {
+    "Today's deals": {
       "localizations": {
-        "en": {
+        "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Mixed bird seed 2 kg"
-          }
-        }
-      }
-    },
-    "Sin citas": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No appointments"
-          }
-        }
-      }
-    },
-    "Sin mascotas": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No pets"
-          }
-        }
-      }
-    },
-    "Snacks dentales para perro": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Dental dog treats"
+            "value": "Ofertas del día"
           }
         }
       }
     },
     "Total": {
       "localizations": {
-        "en": {
+        "es": {
           "stringUnit": {
             "state": "translated",
             "value": "Total"
@@ -662,62 +624,92 @@
         }
       }
     },
-    "Tu carrito está vacío": {
+    "Toys": {
       "localizations": {
-        "en": {
+        "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Your cart is empty"
+            "value": "Juguetes"
           }
         }
       }
     },
-    "Usar": {
+    "UP TO": {
       "localizations": {
-        "en": {
+        "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Use"
+            "value": "HASTA"
           }
         }
       }
     },
-    "Vacunas": {
+    "Use": {
       "localizations": {
-        "en": {
+        "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Vaccines"
+            "value": "Usar"
           }
         }
       }
     },
-    "pedidos %@+": {
+    "Vaccines": {
       "localizations": {
-        "en": {
+        "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "orders %@+"
+            "value": "Vacunas"
           }
         }
       }
     },
-    "¡Cupones reclamados!": {
+    "Vet chat": {
       "localizations": {
-        "en": {
+        "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Coupons claimed!"
+            "value": "Consulta"
           }
         }
       }
     },
-    "· %@ vendidos": {
+    "Your cart is empty": {
       "localizations": {
-        "en": {
+        "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "· %@ sold"
+            "value": "Tu carrito está vacío"
+          }
+        }
+      }
+    },
+    "Your upcoming vet appointments will show up here.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aquí verás tus próximas citas en la veterinaria."
+          }
+        }
+      }
+    },
+    "orders %@+": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "pedidos %@+"
+          }
+        }
+      }
+    },
+    "· %@ sold": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "· %@ vendidos"
           }
         }
       }

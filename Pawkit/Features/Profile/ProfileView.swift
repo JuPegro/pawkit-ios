@@ -4,12 +4,12 @@ struct ProfileView: View {
     var body: some View {
         NavigationStack {
             ContentUnavailableView(
-                "Perfil",
+                "Profile",
                 systemImage: "person.crop.circle",
-                description: Text("Inicia sesión para gestionar tu cuenta.")
+                description: Text("Sign in to manage your account.")
             )
             .reservesTabBarSpace()
-            .navigationTitle("Perfil")
+            .navigationTitle("Profile")
         }
     }
 }

@@ -134,7 +134,7 @@
 				};
 			};
 			buildConfigurationList = A10000000000000000000040 /* Build configuration list for PBXProject "Pawkit" */;
-			developmentRegion = es;
+			developmentRegion = en;
 			hasScannedForEncodings = 0;
 			knownRegions = (
 				es,

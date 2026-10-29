@@ -8,9 +8,9 @@ struct CartView: View {
             Group {
                 if cart.lines.isEmpty {
                     ContentUnavailableView(
-                        "Tu carrito está vacío",
+                        "Your cart is empty",
                         systemImage: "cart",
-                        description: Text("Agrega productos desde la tienda.")
+                        description: Text("Add products from the shop.")
                     )
                 } else {
                     List {
@@ -42,7 +42,7 @@ struct CartView: View {
                 }
             }
             .reservesTabBarSpace()
-            .navigationTitle("Carrito")
+            .navigationTitle("Cart")
         }
     }
 }

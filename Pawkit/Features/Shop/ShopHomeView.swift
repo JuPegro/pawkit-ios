@@ -12,8 +12,8 @@ struct ShopHomeView: View {
                     PromoBanner(coupons: ShopCatalog.coupons)
                     SavingsStrip()
                     QuickActionsRow()
-                    ProductCarousel(title: "Ofertas del día", badge: "3 por RD$499", products: ShopCatalog.deals)
-                    ProductGrid(title: "Recomendado para ti", products: ShopCatalog.recommended)
+                    ProductCarousel(title: "Today's deals", badge: "3 for RD$499", products: ShopCatalog.deals)
+                    ProductGrid(title: "Recommended for you", products: ShopCatalog.recommended)
                 }
                 .padding(.bottom, 24)
             }
@@ -74,7 +74,7 @@ private struct ShopHeader: View {
                 IconlyImage(.camera, size: 22)
                     .foregroundStyle(.secondary)
                 Divider().frame(height: 20)
-                TextField("Alimento para perros", text: $searchText)
+                TextField("Dog food", text: $searchText)
                     .submitLabel(.search)
                 Button {} label: {
                     IconlyImage(.search, size: 20)
@@ -125,11 +125,11 @@ private struct PromoBanner: View {
     var body: some View {
         VStack(spacing: 14) {
             VStack(spacing: 0) {
-                Text("La venta empieza: 1 nov, 00:00")
+                Text("Sale starts: Nov 1, 00:00")
                     .font(.footnote.weight(.semibold))
                     .foregroundStyle(.white.opacity(0.9))
                 HStack(alignment: .center, spacing: 6) {
-                    Text("HASTA")
+                    Text("UP TO")
                         .font(.caption.weight(.heavy))
                     .foregroundStyle(.white)
                     Text(verbatim: "50%")
@@ -149,7 +149,7 @@ private struct PromoBanner: View {
                 Button {
                     withAnimation(.snappy) { claimed = true }
                 } label: {
-                    (claimed ? Text("¡Cupones reclamados!") : Text("Reclamar todos: \(total.pesos)"))
+                    (claimed ? Text("Coupons claimed!") : Text("Claim all: \(total.pesos)"))
                         .font(.headline)
                         .foregroundStyle(.white)
                         .frame(maxWidth: .infinity)
@@ -196,7 +196,7 @@ private struct CouponCard: View {
                     .font(.caption.weight(.bold))
             }
             .foregroundStyle(Theme.green)
-            Text("pedidos \(coupon.minimumOrder.pesos)+")
+            Text("orders \(coupon.minimumOrder.pesos)+")
                 .font(.caption)
                 .foregroundStyle(Theme.green.opacity(0.8))
         }
@@ -219,9 +219,9 @@ private struct CouponCard: View {
 private struct SavingsStrip: View {
     var body: some View {
         HStack(spacing: 12) {
-            item(icon: .discount, title: "Precios bajos", subtitle: "Ahorra en alimento ›")
+            item(icon: .discount, title: "Low prices", subtitle: "Save on food ›")
             Divider().frame(height: 34)
-            item(icon: .bag, title: "Envío gratis", subtitle: "Desde RD$1,500")
+            item(icon: .bag, title: "Free shipping", subtitle: "From RD$1,500")
         }
         .padding(12)
         .background(Theme.greenLight.opacity(0.7), in: RoundedRectangle(cornerRadius: 14))
@@ -255,11 +255,11 @@ private struct QuickActionsRow: View {
     }
 
     private let actions = [
-        Action(title: "Puntos", icon: .star, color: .orange, badge: "+10"),
-        Action(title: "Vacunas", icon: .shieldDone, color: .blue),
-        Action(title: "Farmacia", icon: .activity, color: .red),
-        Action(title: "Consulta", icon: .chat, color: .purple),
-        Action(title: "Adopta", icon: .heart, color: .pink),
+        Action(title: "Points", icon: .star, color: .orange, badge: "+10"),
+        Action(title: "Vaccines", icon: .shieldDone, color: .blue),
+        Action(title: "Pharmacy", icon: .activity, color: .red),
+        Action(title: "Vet chat", icon: .chat, color: .purple),
+        Action(title: "Adopt", icon: .heart, color: .pink),
     ]
 
     var body: some View {
@@ -401,7 +401,7 @@ private struct ProductCard: View {
             HStack(spacing: 4) {
                 IconlyImage(.star, style: .bold, size: 12).foregroundStyle(.orange)
                 Text(product.rating.formatted(.number.precision(.fractionLength(1))))
-                Text("· \(product.sold.formatted(.number.notation(.compactName))) vendidos")
+                Text("· \(product.sold.formatted(.number.notation(.compactName))) sold")
                     .lineLimit(1)
                 Spacer(minLength: 0)
                 Button {
@@ -433,9 +433,9 @@ private struct PerkBanner: View {
                 .frame(width: 34, height: 34)
                 .background(Theme.highlight, in: RoundedRectangle(cornerRadius: 8))
             VStack(alignment: .leading, spacing: 1) {
-                Text("RD$100 de regalo")
+                Text("RD$100 gift")
                     .font(.subheadline.bold())
-                Text("En pedidos desde RD$500")
+                Text("On orders from RD$500")
                     .font(.caption)
                     .foregroundStyle(.white.opacity(0.75))
             }
@@ -443,7 +443,7 @@ private struct PerkBanner: View {
             .lineLimit(1)
             .minimumScaleFactor(0.8)
             Spacer(minLength: 0)
-            Button("Usar", action: onDismiss)
+            Button("Use", action: onDismiss)
                 .font(.subheadline.bold())
                 .foregroundStyle(Theme.greenDark)
                 .padding(.horizontal, 14)

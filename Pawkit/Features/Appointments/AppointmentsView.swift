@@ -4,12 +4,12 @@ struct AppointmentsView: View {
     var body: some View {
         NavigationStack {
             ContentUnavailableView(
-                "Sin citas",
+                "No appointments",
                 systemImage: "calendar.badge.clock",
-                description: Text("Aquí verás tus próximas citas en la veterinaria.")
+                description: Text("Your upcoming vet appointments will show up here.")
             )
             .reservesTabBarSpace()
-            .navigationTitle("Citas")
+            .navigationTitle("Appointments")
         }
     }
 }

@@ -9,9 +9,9 @@ struct PetListView: View {
             Group {
                 if store.pets.isEmpty {
                     ContentUnavailableView(
-                        "Sin mascotas",
+                        "No pets",
                         systemImage: "pawprint",
-                        description: Text("Agrega tu primera mascota con el botón +.")
+                        description: Text("Add your first pet with the + button.")
                     )
                 } else {
                     List {
@@ -23,9 +23,9 @@ struct PetListView: View {
                 }
             }
             .reservesTabBarSpace()
-            .navigationTitle("Mascotas")
+            .navigationTitle("Pets")
             .toolbar {
-                Button("Agregar", systemImage: "plus") { isAddingPet = true }
+                Button("Add", systemImage: "plus") { isAddingPet = true }
             }
             .sheet(isPresented: $isAddingPet) {
                 AddPetView()
@@ -45,7 +45,7 @@ private struct PetRow: View {
                 .frame(width: 40)
             VStack(alignment: .leading) {
                 Text(pet.name).font(.headline)
-                Text("\(pet.breed) · \(Text("\(pet.age()) años"))")
+                Text("\(pet.breed) · \(Text("\(pet.age()) years"))")
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
             }

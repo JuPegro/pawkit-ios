@@ -8,17 +8,17 @@ struct LocalizationTests {
         return try #require(Bundle(path: path))
     }
 
-    @Test func englishTranslationsAreBundled() throws {
-        let en = try bundle("en")
-        #expect(en.localizedString(forKey: "Mascotas", value: nil, table: nil) == "Pets")
-        #expect(en.localizedString(forKey: "Reclamar todos: %@", value: nil, table: nil) == "Claim all: %@")
+    @Test func spanishTranslationsAreBundled() throws {
+        let es = try bundle("es")
+        #expect(es.localizedString(forKey: "Pets", value: nil, table: nil) == "Mascotas")
+        #expect(es.localizedString(forKey: "Claim all: %@", value: nil, table: nil) == "Reclamar todos: %@")
     }
 
     @Test func pluralsFollowTheCount() throws {
         let en = try bundle("en")
         let es = try bundle("es")
-        let enFormat = en.localizedString(forKey: "%lld años", value: nil, table: nil)
-        let esFormat = es.localizedString(forKey: "%lld años", value: nil, table: nil)
+        let enFormat = en.localizedString(forKey: "%lld years", value: nil, table: nil)
+        let esFormat = es.localizedString(forKey: "%lld years", value: nil, table: nil)
 
         #expect(String.localizedStringWithFormat(enFormat, 1) == "1 year")
         #expect(String.localizedStringWithFormat(enFormat, 3) == "3 years")

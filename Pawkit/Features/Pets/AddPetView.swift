@@ -16,21 +16,21 @@ struct AddPetView: View {
     var body: some View {
         NavigationStack {
             Form {
-                TextField("Nombre", text: $name)
-                Picker("Especie", selection: $species) {
+                TextField("Name", text: $name)
+                Picker("Species", selection: $species) {
                     ForEach(Species.allCases) { Text($0.title).tag($0) }
                 }
-                TextField("Raza", text: $breed)
-                DatePicker("Nacimiento", selection: $birthDate, in: ...Date.now, displayedComponents: .date)
+                TextField("Breed", text: $breed)
+                DatePicker("Birth date", selection: $birthDate, in: ...Date.now, displayedComponents: .date)
             }
-            .navigationTitle("Nueva mascota")
+            .navigationTitle("New pet")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button("Cancelar") { dismiss() }
+                    Button("Cancel") { dismiss() }
                 }
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("Guardar") {
+                    Button("Save") {
                         store.add(Pet(name: name, species: species, breed: breed, birthDate: birthDate))
                         dismiss()
                     }
