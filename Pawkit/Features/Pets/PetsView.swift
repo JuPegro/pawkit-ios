@@ -19,6 +19,22 @@ struct PetsView: View {
     @State private var isAddingPet = false
     @Namespace private var segmentIndicator
 
+    private static let headerFadeHeight: CGFloat = 24
+    /// Mayor que `headerFadeHeight`: la tarjeta que se va queda bajo la parte sólida del encabezado.
+    private static let cardSpacing: CGFloat = 28
+
+    /// Degradado con curva ease-out: se desvanece sin dejar un borde marcado.
+    private static func easedFade(_ color: Color) -> LinearGradient {
+        LinearGradient(stops: [
+            .init(color: color, location: 0),
+            .init(color: color.opacity(0.92), location: 0.2),
+            .init(color: color.opacity(0.72), location: 0.4),
+            .init(color: color.opacity(0.45), location: 0.6),
+            .init(color: color.opacity(0.18), location: 0.8),
+            .init(color: color.opacity(0), location: 1),
+        ], startPoint: .top, endPoint: .bottom)
+    }
+
     var body: some View {
         NavigationStack {
             ScrollView {
@@ -35,8 +51,9 @@ struct PetsView: View {
                 .padding(.horizontal, 16)
                 .padding(.bottom, 16)
             }
-            // Margen como contentMargins (no padding) para que el snapping lo respete.
-            .contentMargins(.top, 8, for: .scrollContent)
+            // Margen como contentMargins (no padding) para que el snapping lo respete: la tarjeta
+            // activa queda donde el degradado ya casi no se nota.
+            .contentMargins(.top, Self.headerFadeHeight - 4, for: .scrollContent)
             .snapsToCards()
             .background(Color(.systemGroupedBackground))
             // Encabezado fijo; el feed pasa por debajo difuminándose.
@@ -52,12 +69,10 @@ struct PetsView: View {
                     // de degradado debajo para que la siguiente tarjeta entre suave.
                     VStack(spacing: 0) {
                         Color(.systemGroupedBackground)
-                        LinearGradient(colors: [Color(.systemGroupedBackground),
-                                                Color(.systemGroupedBackground).opacity(0)],
-                                       startPoint: .top, endPoint: .bottom)
-                            .frame(height: 12)
+                        Self.easedFade(Color(.systemGroupedBackground))
+                            .frame(height: Self.headerFadeHeight)
                     }
-                    .padding(.bottom, -12)
+                    .padding(.bottom, -Self.headerFadeHeight)
                     .ignoresSafeArea(edges: .top)
                     .allowsHitTesting(false)
                 }
@@ -138,7 +153,7 @@ struct PetsView: View {
             )
             .padding(.top, 40)
         } else {
-            LazyVStack(spacing: 16) {
+            LazyVStack(spacing: Self.cardSpacing) {
                 ForEach(items) { item in
                     switch item {
                     case .post(let post): FeedPostCard(post: post)
