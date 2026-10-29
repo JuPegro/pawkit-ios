@@ -174,7 +174,7 @@ struct GallerySection: View {
 
 /// Secciones plegables del perfil (de la galería hacia abajo).
 enum DetailPanel: Hashable {
-    case vaccines, labs, weight, personality, compatibility, adoption, shelter
+    case vaccines, labs, weight, personality, compatibility, adoption
 }
 
 // MARK: - Salud
@@ -521,28 +521,38 @@ struct AdoptionSection: View {
                     }
                 }
             }
+        }
+    }
+}
 
-            AccordionCard(title: "Where he lives now", summary: Text(verbatim: profile.shelter.name),
-                          panel: .shelter, openPanels: $openPanels) {
+/// Refugio donde vive la mascota: tarjeta aparte, siempre visible.
+struct ShelterCard: View {
+    let shelter: AdoptionProfile.Shelter
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            DetailSectionHeader("Where he lives now")
+            WhiteCard {
                 VStack(alignment: .leading, spacing: 14) {
                     VStack(alignment: .leading, spacing: 4) {
-                        Text(verbatim: profile.shelter.address)
+                        Text(verbatim: shelter.name).font(.headline)
+                        Text(verbatim: shelter.address)
                             .font(.subheadline)
-                        Text(profile.shelter.hours)
+                            .foregroundStyle(DetailPalette.secondaryText)
+                        Text(shelter.hours)
                             .font(.subheadline)
                             .foregroundStyle(DetailPalette.secondaryText)
                     }
                     HStack(spacing: 10) {
-                        if let phone = URL(string: "tel:\(profile.shelter.phone.filter(\.isNumber))") {
+                        if let phone = URL(string: "tel:\(shelter.phone.filter(\.isNumber))") {
                             shelterLink("Call", icon: "phone.fill", url: phone)
                         }
-                        if let maps = URL(string: "maps://?q=\(profile.shelter.address.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? "")") {
+                        if let maps = URL(string: "maps://?q=\(shelter.address.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? "")") {
                             shelterLink("Directions", icon: "map.fill", url: maps)
                         }
                     }
                 }
             }
-
         }
     }
 

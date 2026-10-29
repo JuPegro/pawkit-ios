@@ -98,6 +98,8 @@ struct PetDetailView: View {
                                 AdoptionSection(pet: pet, profile: profile, openPanels: $openPanels)
                                     .id(Section.adoption)
                             }
+                            ShelterCard(shelter: profile.shelter)
+                                .padding(.top, 12)
                             StartAdoptionButton(isStarted: $applicationStarted, fullWidth: true)
                         }
                     }
