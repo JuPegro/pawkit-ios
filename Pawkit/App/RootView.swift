@@ -3,6 +3,8 @@ import SwiftUI
 struct RootView: View {
     @Environment(CartStore.self) private var cart
     @State private var selection: AppTab = .home
+    @State private var tabBarFadeColor: Color?
+    @Environment(\.colorScheme) private var colorScheme
 
     var body: some View {
         GeometryReader { proxy in
@@ -26,13 +28,15 @@ struct RootView: View {
 
                 // Difumina lo que pasa por debajo de la barra, hasta el borde de la pantalla.
                 // Ya es transparente a media barra para que el vidrio deje ver el contenido.
-                EdgeFade(edge: .bottom, reach: 0.55)
+                EdgeFade(edge: .bottom, color: tabBarFadeColor ?? Color(.systemBackground), reach: 0.55)
                     .frame(height: proxy.safeAreaInsets.bottom + PawkitTabBar.height - drop + 8)
                     .offset(y: proxy.safeAreaInsets.bottom)
+                    .environment(\.colorScheme, tabBarFadeColor == nil ? colorScheme : .dark)
 
                 PawkitTabBar(selection: $selection, cartCount: cart.itemCount)
                     .offset(y: drop)
             }
+            .onPreferenceChange(TabBarFadeColorKey.self) { tabBarFadeColor = $0 }
         }
     }
 

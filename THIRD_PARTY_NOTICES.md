@@ -28,7 +28,11 @@ El ícono `paw` es propio.
     OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
     SOFTWARE.
 
-## Video de ejemplo (Pawkit/Resources/Videos/golden-spa.mp4)
+## Fotos y videos de ejemplo de Max
 
-Video 7515875 de [Pexels](https://www.pexels.com), bajo la [Licencia de Pexels](https://www.pexels.com/license/).
-Re-codificado a 720p sin audio para la app.
+De [Pexels](https://www.pexels.com) (RDNE Stock project), bajo la [Licencia de Pexels](https://www.pexels.com/license/).
+Redimensionados y re-codificados (videos a 720p sin audio) para la app.
+
+- `Pawkit/Resources/Videos/golden-spa.mp4`: video 7515875
+- `Pawkit/Resources/Videos/max-play.mp4`: video 7516719
+- `Pawkit/Assets.xcassets/Photos`: fotos 7516217, 7516220, 7516228 y 7516826

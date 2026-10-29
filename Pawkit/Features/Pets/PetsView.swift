@@ -17,6 +17,7 @@ struct PetsView: View {
     @State private var segment: PetsSegment = .forYou
     @State private var searchText = ""
     @State private var isAddingPet = false
+    @State private var openedPost: FeedPost.ID?
     @Namespace private var segmentIndicator
 
     private static let headerFadeHeight: CGFloat = 14
@@ -86,6 +87,13 @@ struct PetsView: View {
             .task {
                 for slide in FeedCatalog.items.flatMap(\.slides) {
                     if let video = slide.video { LoopingVideoCache.shared.preload(video) }
+                }
+            }
+            .navigationDestination(item: $openedPost) { id in
+                if case .post(let post)? = FeedCatalog.items.first(where: { $0.id == id }),
+                   let pet = post.pet, let profile = pet.profile {
+                    PetDetailView(pet: pet, profile: profile,
+                                  coverVideo: post.slides.compactMap(\.video).first)
                 }
             }
             .sheet(isPresented: $isAddingPet) {
@@ -169,7 +177,7 @@ struct PetsView: View {
                     Group {
                         switch page {
                         case .single(.post(let post)):
-                            FeedPostCard(post: post)
+                            FeedPostCard(post: post) { openedPost = post.id }
                         case .single(.shop(let shop)):
                             FeedShopCard(shop: shop)
                         case .pair(let first, let second):

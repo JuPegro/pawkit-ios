@@ -49,6 +49,7 @@ struct FeedPet {
     let sex: Sex
     let size: Size
     let location: String
+    var profile: AdoptionProfile?
 }
 
 struct FeedPost: Identifiable {
@@ -135,7 +136,7 @@ enum FeedCatalog {
         .post(FeedPost(
             author: FeedAuthor(name: "Hogar Animal RD", initials: "HA", color: .orange, isFollowed: true),
             pet: FeedPet(name: "Max", breed: "Golden Retriever", ageInYears: 2, sex: .male, size: .large,
-                         location: "Santo Domingo"),
+                         location: "Santo Domingo", profile: .max),
             date: ago(hours: 3),
             slides: [
                 FeedSlide(symbol: "dog.fill", colors: [.orange, .pink], video: "golden-spa"),

@@ -1,8 +1,71 @@
 {
   "sourceLanguage": "en",
   "strings": {
+    "%@ kg since last month": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ kg desde el mes pasado"
+          }
+        }
+      }
+    },
     "%@ · %@": {
       "shouldTranslate": false
+    },
+    "%@ · %@ · %@": {
+      "shouldTranslate": false
+    },
+    "%lld days at the shelter": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld day at the shelter"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld days at the shelter"
+                }
+              }
+            }
+          }
+        },
+        "es": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld día en el refugio"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld días en el refugio"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld of 5": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld de 5"
+          }
+        }
+      }
     },
     "%lld years": {
       "localizations": {
@@ -54,12 +117,62 @@
         }
       }
     },
+    "2 meals of 1½ cups, large-breed formula": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "2 comidas de 1½ tazas, fórmula para razas grandes"
+          }
+        }
+      }
+    },
     "3 for RD$499": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
             "value": "3 por RD$499"
+          }
+        }
+      }
+    },
+    "90 min a day, split in two walks": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "90 min al día, en dos paseos"
+          }
+        }
+      }
+    },
+    "A 20-minute call with the shelter": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Una llamada de 20 minutos con el refugio"
+          }
+        }
+      }
+    },
+    "A short form about your home and routine": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un formulario corto sobre tu hogar y tu rutina"
+          }
+        }
+      }
+    },
+    "A yard or time for daily walks": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Patio o tiempo para pasearlo a diario"
           }
         }
       }
@@ -104,6 +217,36 @@
         }
       }
     },
+    "Adoption": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adopción"
+          }
+        }
+      }
+    },
+    "Adoption fee": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cuota de adopción"
+          }
+        }
+      }
+    },
+    "Affection": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cariño"
+          }
+        }
+      }
+    },
     "Age": {
       "localizations": {
         "es": {
@@ -114,12 +257,112 @@
         }
       }
     },
+    "Agreement from everyone at home": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Que todos en casa estén de acuerdo"
+          }
+        }
+      }
+    },
+    "Amount": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Monto"
+          }
+        }
+      }
+    },
+    "Apartment": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apartamento"
+          }
+        }
+      }
+    },
+    "Application started": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Solicitud iniciada"
+          }
+        }
+      }
+    },
+    "Applied %@": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aplicada el %@"
+          }
+        }
+      }
+    },
+    "Apply": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Solicitar"
+          }
+        }
+      }
+    },
     "Appointments": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
             "value": "Citas"
+          }
+        }
+      }
+    },
+    "At a glance": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De un vistazo"
+          }
+        }
+      }
+    },
+    "At the shelter since": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En el refugio desde"
+          }
+        }
+      }
+    },
+    "Barking": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ladridos"
+          }
+        }
+      }
+    },
+    "Be 21 or older": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tener 21 años o más"
           }
         }
       }
@@ -154,6 +397,36 @@
         }
       }
     },
+    "Blood panel": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hemograma"
+          }
+        }
+      }
+    },
+    "Bordetella (kennel cough)": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bordetella (tos de las perreras)"
+          }
+        }
+      }
+    },
+    "Born": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nació"
+          }
+        }
+      }
+    },
     "Breed": {
       "localizations": {
         "es": {
@@ -174,12 +447,42 @@
         }
       }
     },
+    "Brush 3 times a week, bath monthly": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cepillado 3 veces por semana, baño mensual"
+          }
+        }
+      }
+    },
+    "Call": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Llamar"
+          }
+        }
+      }
+    },
     "Cancel": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
             "value": "Cancelar"
+          }
+        }
+      }
+    },
+    "Care & costs": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cuidados y costos"
           }
         }
       }
@@ -254,6 +557,16 @@
         }
       }
     },
+    "Check-up every 6 months": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chequeo cada 6 meses"
+          }
+        }
+      }
+    },
     "Claim all: %@": {
       "localizations": {
         "es": {
@@ -274,12 +587,52 @@
         }
       }
     },
+    "Coat": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pelaje"
+          }
+        }
+      }
+    },
+    "Color": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Color"
+          }
+        }
+      }
+    },
     "Coupons claimed!": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
             "value": "¡Cupones reclamados!"
+          }
+        }
+      }
+    },
+    "Crate-trained": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Acostumbrado a la jaula"
+          }
+        }
+      }
+    },
+    "DHPP (distemper, parvo)": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DHPP (moquillo, parvo)"
           }
         }
       }
@@ -300,6 +653,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Snacks dentales para perro"
+          }
+        }
+      }
+    },
+    "Dewormed %@": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desparasitado el %@"
+          }
+        }
+      }
+    },
+    "Directions": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cómo llegar"
           }
         }
       }
@@ -334,12 +707,62 @@
         }
       }
     },
+    "Due %@": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vence el %@"
+          }
+        }
+      }
+    },
     "Durable rubber ball": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
             "value": "Pelota de goma resistente"
+          }
+        }
+      }
+    },
+    "Ehrlichia (tick fever)": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ehrlichia (fiebre por garrapata)"
+          }
+        }
+      }
+    },
+    "End": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fin"
+          }
+        }
+      }
+    },
+    "Energy": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Energía"
+          }
+        }
+      }
+    },
+    "Exercise": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ejercicio"
           }
         }
       }
@@ -364,6 +787,26 @@
         }
       }
     },
+    "Fetch, jumps and zero chill": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pelota, saltos y cero calma"
+          }
+        }
+      }
+    },
+    "First check-up": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Primer chequeo"
+          }
+        }
+      }
+    },
     "Flea shampoo 500 ml": {
       "localizations": {
         "es": {
@@ -380,6 +823,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Siguiendo"
+          }
+        }
+      }
+    },
+    "Food": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comida"
           }
         }
       }
@@ -414,12 +867,72 @@
         }
       }
     },
+    "Gallery": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Galería"
+          }
+        }
+      }
+    },
+    "Gentle and patient": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dulce y paciente"
+          }
+        }
+      }
+    },
+    "Gentle with kids": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dulce con los niños"
+          }
+        }
+      }
+    },
+    "Gets along with": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se lleva bien con"
+          }
+        }
+      }
+    },
     "Golden Retriever": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
             "value": "Golden Retriever"
+          }
+        }
+      }
+    },
+    "Good": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bueno"
+          }
+        }
+      }
+    },
+    "Grooming": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aseo"
           }
         }
       }
@@ -434,6 +947,46 @@
         }
       }
     },
+    "Healthy range %@–%@ kg": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rango saludable %@–%@ kg"
+          }
+        }
+      }
+    },
+    "Heartworm": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gusano del corazón"
+          }
+        }
+      }
+    },
+    "Here with Sofía, a shelter volunteer": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aquí con Sofía, voluntaria del refugio"
+          }
+        }
+      }
+    },
+    "Hip screening": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Evaluación de cadera"
+          }
+        }
+      }
+    },
     "Home": {
       "localizations": {
         "es": {
@@ -444,12 +997,132 @@
         }
       }
     },
+    "Home visit": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Visita al hogar"
+          }
+        }
+      }
+    },
+    "House-trained": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hace sus necesidades afuera"
+          }
+        }
+      }
+    },
+    "How to adopt %@": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cómo adoptar a %@"
+          }
+        }
+      }
+    },
+    "ID and proof of address": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cédula y comprobante de domicilio"
+          }
+        }
+      }
+    },
+    "Interview": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Entrevista"
+          }
+        }
+      }
+    },
+    "Kids": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Niños"
+          }
+        }
+      }
+    },
+    "Knows how to": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sabe"
+          }
+        }
+      }
+    },
+    "Lab tests": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Análisis"
+          }
+        }
+      }
+    },
     "Large": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
             "value": "Grande"
+          }
+        }
+      }
+    },
+    "Last check-up %@ · %@, %@": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Último chequeo %@ · %@, %@"
+          }
+        }
+      }
+    },
+    "Leptospirosis": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leptospirosis"
+          }
+        }
+      }
+    },
+    "Long, double coat": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Largo, doble capa"
+          }
+        }
+      }
+    },
+    "Loves fetch": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ama buscar la pelota"
           }
         }
       }
@@ -484,6 +1157,26 @@
         }
       }
     },
+    "Maximum": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Máximo"
+          }
+        }
+      }
+    },
+    "Medical record": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Historial médico"
+          }
+        }
+      }
+    },
     "Medium": {
       "localizations": {
         "es": {
@@ -504,12 +1197,82 @@
         }
       }
     },
+    "Meet Max": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conoce a Max"
+          }
+        }
+      }
+    },
+    "Microchip": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Microchip"
+          }
+        }
+      }
+    },
+    "Microchip %@": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Microchip %@"
+          }
+        }
+      }
+    },
+    "Mild allergy": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alergia leve"
+          }
+        }
+      }
+    },
+    "Minimum": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mínimo"
+          }
+        }
+      }
+    },
     "Mixed bird seed 2 kg": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
             "value": "Semillas mixtas para aves 2 kg"
+          }
+        }
+      }
+    },
+    "Month": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mes"
+          }
+        }
+      }
+    },
+    "Mon–Sat · 9:00–17:00": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lun–Sáb · 9:00–17:00"
           }
         }
       }
@@ -530,6 +1293,56 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nombre"
+          }
+        }
+      }
+    },
+    "Needs a slow introduction": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Necesita una presentación gradual"
+          }
+        }
+      }
+    },
+    "Needs a yard or long walks": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Necesita patio o paseos largos"
+          }
+        }
+      }
+    },
+    "Negative": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Negativo"
+          }
+        }
+      }
+    },
+    "Neutered": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esterilizado"
+          }
+        }
+      }
+    },
+    "Neutering": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esterilización"
           }
         }
       }
@@ -574,6 +1387,16 @@
         }
       }
     },
+    "Normal": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Normal"
+          }
+        }
+      }
+    },
     "OFF": {
       "localizations": {
         "es": {
@@ -604,6 +1427,46 @@
         }
       }
     },
+    "Overdue": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vencida"
+          }
+        }
+      }
+    },
+    "Overview": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Resumen"
+          }
+        }
+      }
+    },
+    "Parvovirus": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Parvovirus"
+          }
+        }
+      }
+    },
+    "Personality": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Personalidad"
+          }
+        }
+      }
+    },
     "Pets": {
       "localizations": {
         "es": {
@@ -620,6 +1483,36 @@
           "stringUnit": {
             "state": "translated",
             "value": "Farmacia"
+          }
+        }
+      }
+    },
+    "Playfulness": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Juguetón"
+          }
+        }
+      }
+    },
+    "Plays well with calm dogs": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Juega bien con perros tranquilos"
+          }
+        }
+      }
+    },
+    "Playtime": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hora de jugar"
           }
         }
       }
@@ -674,12 +1567,32 @@
         }
       }
     },
+    "Rabies": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rabia"
+          }
+        }
+      }
+    },
     "Recommended for you": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
             "value": "Recomendado para ti"
+          }
+        }
+      }
+    },
+    "Red gold": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dorado rojizo"
           }
         }
       }
@@ -764,12 +1677,42 @@
         }
       }
     },
+    "Sign the agreement and take him home": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Firma el acuerdo y llévalo a casa"
+          }
+        }
+      }
+    },
+    "Sit · stay · paw": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sentado · quieto · pata"
+          }
+        }
+      }
+    },
     "Size": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
             "value": "Tamaño"
+          }
+        }
+      }
+    },
+    "Skin": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Piel"
           }
         }
       }
@@ -790,6 +1733,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Especie"
+          }
+        }
+      }
+    },
+    "Start": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inicio"
+          }
+        }
+      }
+    },
+    "Start adoption": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Iniciar adopción"
           }
         }
       }
@@ -824,12 +1787,42 @@
         }
       }
     },
+    "Toys & treats": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Juguetes y premios"
+          }
+        }
+      }
+    },
+    "Trainability": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Obediencia"
+          }
+        }
+      }
+    },
     "UP TO": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
             "value": "HASTA"
+          }
+        }
+      }
+    },
+    "Up to date": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Al día"
           }
         }
       }
@@ -854,12 +1847,132 @@
         }
       }
     },
+    "Vet": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Veterinario"
+          }
+        }
+      }
+    },
+    "Vet & meds": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Veterinario y medicinas"
+          }
+        }
+      }
+    },
     "Vet chat": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
             "value": "Consulta"
+          }
+        }
+      }
+    },
+    "Video": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Video"
+          }
+        }
+      }
+    },
+    "Visit him and go for a walk together": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Visítalo y salgan a pasear juntos"
+          }
+        }
+      }
+    },
+    "Walks on leash": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Camina con correa"
+          }
+        }
+      }
+    },
+    "We check the space is safe for him": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Revisamos que el espacio sea seguro para él"
+          }
+        }
+      }
+    },
+    "Weight": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Peso"
+          }
+        }
+      }
+    },
+    "Welcome home": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bienvenido a casa"
+          }
+        }
+      }
+    },
+    "What a normal month with him looks like": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Así es un mes normal con él"
+          }
+        }
+      }
+    },
+    "Where he lives now": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dónde vive ahora"
+          }
+        }
+      }
+    },
+    "Within the healthy range for his size": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dentro del rango saludable para su tamaño"
+          }
+        }
+      }
+    },
+    "You'll need": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Necesitarás"
           }
         }
       }
@@ -900,6 +2013,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "pedidos %@+"
+          }
+        }
+      }
+    },
+    "per month": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "al mes"
           }
         }
       }

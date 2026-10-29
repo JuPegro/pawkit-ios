@@ -4,6 +4,8 @@ import SwiftUI
 /// se desenfoca de forma progresiva con un degradado oscuro encima, donde va la información.
 struct FeedPostCard: View {
     let post: FeedPost
+    /// Al tocar la imagen se abre el perfil completo.
+    var onOpen: () -> Void = {}
 
     @State private var page = 0
     @State private var captionExpanded = false
@@ -49,6 +51,9 @@ struct FeedPostCard: View {
             }
         }
         .tabViewStyle(.page(indexDisplayMode: .never))
+        .contentShape(Rectangle())
+        .onTapGesture(perform: onOpen)
+        .accessibilityAddTraits(.isButton)
     }
 
     /// Arriba va la mascota en adopción (nombre, raza, fecha y ubicación); sin mascota, quien publica.
@@ -231,16 +236,3 @@ private struct FeedSlideView: View {
     }
 }
 
-private extension View {
-    /// Marca si la vista está mayormente visible dentro del scroll. En iOS 17 se aproxima con
-    /// aparecer/desaparecer.
-    @ViewBuilder
-    func tracksOnScreen(_ isOnScreen: Binding<Bool>) -> some View {
-        if #available(iOS 18.0, *) {
-            onScrollVisibilityChange(threshold: 0.6) { isOnScreen.wrappedValue = $0 }
-        } else {
-            onAppear { isOnScreen.wrappedValue = true }
-                .onDisappear { isOnScreen.wrappedValue = false }
-        }
-    }
-}
