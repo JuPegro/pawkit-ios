@@ -16,6 +16,10 @@ final class PetStore {
     func remove(atOffsets offsets: IndexSet) {
         pets.remove(atOffsets: offsets)
     }
+
+    func remove(_ pet: Pet) {
+        pets.removeAll { $0.id == pet.id }
+    }
 }
 
 extension PetStore {

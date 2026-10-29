@@ -64,12 +64,12 @@
         }
       }
     },
-    "Add": {
+    "Add pet": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Agregar"
+            "value": "Agregar mascota"
           }
         }
       }
@@ -84,12 +84,22 @@
         }
       }
     },
-    "Add your first pet with the + button.": {
+    "Add your first pet to keep their records in one place.": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Agrega tu primera mascota con el botón +."
+            "value": "Agrega tu primera mascota para tener su historial en un solo lugar."
+          }
+        }
+      }
+    },
+    "Adds to cart": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Agrega al carrito"
           }
         }
       }
@@ -110,6 +120,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Citas"
+          }
+        }
+      }
+    },
+    "BEACH DAYS": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DÍAS DE PLAYA"
+          }
+        }
+      }
+    },
+    "Beach = happiness 🏖️ Luna's favorite ball survived another day at sea.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Playa = felicidad 🏖️ La pelota favorita de Luna sobrevivió otro día en el mar."
           }
         }
       }
@@ -274,6 +304,16 @@
         }
       }
     },
+    "Delete": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eliminar"
+          }
+        }
+      }
+    },
     "Dental dog treats": {
       "localizations": {
         "es": {
@@ -344,12 +384,42 @@
         }
       }
     },
+    "Following": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Siguiendo"
+          }
+        }
+      }
+    },
+    "For You": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Para ti"
+          }
+        }
+      }
+    },
     "Free shipping": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
             "value": "Envío gratis"
+          }
+        }
+      }
+    },
+    "Fresh cut, happy pup": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recién cortado, perrito feliz"
           }
         }
       }
@@ -384,12 +454,32 @@
         }
       }
     },
+    "Is your cat up to date on vaccines? 💉 This week every check-up comes with a free deworming.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Tu gato tiene sus vacunas al día? 💉 Esta semana cada chequeo incluye desparasitación gratis."
+          }
+        }
+      }
+    },
     "Low prices": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
             "value": "Precios bajos"
+          }
+        }
+      }
+    },
+    "Luna × Playa Bávaro": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Luna × Playa Bávaro"
           }
         }
       }
@@ -410,6 +500,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Semillas mixtas para aves 2 kg"
+          }
+        }
+      }
+    },
+    "My Pets": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mis mascotas"
           }
         }
       }
@@ -450,6 +550,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sin mascotas"
+          }
+        }
+      }
+    },
+    "No posts yet": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aún no hay publicaciones"
           }
         }
       }
@@ -514,6 +624,16 @@
         }
       }
     },
+    "Posts from shops and vets you follow will show up here.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aquí verás las publicaciones de las tiendas y veterinarios que sigues."
+          }
+        }
+      }
+    },
     "Premium adult dog food 15 kg": {
       "localizations": {
         "es": {
@@ -534,6 +654,16 @@
         }
       }
     },
+    "Protect them all year": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Protégelos todo el año"
+          }
+        }
+      }
+    },
     "RD$100 gift": {
       "localizations": {
         "es": {
@@ -550,6 +680,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Recomendado para ti"
+          }
+        }
+      }
+    },
+    "SPA DAY": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DÍA DE SPA"
           }
         }
       }
@@ -584,12 +724,52 @@
         }
       }
     },
+    "Saved": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guardado"
+          }
+        }
+      }
+    },
+    "Search": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buscar"
+          }
+        }
+      }
+    },
+    "Shop all": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ver tienda"
+          }
+        }
+      }
+    },
     "Sign in to manage your account.": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
             "value": "Inicia sesión para gestionar tu cuenta."
+          }
+        }
+      }
+    },
+    "Spa day for Max 🛁🐶 Fresh cut and ready for the weekend. Book your grooming in the app!": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Día de spa para Max 🛁🐶 Recién cortado y listo para el fin de semana. ¡Agenda tu grooming en la app!"
           }
         }
       }
@@ -654,6 +834,16 @@
         }
       }
     },
+    "VACCINE WEEK": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SEMANA DE VACUNAS"
+          }
+        }
+      }
+    },
     "Vaccines": {
       "localizations": {
         "es": {
@@ -690,6 +880,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Aquí verás tus próximas citas en la veterinaria."
+          }
+        }
+      }
+    },
+    "more": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "más"
           }
         }
       }
