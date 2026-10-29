@@ -1,0 +1,26 @@
+import Foundation
+import Testing
+@testable import Pawkit
+
+struct CartStoreTests {
+    private let ball = Product(name: "Pelota", price: 250, rating: 5, sold: 0, symbol: "tennisball.fill", tint: .green)
+    private let food = Product(name: "Alimento", price: 1_000, rating: 5, sold: 0, symbol: "dog.fill", tint: .orange)
+
+    @Test func addingSameProductIncreasesQuantity() {
+        let cart = CartStore()
+        cart.add(ball)
+        cart.add(ball)
+        cart.add(food)
+
+        #expect(cart.lines.count == 2)
+        #expect(cart.itemCount == 3)
+        #expect(cart.total == 1_500)
+    }
+
+    @Test func discountPercentIsRoundedDown() {
+        let product = Product(name: "Cama", price: 2_150, originalPrice: 2_990, rating: 5, sold: 0,
+                              symbol: "bed.double.fill", tint: .blue)
+        #expect(product.discountPercent == 28)
+        #expect(ball.discountPercent == nil)
+    }
+}
