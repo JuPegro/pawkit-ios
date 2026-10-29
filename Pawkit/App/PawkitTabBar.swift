@@ -125,18 +125,19 @@ struct PawkitTabBar: View {
         Button {
             withAnimation(.snappy) { selection = .cart }
         } label: {
-            IconlyImage(AppTab.cart.icon, style: .bold, size: 22)
+            IconlyImage(.cartSolid, style: .bold, size: 28)
                 .foregroundStyle(.white)
-                .frame(width: Self.height, height: Self.height)
-                .overlay(alignment: .topTrailing) {
-                    Text("\(cartCount)")
-                        .font(.caption2.bold())
+                .overlay {
+                    // Centrado sobre la canasta del ícono, no sobre el ícono completo.
+                    Text(cartCount > 99 ? "99+" : "\(cartCount)")
+                        .font(.system(size: 10, weight: .heavy, design: .rounded))
                         .foregroundStyle(Theme.green)
-                        .frame(minWidth: 17, minHeight: 17)
-                        .background(.white, in: Capsule())
-                        .offset(x: -3, y: 3)
+                        .minimumScaleFactor(0.6)
+                        .frame(width: 16)
+                        .offset(x: 1.8, y: -0.9)
                         .contentTransition(.numericText())
                 }
+                .frame(width: Self.height, height: Self.height)
                 .contentShape(Circle())
         }
         .buttonStyle(.plain)
