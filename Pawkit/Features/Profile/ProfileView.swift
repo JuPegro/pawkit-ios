@@ -8,6 +8,7 @@ struct ProfileView: View {
                 systemImage: "person.crop.circle",
                 description: Text("Inicia sesión para gestionar tu cuenta.")
             )
+            .reservesTabBarSpace()
             .navigationTitle("Perfil")
         }
     }

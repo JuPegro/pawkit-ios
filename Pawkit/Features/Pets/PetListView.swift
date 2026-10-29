@@ -22,6 +22,7 @@ struct PetListView: View {
                     }
                 }
             }
+            .reservesTabBarSpace()
             .navigationTitle("Mascotas")
             .toolbar {
                 Button("Agregar", systemImage: "plus") { isAddingPet = true }

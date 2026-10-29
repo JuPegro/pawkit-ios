@@ -27,6 +27,7 @@ struct ShopHomeView: View {
                         .transition(.move(edge: .bottom).combined(with: .opacity))
                 }
             }
+            .reservesTabBarSpace()
             .toolbar(.hidden, for: .navigationBar)
         }
     }

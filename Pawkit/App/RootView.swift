@@ -2,24 +2,31 @@ import SwiftUI
 
 struct RootView: View {
     @Environment(CartStore.self) private var cart
+    @State private var selection: AppTab = .home
 
     var body: some View {
-        TabView {
-            ShopHomeView()
-                .tabItem { Label("Inicio", systemImage: "house.fill") }
+        // Todas las pestañas quedan vivas para conservar su estado al cambiar.
+        ZStack(alignment: .bottom) {
+            ForEach(AppTab.allCases, id: \.self) { tab in
+                let isSelected = tab == selection
+                content(for: tab)
+                    .opacity(isSelected ? 1 : 0)
+                    .allowsHitTesting(isSelected)
+                    .accessibilityHidden(!isSelected)
+            }
 
-            PetListView()
-                .tabItem { Label("Mascotas", systemImage: "pawprint.fill") }
+            PawkitTabBar(selection: $selection, cartCount: cart.itemCount)
+        }
+    }
 
-            AppointmentsView()
-                .tabItem { Label("Citas", systemImage: "calendar") }
-
-            CartView()
-                .tabItem { Label("Carrito", systemImage: "cart.fill") }
-                .badge(cart.itemCount)
-
-            ProfileView()
-                .tabItem { Label("Perfil", systemImage: "person.crop.circle") }
+    @ViewBuilder
+    private func content(for tab: AppTab) -> some View {
+        switch tab {
+        case .home: ShopHomeView()
+        case .pets: PetListView()
+        case .appointments: AppointmentsView()
+        case .profile: ProfileView()
+        case .cart: CartView()
         }
     }
 }

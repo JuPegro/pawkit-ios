@@ -41,6 +41,7 @@ struct CartView: View {
                     }
                 }
             }
+            .reservesTabBarSpace()
             .navigationTitle("Carrito")
         }
     }
