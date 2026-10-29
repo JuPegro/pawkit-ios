@@ -25,7 +25,7 @@ struct RootView: View {
 
                 // Difumina lo que pasa por debajo de la barra, hasta el borde de la pantalla.
                 EdgeFade(edge: .bottom)
-                    .frame(height: proxy.safeAreaInsets.bottom + PawkitTabBar.height - drop + 40)
+                    .frame(height: proxy.safeAreaInsets.bottom + PawkitTabBar.height - drop + 8)
                     .offset(y: proxy.safeAreaInsets.bottom)
 
                 PawkitTabBar(selection: $selection, cartCount: cart.itemCount)
