@@ -1,11 +1,8 @@
 import SwiftUI
 
-/// Colores del perfil: fondo claro y tarjetas con tonos suaves tomados de las fotos.
+/// Colores del perfil: fondo claro, tarjetas blancas y acentos tomados de las fotos.
 enum DetailPalette {
     static let background = Color(.systemGroupedBackground)
-    static let olive = Color(red: 0.93, green: 0.95, blue: 0.91)
-    static let bark = Color(red: 0.98, green: 0.95, blue: 0.91)
-    static let pine = Color(red: 0.92, green: 0.96, blue: 0.95)
     static let surface = Color(.systemBackground)
     static let gold = Color(red: 0.80, green: 0.52, blue: 0.20)
     static let positive = Theme.green
@@ -41,11 +38,28 @@ struct PetDetailView: View {
     @State private var isSaved = false
     @State private var applicationStarted = false
     @State private var heroOnScreen = true
+    @State private var heroEdgeColor = DetailPalette.background
 
     private static let heroHeight: CGFloat = 440
+    private static let heroDimming: Double = 0.38
+    /// Alto de la zona bajo la portada donde su color se va fundiendo con el fondo.
+    private static let heroColorTail: CGFloat = 280
 
     @Environment(\.isTabActive) private var isTabActive
     @Environment(\.scenePhase) private var scenePhase
+
+    /// Color de la franja inferior visible de la portada, atenuado igual que el video.
+    private func sampledHeroEdgeColor() -> Color {
+        let poster = coverVideo.flatMap { UIImage(named: "\($0)-poster.jpg") }
+            ?? profile.photos.first.flatMap { UIImage(named: $0) }
+        // Con "fill" en un marco más ancho que el video se ve el centro; su borde inferior
+        // queda cerca del 80% de la imagen.
+        guard let color = poster?.averageColor(in: 0.72...0.8) else { return DetailPalette.background }
+        var red: CGFloat = 0, green: CGFloat = 0, blue: CGFloat = 0, alpha: CGFloat = 0
+        color.getRed(&red, green: &green, blue: &blue, alpha: &alpha)
+        let keep = 1 - Self.heroDimming
+        return Color(red: red * keep, green: green * keep, blue: blue * keep)
+    }
 
     private var daysAtShelter: Int {
         Calendar.current.dateComponents([.day], from: profile.arrivedOn, to: .now).day ?? 0
@@ -58,6 +72,14 @@ struct PetDetailView: View {
                     hero
                     sectionChips(proxy)
                         .padding(.top, 4)
+                        .background(alignment: .top) {
+                            // El color del borde de la portada sigue y se desvanece hacia el fondo.
+                            LinearGradient(colors: [heroEdgeColor, DetailPalette.background],
+                                           startPoint: .top, endPoint: .bottom)
+                                .frame(height: Self.heroColorTail)
+                                .padding(.top, -14)
+                                .allowsHitTesting(false)
+                        }
 
                     Group {
                         OverviewSection(pet: pet, profile: profile)
@@ -87,6 +109,7 @@ struct PetDetailView: View {
         // al pasar el contenido por debajo vuelve la barra normal con su desenfoque.
         .toolbarBackground(heroOnScreen ? .hidden : .automatic, for: .navigationBar)
         .navigationBarTitleDisplayMode(.inline)
+        .task { heroEdgeColor = sampledHeroEdgeColor() }
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
                 Button {
@@ -119,15 +142,12 @@ struct PetDetailView: View {
             .clipped()
             .tracksOnScreen($heroOnScreen, threshold: 0.35)
 
-            // Video atenuado (como la portada de una tienda) que se funde con el fondo arriba,
-            // donde van la hora y los botones, y abajo.
-            Color.black.opacity(0.38)
+            // Video atenuado (como la portada de una tienda) que abajo se funde con su propio
+            // color, el mismo que continúa detrás de los accesos rápidos.
+            Color.black.opacity(Self.heroDimming)
             LinearGradient(stops: [
-                .init(color: DetailPalette.background, location: 0),
-                .init(color: DetailPalette.background.opacity(0.6), location: 0.08),
-                .init(color: DetailPalette.background.opacity(0), location: 0.2),
-                .init(color: DetailPalette.background.opacity(0), location: 0.8),
-                .init(color: DetailPalette.background, location: 1),
+                .init(color: heroEdgeColor.opacity(0), location: 0.55),
+                .init(color: heroEdgeColor, location: 1),
             ], startPoint: .top, endPoint: .bottom)
 
             VStack(spacing: 8) {

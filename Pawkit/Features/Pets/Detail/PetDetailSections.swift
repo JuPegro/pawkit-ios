@@ -22,7 +22,7 @@ struct OverviewSection: View {
                            GridItem(.flexible(), alignment: .topLeading)]
 
     var body: some View {
-        DetailCard(title: "At a glance", tint: DetailPalette.olive) {
+        DetailCard(title: "At a glance") {
             LazyVGrid(columns: columns, alignment: .leading, spacing: 18) {
                 stat("Age", Text("\(pet.ageInYears) years"))
                 stat("Weight", Text(Measurement(value: profile.weightKilograms, unit: UnitMass.kilograms),
@@ -146,8 +146,7 @@ struct HealthSection: View {
 
     var body: some View {
         DetailCard(title: "Medical record",
-                   subtitle: Text("Last check-up \(profile.lastCheckup.shortDay) · \(profile.vet), \(profile.clinic)"),
-                   tint: DetailPalette.pine) {
+                   subtitle: Text("Last check-up \(profile.lastCheckup.shortDay) · \(profile.vet), \(profile.clinic)")) {
             VStack(alignment: .leading, spacing: 12) {
                 DetailLabel("Vaccines")
                 ForEach(profile.vaccines) { vaccine in
@@ -319,7 +318,7 @@ struct PersonalitySection: View {
     private let columns = [GridItem(.flexible(), spacing: 10), GridItem(.flexible(), spacing: 10)]
 
     var body: some View {
-        DetailCard(title: "Personality", tint: DetailPalette.bark) {
+        DetailCard(title: "Personality") {
             VStack(spacing: 12) {
                 ForEach(profile.traits) { trait in
                     HStack {
@@ -467,7 +466,7 @@ struct AdoptionSection: View {
 
     var body: some View {
         VStack(spacing: 14) {
-            DetailCard(title: "How to adopt \(pet.name)", tint: DetailPalette.olive) {
+            DetailCard(title: "How to adopt \(pet.name)") {
                 HStack(alignment: .firstTextBaseline) {
                     VStack(alignment: .leading, spacing: 2) {
                         DetailLabel("Adoption fee")
