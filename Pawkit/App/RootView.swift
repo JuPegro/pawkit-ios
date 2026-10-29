@@ -24,7 +24,8 @@ struct RootView: View {
                 .environment(\.tabBarReservedSpace, PawkitTabBar.height - drop + 8)
 
                 // Difumina lo que pasa por debajo de la barra, hasta el borde de la pantalla.
-                EdgeFade(edge: .bottom)
+                // Ya es transparente a media barra para que el vidrio deje ver el contenido.
+                EdgeFade(edge: .bottom, reach: 0.55)
                     .frame(height: proxy.safeAreaInsets.bottom + PawkitTabBar.height - drop + 8)
                     .offset(y: proxy.safeAreaInsets.bottom)
 
