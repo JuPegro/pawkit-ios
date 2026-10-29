@@ -22,7 +22,8 @@ struct PetsView: View {
     private static let headerFadeHeight: CGFloat = 24
     /// Mayor que `headerFadeHeight`: la tarjeta que se va queda bajo la parte sólida del encabezado.
     private static let cardSpacing: CGFloat = 28
-    private static var feedTopMargin: CGFloat { headerFadeHeight - 4 }
+    /// La tarjeta empieza justo donde termina el degradado del encabezado, sin quedar debajo.
+    private static var feedTopMargin: CGFloat { headerFadeHeight }
 
     /// Degradado con curva ease-out: se desvanece sin dejar un borde marcado.
     private static func easedFade(_ color: Color) -> LinearGradient {
@@ -53,7 +54,7 @@ struct PetsView: View {
                 .padding(.bottom, 16)
             }
             // Margen como contentMargins (no padding) para que el snapping lo respete: la tarjeta
-            // activa queda donde el degradado ya casi no se nota.
+            // activa queda justo debajo del degradado.
             .contentMargins(.top, Self.feedTopMargin, for: .scrollContent)
             .snapsToCards()
             .background(Color(.systemGroupedBackground))
