@@ -69,3 +69,35 @@ struct CoOwnerInviteTests {
         #expect(list.items.map(\.inviteStatus) == [.accepted, nil, .accepted])
     }
 }
+
+struct InviteServerTests {
+    @Test func invitationTravelsBetweenAccounts() throws {
+        var server = InviteServer()
+        let coOwner = UUID()
+        server.send(Invitation(coOwnerID: coOwner, fromID: MockAccounts.jupegro.id, fromName: "Jupegro",
+                               toID: MockAccounts.tester.id, relation: .child))
+        #expect(server.status(forCoOwner: coOwner) == .pending)
+        let incoming = try #require(server.pending(for: MockAccounts.tester.id).first)
+        #expect(server.pending(for: MockAccounts.jupegro.id).isEmpty)
+
+        server.respond(to: incoming.id, with: .accepted)
+        #expect(server.status(forCoOwner: coOwner) == .accepted)
+        #expect(server.pending(for: MockAccounts.tester.id).isEmpty)
+
+        let restored = try #require(InviteServer(rawValue: server.rawValue))
+        #expect(restored == server)
+    }
+
+    @Test func relationIsSeenFromTheOtherSide() {
+        #expect(CoOwner.Relation.child.inverse == .parent)
+        #expect(CoOwner.Relation.parent.inverse == .child)
+        #expect(CoOwner.Relation.roommate.inverse == .roommate)
+    }
+
+    @Test func searchSkipsYourOwnAccount() async {
+        #expect(await UserDirectory.find("prueba@example.com", excluding: MockAccounts.jupegro.id) == MockAccounts.tester)
+        #expect(await UserDirectory.find("jupegro@example.com", excluding: MockAccounts.jupegro.id) == nil)
+        #expect(MockAccounts.account(for: .apple) == MockAccounts.jupegro)
+        #expect(MockAccounts.account(for: .google) == MockAccounts.tester)
+    }
+}

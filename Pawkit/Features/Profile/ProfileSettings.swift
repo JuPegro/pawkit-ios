@@ -143,7 +143,7 @@ struct SettingsNote: View {
 // MARK: - Inicio de sesión y seguridad
 
 struct SignInSecurityView: View {
-    @AppStorage("signInProvider") private var signInProvider = ""
+    @AppStorage("signInProvider", store: .standard) private var signInProvider = ""
     @AppStorage(UserProfile.emailKey) private var email = ""
     @AppStorage(UserProfile.phoneKey) private var phone = ""
 
@@ -227,7 +227,7 @@ struct NotificationSettingsView: View {
 // MARK: - Conexiones
 
 struct ConnectionsView: View {
-    @AppStorage("signInProvider") private var signInProvider = ""
+    @AppStorage("signInProvider", store: .standard) private var signInProvider = ""
 
     var body: some View {
         SettingsScreen(title: "Connections") {
@@ -251,7 +251,7 @@ struct ConnectionsView: View {
 // MARK: - Datos y privacidad
 
 struct DataPrivacyView: View {
-    @AppStorage("signInProvider") private var signInProvider = ""
+    @AppStorage("signInProvider", store: .standard) private var signInProvider = ""
     @State private var clearedSearches = false
     @State private var confirmsDelete = false
 
@@ -288,9 +288,10 @@ struct DataPrivacyView: View {
         }
         .confirmationDialog("Delete your account?", isPresented: $confirmsDelete, titleVisibility: .visible) {
             Button("Delete account", role: .destructive) {
-                for key in [UserProfile.nameKey, UserProfile.emailKey, UserProfile.phoneKey, "pawkit_recent_searches"] {
-                    UserDefaults.standard.removeObject(forKey: key)
+                for key in AccountSession.accountKeys + [UserProfile.emailKey] {
+                    AccountSession.current.removeObject(forKey: key)
                 }
+                UserDefaults.standard.removeObject(forKey: "pawkit_recent_searches")
                 withAnimation(.easeInOut(duration: 0.35)) { signInProvider = "" }
             }
         } message: {
@@ -333,7 +334,7 @@ enum AppLanguage {
 }
 
 struct LanguageSettingsView: View {
-    @AppStorage(AppLanguage.key) private var language = ""
+    @AppStorage(AppLanguage.key, store: .standard) private var language = ""
     @Environment(\.locale) private var locale
 
     var body: some View {
@@ -408,7 +409,7 @@ struct SupportView: View {
 #if DEBUG
 /// Solo en Debug: interruptores de funciones ocultas y datos de la app.
 struct DevelopmentModeView: View {
-    @AppStorage("devBodyAnalysis") private var bodyAnalysis = false
+    @AppStorage("devBodyAnalysis", store: .standard) private var bodyAnalysis = false
     @State private var resetDone = false
     @State private var acceptedInvites = false
     @AppStorage(CoOwnerList.key) private var coOwners = CoOwnerList()
@@ -421,8 +422,9 @@ struct DevelopmentModeView: View {
             SettingsNote("Shows Body Analysis in the Home avatar menu.")
             SettingsCard {
                 Button {
-                    for key in [UserProfile.nameKey, UserProfile.emailKey, UserProfile.phoneKey] {
-                        UserDefaults.standard.removeObject(forKey: key)
+                    for key in [UserProfile.nameKey, UserProfile.firstNameKey, UserProfile.lastNameKey,
+                                UserProfile.phoneKey] {
+                        AccountSession.current.removeObject(forKey: key)
                     }
                     withAnimation(.snappy) { resetDone = true }
                 } label: {

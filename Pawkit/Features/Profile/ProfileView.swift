@@ -6,7 +6,7 @@ struct ProfileView: View {
     @Environment(PetStore.self) private var pets
     @Environment(RecentlyViewedStore.self) private var recentlyViewed
 
-    @AppStorage("signInProvider") private var signInProvider = ""
+    @AppStorage("signInProvider", store: .standard) private var signInProvider = ""
     @AppStorage(UserProfile.nameKey) private var name = ""
     @AppStorage(UserProfile.emailKey) private var email = ""
     @AppStorage(UserProfile.phoneKey) private var phone = ""
@@ -38,6 +38,7 @@ struct ProfileView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 14) {
                 accountCard
+                IncomingInvitations()
                 if phone.isEmpty { phoneCard }
                 HStack(spacing: 14) {
                     petsTile

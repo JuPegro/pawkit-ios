@@ -37,6 +37,16 @@
         }
       }
     },
+    "%@ wants to share their pets with you": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ quiere compartir sus mascotas contigo"
+          }
+        }
+      }
+    },
     "%@ · %@": {
       "shouldTranslate": false
     },
@@ -399,6 +409,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sobre este producto"
+          }
+        }
+      }
+    },
+    "Accept": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aceptar"
           }
         }
       }
@@ -769,6 +789,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Citas"
+          }
+        }
+      }
+    },
+    "As their %@": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Como: %@"
           }
         }
       }
@@ -1652,6 +1682,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Datos y privacidad"
+          }
+        }
+      }
+    },
+    "Decline": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rechazar"
           }
         }
       }
@@ -2615,6 +2655,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Parásitos intestinales"
+          }
+        }
+      }
+    },
+    "Invitation declined": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Invitación rechazada"
           }
         }
       }

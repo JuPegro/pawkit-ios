@@ -14,7 +14,7 @@ enum PawkitLinks {
 /// Pie de página al final del formulario de información personal: logo, enlaces en columnas,
 /// selector de idioma y créditos.
 struct PawkitFooter: View {
-    @AppStorage(AppLanguage.key) private var language = ""
+    @AppStorage(AppLanguage.key, store: .standard) private var language = ""
     @Environment(\.locale) private var locale
 
     private let columns = [GridItem(.flexible(), alignment: .topLeading),

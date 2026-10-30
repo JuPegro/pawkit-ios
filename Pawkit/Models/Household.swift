@@ -100,6 +100,15 @@ struct CoOwner: Codable, Identifiable, Hashable {
             case .other: LocalizedStringResource("relation.other", defaultValue: "Other")
             }
         }
+
+        /// La relación vista desde la otra persona (si soy su padre, es mi hijo).
+        var inverse: Self {
+            switch self {
+            case .child: .parent
+            case .parent: .child
+            default: self
+            }
+        }
     }
 
     var id = UUID()
@@ -113,7 +122,7 @@ struct CoOwner: Codable, Identifiable, Hashable {
     var invite: Invite?
 
     enum Invite: String, Codable {
-        case pending, accepted
+        case pending, accepted, declined
     }
 
     /// Estado efectivo: los guardados con cuenta antes de que existieran las invitaciones
@@ -186,6 +195,8 @@ struct RegisteredUser: Equatable {
 /// lista de prueba con la misma interfaz que tendrá la búsqueda real.
 enum UserDirectory {
     static let demoUsers = [
+        MockAccounts.jupegro,
+        MockAccounts.tester,
         RegisteredUser(id: "u-ana", name: "Ana Gómez", phone: "+1 809 555 0101", email: "ana@example.com"),
         RegisteredUser(id: "u-carlos", name: "Carlos Ruiz", phone: "+1 809 555 0102", email: "carlos@example.com"),
         RegisteredUser(id: "u-sofia", name: "Sofía Peña", phone: "+1 829 555 0103", email: "sofia@example.com"),
@@ -200,9 +211,10 @@ enum UserDirectory {
         return digits.count == 11 && digits.hasPrefix("1") ? String(digits.dropFirst()) : digits
     }
 
-    static func find(_ query: String) async -> RegisteredUser? {
+    /// Busca por teléfono o correo; `excluding` deja fuera a la cuenta actual (uno mismo).
+    static func find(_ query: String, excluding accountID: String = "") async -> RegisteredUser? {
         try? await Task.sleep(for: .milliseconds(600))
-        return match(query)
+        return match(query).flatMap { $0.id == accountID ? nil : $0 }
     }
 
     static func match(_ query: String) -> RegisteredUser? {
@@ -214,5 +226,60 @@ enum UserDirectory {
         let wanted = digits(query)
         guard wanted.count >= 7 else { return nil }
         return demoUsers.first { digits($0.phone) == wanted }
+    }
+}
+
+/// Invitación de co-dueño entre dos cuentas.
+struct Invitation: Codable, Identifiable, Equatable {
+    var id = UUID()
+    /// El co-dueño guardado en la lista de quien invita.
+    let coOwnerID: UUID
+    let fromID: String
+    let fromName: String
+    let toID: String
+    /// Relación según quien invita (p. ej. "es mi hijo").
+    let relation: CoOwner.Relation
+    var status: CoOwner.Invite = .pending
+}
+
+/// "Servidor" de invitaciones mientras no hay backend: vive en `UserDefaults.standard`, que
+/// comparten todas las cuentas de este teléfono, así una cuenta ve lo que le envió la otra.
+struct InviteServer: Equatable, RawRepresentable {
+    static let key = "mockServer.invitations"
+
+    var items: [Invitation] = []
+
+    init(items: [Invitation] = []) { self.items = items }
+
+    static func == (lhs: Self, rhs: Self) -> Bool { lhs.items == rhs.items }
+
+    mutating func send(_ invitation: Invitation) {
+        items.removeAll { $0.coOwnerID == invitation.coOwnerID }
+        items.append(invitation)
+    }
+
+    mutating func respond(to id: Invitation.ID, with status: CoOwner.Invite) {
+        guard let index = items.firstIndex(where: { $0.id == id }) else { return }
+        items[index].status = status
+    }
+
+    /// Estado de la invitación que corresponde a un co-dueño de quien invita.
+    func status(forCoOwner id: CoOwner.ID) -> CoOwner.Invite? {
+        items.last { $0.coOwnerID == id }?.status
+    }
+
+    /// Invitaciones sin responder que recibió una cuenta.
+    func pending(for accountID: String) -> [Invitation] {
+        items.filter { $0.toID == accountID && $0.status == .pending }
+    }
+
+    init?(rawValue: String) {
+        guard let data = rawValue.data(using: .utf8),
+              let items = try? JSONDecoder().decode([Invitation].self, from: data) else { return nil }
+        self.items = items
+    }
+
+    var rawValue: String {
+        (try? JSONEncoder().encode(items)).flatMap { String(data: $0, encoding: .utf8) } ?? "[]"
     }
 }

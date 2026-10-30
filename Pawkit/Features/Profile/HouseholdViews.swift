@@ -117,6 +117,7 @@ struct AdoptionInterestsRow: View {
 /// sus mascotas.
 struct CoOwnersSection: View {
     @AppStorage(CoOwnerList.key) private var owners = CoOwnerList()
+    @AppStorage(InviteServer.key, store: .standard) private var server = InviteServer()
     @State private var adds = false
     @State private var editing: CoOwner?
 
@@ -137,17 +138,21 @@ struct CoOwnersSection: View {
                                 HStack(spacing: 4) {
                                     Text(verbatim: owner.name)
                                         .font(.subheadline.weight(.semibold))
-                                    if owner.inviteStatus == .accepted {
+                                    if status(of: owner) == .accepted {
                                         Image(systemName: "checkmark.seal.fill")
                                             .font(.caption)
                                             .foregroundStyle(Theme.green)
                                             .accessibilityLabel(Text("On Pawkit"))
                                     }
                                 }
-                                if owner.inviteStatus == .pending {
+                                if status(of: owner) == .pending {
                                     Text("\(Text(owner.relation.title)) · \(Text("Invitation pending"))")
                                         .font(.caption)
                                         .foregroundStyle(.orange)
+                                } else if status(of: owner) == .declined {
+                                    Text("\(Text(owner.relation.title)) · \(Text("Invitation declined"))")
+                                        .font(.caption)
+                                        .foregroundStyle(.red)
                                 } else {
                                     Text(owner.relation.title)
                                         .font(.caption)
@@ -197,6 +202,11 @@ struct CoOwnersSection: View {
         }
         .sheet(item: $editing) { CoOwnerEditor(owner: $0) }
     }
+
+    /// Lo que diga el "servidor" (si la otra cuenta ya respondió) o lo guardado localmente.
+    private func status(of owner: CoOwner) -> CoOwner.Invite? {
+        server.status(forCoOwner: owner.id) ?? owner.inviteStatus
+    }
 }
 
 /// Agregar co-dueño en dos pasos, en una tarjeta flotante sobre el teclado: primero el nombre y
@@ -205,6 +215,8 @@ struct AddCoOwnerFlow: View {
     @Binding var isPresented: Bool
 
     @AppStorage(CoOwnerList.key) private var owners = CoOwnerList()
+    @AppStorage(InviteServer.key, store: .standard) private var server = InviteServer()
+    @AppStorage(UserProfile.nameKey) private var myName = ""
 
     private enum Step { case name, contact }
     private enum Lookup: Equatable { case idle, searching, found(RegisteredUser), notFound }
@@ -435,7 +447,7 @@ struct AddCoOwnerFlow: View {
         lookup = .searching
         let query = trimmedContact
         Task {
-            let user = await UserDirectory.find(query)
+            let user = await UserDirectory.find(query, excluding: AccountSession.currentID)
             // Si cambió lo escrito mientras buscaba, se ignora el resultado.
             guard query == trimmedContact else { return }
             lookup = user.map(Lookup.found) ?? .notFound
@@ -452,6 +464,12 @@ struct AddCoOwnerFlow: View {
         owner.accountID = account?.id
         owner.invite = account == nil ? nil : .pending
         owners.save(owner)
+        if let account {
+            let me = AccountSession.currentAccount
+            server.send(Invitation(coOwnerID: owner.id, fromID: AccountSession.currentID,
+                                   fromName: myName.isEmpty ? (me?.name ?? "") : myName,
+                                   toID: account.id, relation: relation))
+        }
         close()
     }
 
@@ -580,5 +598,78 @@ struct CoOwnerEditor: View {
         .padding(.horizontal, 16)
         .frame(minHeight: 50)
         .contentShape(Rectangle())
+    }
+}
+
+// MARK: - Invitaciones recibidas
+
+/// Invitaciones de co-dueño que recibió la cuenta actual, para aceptar o rechazar.
+struct IncomingInvitations: View {
+    @AppStorage(InviteServer.key, store: .standard) private var server = InviteServer()
+    @AppStorage(CoOwnerList.key) private var owners = CoOwnerList()
+
+    var body: some View {
+        let pending = server.pending(for: AccountSession.currentID)
+        if !pending.isEmpty {
+            VStack(spacing: 10) {
+                ForEach(pending) { invitation in
+                    card(invitation)
+                }
+            }
+        }
+    }
+
+    private func card(_ invitation: Invitation) -> some View {
+        VStack(alignment: .leading, spacing: 14) {
+            HStack(spacing: 12) {
+                Text(verbatim: UserProfile.initials(from: invitation.fromName))
+                    .font(.caption.weight(.bold))
+                    .foregroundStyle(.white)
+                    .frame(width: 40, height: 40)
+                    .background(Theme.green.gradient, in: Circle())
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("\(invitation.fromName) wants to share their pets with you")
+                        .font(.subheadline.weight(.semibold))
+                        .fixedSize(horizontal: false, vertical: true)
+                    Text("As their \(Text(invitation.relation.title))")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                }
+            }
+            HStack(spacing: 10) {
+                Button { respond(invitation, .declined) } label: {
+                    Text("Decline")
+                        .font(.subheadline.weight(.semibold))
+                        .foregroundStyle(.primary)
+                        .frame(maxWidth: .infinity, minHeight: 40)
+                        .background(Color(.systemBackground))
+                        .cardStyle(in: Capsule())
+                }
+                .buttonStyle(.plain)
+                Button { respond(invitation, .accepted) } label: {
+                    Text("Accept")
+                        .font(.subheadline.weight(.semibold))
+                        .foregroundStyle(.white)
+                        .frame(maxWidth: .infinity, minHeight: 40)
+                        .background(Theme.green, in: Capsule())
+                }
+                .buttonStyle(.plain)
+            }
+        }
+        .padding(14)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(Color(.systemBackground))
+        .cardStyle(cornerRadius: 20)
+    }
+
+    private func respond(_ invitation: Invitation, _ status: CoOwner.Invite) {
+        withAnimation(.snappy) {
+            server.respond(to: invitation.id, with: status)
+            // Al aceptar, quien invitó también queda como co-dueño en esta cuenta.
+            if status == .accepted {
+                owners.save(CoOwner(name: invitation.fromName, relation: invitation.relation.inverse,
+                                    accountID: invitation.fromID, invite: .accepted))
+            }
+        }
     }
 }
