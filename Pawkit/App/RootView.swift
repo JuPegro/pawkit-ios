@@ -34,9 +34,12 @@ struct RootView: View {
                 EdgeFade(edge: .bottom, reach: 0.55)
                     .frame(height: proxy.safeAreaInsets.bottom + PawkitTabBar.height - drop + 8)
                     .offset(y: proxy.safeAreaInsets.bottom)
+                    // Por encima de la pestaña activa (zIndex 1).
+                    .zIndex(2)
 
                 PawkitTabBar(selection: $selection, cartCount: cart.itemCount)
                     .offset(y: drop)
+                    .zIndex(3)
             }
         }
     }
