@@ -3,7 +3,7 @@ import SwiftUI
 
 /// Página para agregar una mascota, como Información personal: foto arriba, tarjetas con
 /// etiquetas a la izquierda, chips para especie y sexo, y el botón de guardar fijo abajo. Se abre
-/// por navegación (sin modales).
+/// por navegación.
 struct AddPetView: View {
     @Environment(PetStore.self) private var store
     @Environment(\.dismiss) private var dismiss
@@ -90,6 +90,7 @@ struct AddPetView: View {
         .navigationBarTitleDisplayMode(.inline)
         .toolbar(.visible, for: .navigationBar)
         .onChange(of: photoItem) { loadPhoto() }
+        .sheet(isPresented: $editsBirthDate) { birthDateSheet }
     }
 
     // MARK: - Foto
@@ -183,50 +184,58 @@ struct AddPetView: View {
         .onTapGesture { focused = field }
     }
 
-    /// Al tocarla se despliega la ruedita de fecha dentro de la tarjeta.
+    /// Como en Información personal: al tocarla se abre la ruedita de fecha con Listo y Borrar.
     private var birthDateRow: some View {
-        VStack(spacing: 0) {
-            Button {
-                focused = nil
-                withAnimation(.snappy) {
-                    editsBirthDate.toggle()
-                    hasBirthDate = true
+        Button {
+            focused = nil
+            editsBirthDate = true
+        } label: {
+            HStack(spacing: 12) {
+                label("Birth date")
+                Group {
+                    if hasBirthDate {
+                        Text("\(birthDate, format: .dateTime.day().month(.abbreviated).year()) · \(ageText)")
+                            .foregroundStyle(.primary)
+                    } else {
+                        Text("Add date").foregroundStyle(.tertiary)
+                    }
                 }
-            } label: {
-                HStack(spacing: 12) {
-                    label("Birth date")
-                    Group {
-                        if hasBirthDate {
-                            Text("\(birthDate, format: .dateTime.day().month(.abbreviated).year()) · \(ageText)")
-                                .foregroundStyle(.primary)
-                        } else {
-                            Text("Add date").foregroundStyle(.tertiary)
+                .font(.subheadline)
+                Spacer()
+            }
+            .padding(.horizontal, 16)
+            .frame(minHeight: 50)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+    }
+
+    private var birthDateSheet: some View {
+        NavigationStack {
+            DatePicker("Birth date", selection: $birthDate, in: ...Date.now, displayedComponents: .date)
+                .datePickerStyle(.wheel)
+                .labelsHidden()
+                .padding(.horizontal)
+                .navigationTitle("Birth date")
+                .navigationBarTitleDisplayMode(.inline)
+                .toolbar {
+                    if hasBirthDate {
+                        ToolbarItem(placement: .cancellationAction) {
+                            Button("Clear") {
+                                hasBirthDate = false
+                                editsBirthDate = false
+                            }
                         }
                     }
-                    .font(.subheadline)
-                    Spacer()
-                    if hasBirthDate {
-                        Image(systemName: "chevron.down")
-                            .font(.caption.weight(.semibold))
-                            .foregroundStyle(.secondary)
-                            .rotationEffect(.degrees(editsBirthDate ? 180 : 0))
+                    ToolbarItem(placement: .confirmationAction) {
+                        Button("Done") {
+                            hasBirthDate = true
+                            editsBirthDate = false
+                        }
                     }
                 }
-                .padding(.horizontal, 16)
-                .frame(minHeight: 50)
-                .contentShape(Rectangle())
-            }
-            .buttonStyle(.plain)
-
-            if editsBirthDate {
-                DatePicker("Birth date", selection: $birthDate, in: ...Date.now, displayedComponents: .date)
-                    .datePickerStyle(.wheel)
-                    .labelsHidden()
-                    .frame(maxWidth: .infinity)
-                    .transition(.opacity.combined(with: .move(edge: .top)))
-            }
         }
-        .clipped()
+        .presentationDetents([.height(300)])
     }
 
     private var ageText: Text {
