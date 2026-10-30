@@ -21,12 +21,12 @@ struct CartView: View {
                                     .frame(width: 36)
                                 VStack(alignment: .leading) {
                                     Text(line.product.name).lineLimit(1)
-                                    Text(verbatim: "\(line.quantity) × \(line.product.price.pesos)")
+                                    Text(verbatim: "\(line.quantity) × \(line.product.price.dollars)")
                                         .font(.caption)
                                         .foregroundStyle(.secondary)
                                 }
                                 Spacer()
-                                Text(line.subtotal.pesos).fontWeight(.semibold)
+                                Text(line.subtotal.dollars).fontWeight(.semibold)
                             }
                         }
                         .onDelete(perform: cart.remove)
@@ -34,7 +34,7 @@ struct CartView: View {
                         HStack {
                             Text("Total").font(.headline)
                             Spacer()
-                            Text(cart.total.pesos)
+                            Text(cart.total.dollars)
                                 .font(.headline)
                                 .foregroundStyle(Theme.green)
                         }

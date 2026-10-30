@@ -600,7 +600,7 @@ struct AdoptionSection: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            AccordionCard(title: "How to adopt \(pet.name)", summary: Text("\(profile.fee.pesos) adoption fee"),
+            AccordionCard(title: "How to adopt \(pet.name)", summary: Text("\(profile.fee.dollars) adoption fee"),
                           panel: .adoption, openPanels: $openPanels) {
                 VStack(alignment: .leading, spacing: 16) {
                     VStack(alignment: .leading, spacing: 10) {

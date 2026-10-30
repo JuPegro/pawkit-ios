@@ -67,7 +67,7 @@ struct FeedShopCard: View {
                     .foregroundStyle(product.tint)
             }
             .overlay(alignment: .topLeading) {
-                Text(product.price.pesos)
+                Text(product.price.dollars)
                     .font(.caption.weight(.semibold))
                     .foregroundStyle(.white)
                     .padding(.horizontal, 8)

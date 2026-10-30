@@ -229,7 +229,7 @@ private struct ServiceRow: View {
                         .font(.caption)
                         .foregroundStyle(.secondary)
                     Spacer(minLength: 6)
-                    Text(verbatim: service.price.pesos)
+                    Text(verbatim: service.price.dollars)
                         .font(.headline)
                         .foregroundStyle(Theme.greenDark)
                 }
