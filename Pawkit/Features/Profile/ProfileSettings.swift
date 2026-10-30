@@ -174,11 +174,11 @@ struct SignInSecurityView: View {
                     SettingsRow(label: SettingsLabel(title: "Sign out", image: "logout-light"), showsChevron: false)
                 }
                 .buttonStyle(.plain)
-            }
-        }
-        .confirmationDialog("Sign out of Pawkit?", isPresented: $confirmsSignOut, titleVisibility: .visible) {
-            Button("Sign out", role: .destructive) {
-                withAnimation(.easeInOut(duration: 0.35)) { signInProvider = "" }
+                .confirmationDialog("Sign out of Pawkit?", isPresented: $confirmsSignOut, titleVisibility: .visible) {
+                    Button("Sign out", role: .destructive) {
+                        withAnimation(.easeInOut(duration: 0.35)) { signInProvider = "" }
+                    }
+                }
             }
         }
     }
@@ -283,19 +283,19 @@ struct DataPrivacyView: View {
                         .foregroundStyle(.red)
                 }
                 .buttonStyle(.plain)
+                .confirmationDialog("Delete your account?", isPresented: $confirmsDelete, titleVisibility: .visible) {
+                    Button("Delete account", role: .destructive) {
+                        for key in AccountSession.accountKeys + [UserProfile.emailKey] {
+                            AccountSession.current.removeObject(forKey: key)
+                        }
+                        UserDefaults.standard.removeObject(forKey: "pawkit_recent_searches")
+                        withAnimation(.easeInOut(duration: 0.35)) { signInProvider = "" }
+                    }
+                } message: {
+                    Text("This can't be undone.")
+                }
             }
             SettingsNote("Deleting your account removes your profile from this device and signs you out.")
-        }
-        .confirmationDialog("Delete your account?", isPresented: $confirmsDelete, titleVisibility: .visible) {
-            Button("Delete account", role: .destructive) {
-                for key in AccountSession.accountKeys + [UserProfile.emailKey] {
-                    AccountSession.current.removeObject(forKey: key)
-                }
-                UserDefaults.standard.removeObject(forKey: "pawkit_recent_searches")
-                withAnimation(.easeInOut(duration: 0.35)) { signInProvider = "" }
-            }
-        } message: {
-            Text("This can't be undone.")
         }
     }
 }

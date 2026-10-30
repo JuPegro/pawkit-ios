@@ -557,6 +557,15 @@ struct CoOwnerEditor: View {
                                     .contentShape(Rectangle())
                             }
                             .buttonStyle(.plain)
+                            // En el botón: en iOS 26 el diálogo sale como globo apuntando a la
+                            // vista que lo declara.
+                            .confirmationDialog("Remove \(owner.name)?", isPresented: $confirmsRemove,
+                                                titleVisibility: .visible) {
+                                Button("Remove co-owner", role: .destructive) {
+                                    owners.remove(owner)
+                                    dismiss()
+                                }
+                            }
                         }
                     }
                 }
@@ -576,12 +585,6 @@ struct CoOwnerEditor: View {
                         dismiss()
                     }
                     .disabled(!canSave)
-                }
-            }
-            .confirmationDialog("Remove \(owner.name)?", isPresented: $confirmsRemove, titleVisibility: .visible) {
-                Button("Remove co-owner", role: .destructive) {
-                    owners.remove(owner)
-                    dismiss()
                 }
             }
         }

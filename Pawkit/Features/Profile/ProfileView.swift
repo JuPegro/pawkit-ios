@@ -66,11 +66,6 @@ struct ProfileView: View {
         .navigationBarTitleDisplayMode(.inline)
         .navigationDestination(item: $openedProduct) { ProductDetailView(product: $0) }
         .sheet(isPresented: $isAddingPet) { AddPetView() }
-        .confirmationDialog("Sign out of Pawkit?", isPresented: $confirmsSignOut, titleVisibility: .visible) {
-            Button("Sign out", role: .destructive) {
-                withAnimation(.easeInOut(duration: 0.35)) { signInProvider = "" }
-            }
-        }
     }
 
     private func card<Content: View>(@ViewBuilder content: () -> Content) -> some View {
@@ -322,6 +317,11 @@ struct ProfileView: View {
                     .contentShape(Capsule())
             }
             .buttonStyle(.plain)
+            .confirmationDialog("Sign out of Pawkit?", isPresented: $confirmsSignOut, titleVisibility: .visible) {
+                Button("Sign out", role: .destructive) {
+                    withAnimation(.easeInOut(duration: 0.35)) { signInProvider = "" }
+                }
+            }
         }
         .padding(.top, 10)
     }
