@@ -5942,6 +5942,16 @@
           }
         }
       }
+    },
+    "Book": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reservar"
+          }
+        }
+      }
     }
   },
   "version": "1.0"

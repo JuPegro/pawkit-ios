@@ -1,57 +1,58 @@
 import SwiftUI
 
 struct BookAppointmentCard: View {
-    @Environment(\.colorScheme) private var colorScheme
     @Environment(\.dynamicTypeSize) private var dynamicType
     let action: () -> Void
 
-    private var backgroundColors: [Color] {
-        colorScheme == .dark
-            ? [Theme.greenDark.opacity(0.4), Color(.secondarySystemGroupedBackground)]
-            : [Theme.greenLight, Color(.systemBackground)]
-    }
-
     var body: some View {
         Button(action: action) {
-            HStack(spacing: 12) {
-                Image(systemName: "calendar.badge.plus")
-                    .font(.system(size: 23, weight: .medium))
-                    .foregroundStyle(Theme.green)
-                    .frame(width: 48, height: 48)
-                    .background(Color(.systemBackground), in: RoundedRectangle(cornerRadius: 16))
-                    .shadow(color: Theme.green.opacity(0.07), radius: 8, y: 3)
-                    .accessibilityHidden(true)
-
-                VStack(alignment: .leading, spacing: 5) {
-                    Text("Book an appointment")
-                        .font(.subheadline.weight(.semibold))
-                        .foregroundStyle(colorScheme == .dark ? Theme.greenLight : Theme.greenDark)
-                        .fixedSize(horizontal: false, vertical: true)
-                    Text("Check-ups, vaccines & more")
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
-                        .fixedSize(horizontal: false, vertical: true)
-                }
-                .frame(maxWidth: .infinity, alignment: .leading)
-
-                if !dynamicType.isAccessibilitySize {
-                    Image(systemName: "arrow.right")
-                        .font(.system(size: 13, weight: .semibold))
-                        .foregroundStyle(.white)
-                        .frame(width: 32, height: 32)
-                        .background(Theme.green, in: Circle())
-                        .accessibilityHidden(true)
+            Group {
+                if dynamicType.isAccessibilitySize {
+                    VStack(alignment: .leading, spacing: 14) {
+                        description
+                        bookingLabel
+                    }
+                } else {
+                    HStack(spacing: 14) {
+                        description
+                        bookingLabel
+                    }
                 }
             }
-            .padding(16)
-            .frame(maxWidth: .infinity, minHeight: 92, alignment: .leading)
-            .background(LinearGradient(colors: backgroundColors, startPoint: .leading, endPoint: .trailing))
+            .padding(18)
+            .frame(maxWidth: .infinity, minHeight: 100, alignment: .leading)
+            .background(Theme.greenDark)
             .cardStyle(in: RoundedRectangle(cornerRadius: 22, style: .continuous),
-                       border: Theme.green.opacity(0.2))
+                       border: Theme.greenDark)
             .contentShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
         }
         .buttonStyle(AppointmentCardButtonStyle())
         .accessibilityLabel("Book an appointment")
+    }
+
+    private var description: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Text("Book an appointment")
+                .font(.subheadline.weight(.semibold))
+                .foregroundStyle(.white)
+                .fixedSize(horizontal: false, vertical: true)
+            Text("Check-ups, vaccines & more")
+                .font(.caption)
+                .foregroundStyle(Theme.greenLight.opacity(0.9))
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+
+    private var bookingLabel: some View {
+        Text("Book")
+            .font(.caption.weight(.semibold))
+            .foregroundStyle(Theme.greenDark)
+            .padding(.horizontal, 18)
+            .frame(minHeight: 40)
+            .background(.white, in: Capsule())
+            .fixedSize(horizontal: true, vertical: false)
+            .accessibilityHidden(true)
     }
 }
 
