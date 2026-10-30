@@ -63,6 +63,7 @@ struct PetsView: View {
             // activa queda justo debajo del degradado.
             .contentMargins(.top, Self.feedTopMargin, for: .scrollContent)
             .snapsToCards()
+            .scrollIndicators(.hidden)
             .background(Color(.systemGroupedBackground))
             // Encabezado fijo; el feed pasa por debajo difuminándose.
             .safeAreaInset(edge: .top, spacing: 0) {
