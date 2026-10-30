@@ -53,6 +53,16 @@
     "%@ · %@ · %@": {
       "shouldTranslate": false
     },
+    "%@ · Due %@": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ · Vence %2$@"
+          }
+        }
+      }
+    },
     "%lld co-owners": {
       "localizations": {
         "en": {
@@ -773,6 +783,16 @@
         }
       }
     },
+    "Annual wellness check": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chequeo anual"
+          }
+        }
+      }
+    },
     "Apartment": {
       "localizations": {
         "es": {
@@ -1059,6 +1079,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Galletas en forma de hueso"
+          }
+        }
+      }
+    },
+    "Book an appointment": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reservar una cita"
           }
         }
       }
@@ -1876,6 +1906,16 @@
         }
       }
     },
+    "Deworming": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desparasitación"
+          }
+        }
+      }
+    },
     "Directions": {
       "localizations": {
         "es": {
@@ -2236,6 +2276,16 @@
         }
       }
     },
+    "Flea & tick treatment": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tratamiento antipulgas y garrapatas"
+          }
+        }
+      }
+    },
     "Flea shampoo 500 ml": {
       "localizations": {
         "es": {
@@ -2572,6 +2622,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Salud"
+          }
+        }
+      }
+    },
+    "Health records": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Historial de salud"
           }
         }
       }
@@ -3125,6 +3185,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Cama de espuma viscoelástica con bordes elevados y funda lavable."
+          }
+        }
+      }
+    },
+    "Message a vet": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escribir al veterinario"
           }
         }
       }
@@ -4199,6 +4269,16 @@
         }
       }
     },
+    "Rabies vaccine": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vacuna antirrábica"
+          }
+        }
+      }
+    },
     "Recent searches": {
       "localizations": {
         "es": {
@@ -4275,6 +4355,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Relación"
+          }
+        }
+      }
+    },
+    "Reminders": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recordatorios"
           }
         }
       }
@@ -4465,6 +4555,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Escanear"
+          }
+        }
+      }
+    },
+    "Schedule a new visit for your pet.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Agenda una nueva visita para tu mascota."
           }
         }
       }
@@ -5229,6 +5329,16 @@
         }
       }
     },
+    "Vaccination visit": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cita de vacunación"
+          }
+        }
+      }
+    },
     "Vaccinations": {
       "localizations": {
         "es": {
@@ -5515,16 +5625,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tu carrito está vacío"
-          }
-        }
-      }
-    },
-    "Your home is coming soon.": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tu inicio llegará pronto."
           }
         }
       }
