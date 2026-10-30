@@ -104,10 +104,12 @@ struct LoginView: View {
             .frame(height: 54)
             .background(provider == .apple ? Color.black : Color.white, in: Capsule())
             .overlay {
+                // Google: borde gris más marcado y sombra suave para separarlo del fondo claro.
                 if provider == .google {
-                    Capsule().strokeBorder(Color(.separator).opacity(0.5), lineWidth: 1)
+                    Capsule().strokeBorder(Color.black.opacity(0.14), lineWidth: 1)
                 }
             }
+            .shadow(color: .black.opacity(provider == .google ? 0.08 : 0), radius: 10, y: 3)
         }
         .buttonStyle(.plain)
         .disabled(pending != nil)
