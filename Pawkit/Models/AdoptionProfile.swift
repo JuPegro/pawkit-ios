@@ -41,6 +41,12 @@ struct AdoptionProfile {
         let note: LocalizedStringResource
     }
 
+    /// Texto sobre una foto o video de la galería.
+    struct MediaCaption {
+        let title: LocalizedStringResource
+        let detail: LocalizedStringResource
+    }
+
     struct Shelter {
         let name: String
         let address: String
@@ -56,6 +62,8 @@ struct AdoptionProfile {
 
     let photos: [String]
     let playVideo: String?
+    let playCaption: MediaCaption
+    let lastPhotoCaption: MediaCaption
 
     let lastCheckup: Date
     let vet: String
@@ -94,6 +102,8 @@ extension AdoptionProfile {
         arrivedOn: date(2026, 9, 14),
         photos: ["max-sitting", "max-portrait", "max-smile", "max-kid"],
         playVideo: "max-play",
+        playCaption: MediaCaption(title: "Playtime", detail: "Fetch, jumps and zero chill"),
+        lastPhotoCaption: MediaCaption(title: "Gentle with kids", detail: "Here with Sofía, a shelter volunteer"),
         lastCheckup: date(2026, 10, 12),
         vet: "Dr. Ana Reyes",
         clinic: "VetPlus Piantini",
@@ -143,6 +153,67 @@ extension AdoptionProfile {
         fee: 3_500,
         feeIncludes: ["Vaccines", "Microchip", "Neutering", "First check-up"],
         requirements: ["Be 21 or older", "ID and proof of address", "A yard or time for daily walks",
+                       "Agreement from everyone at home"],
+        shelter: Shelter(name: "Hogar Animal RD", address: "Av. Anacaona 27, Santo Domingo",
+                         hours: "Mon–Sat · 9:00–17:00", phone: "+1 809 555 0142")
+    )
+
+    static let milo = AdoptionProfile(
+        weightKilograms: 5.4,
+        coat: "Long, silky coat",
+        color: "Brown tabby",
+        birthDate: date(2023, 6, 2),
+        arrivedOn: date(2026, 8, 20),
+        photos: ["milo-sitting", "milo-portrait", "milo-brush", "milo-treat"],
+        playVideo: "milo-play",
+        playCaption: MediaCaption(title: "Couch time", detail: "Head scratches are his love language"),
+        lastPhotoCaption: MediaCaption(title: "Treat o'clock", detail: "Gently takes snacks from your hand"),
+        lastCheckup: date(2026, 10, 5),
+        vet: "Dr. Ana Reyes",
+        clinic: "VetPlus Piantini",
+        vaccines: [
+            Vaccine(name: "Rabies", appliedOn: date(2026, 8, 25), nextDue: date(2027, 8, 25), status: .upToDate),
+            Vaccine(name: "FVRCP (feline distemper)", appliedOn: date(2026, 8, 25), nextDue: date(2027, 8, 25),
+                    status: .upToDate),
+            Vaccine(name: "FeLV (feline leukemia)", appliedOn: date(2025, 11, 18), nextDue: date(2026, 11, 18),
+                    status: .dueSoon),
+        ],
+        labTests: [
+            LabTest(name: "FIV / FeLV", result: "Negative", isClear: true),
+            LabTest(name: "Blood panel", result: "Normal", isClear: true),
+            LabTest(name: "Kidney values", result: "Normal", isClear: true),
+            LabTest(name: "Dental", result: "Mild tartar", isClear: false),
+        ],
+        isNeutered: true,
+        microchip: "985 112 004 819 377",
+        dewormedOn: date(2026, 9, 28),
+        weightHistory: [
+            WeightPoint(date: date(2025, 11), kilograms: 4.6),
+            WeightPoint(date: date(2026, 1), kilograms: 4.8),
+            WeightPoint(date: date(2026, 3), kilograms: 5.0),
+            WeightPoint(date: date(2026, 5), kilograms: 5.1),
+            WeightPoint(date: date(2026, 7), kilograms: 5.2),
+            WeightPoint(date: date(2026, 9), kilograms: 5.3),
+            WeightPoint(date: date(2026, 10), kilograms: 5.4),
+        ],
+        healthyWeight: 4.5...6.5,
+        traits: [
+            Trait(name: "Energy", level: 2),
+            Trait(name: "Affection", level: 5),
+            Trait(name: "Independence", level: 3),
+            Trait(name: "Playfulness", level: 3),
+            Trait(name: "Vocal", level: 2),
+        ],
+        skills: ["Litter-trained", "Uses a scratching post", "Comes when called", "Carrier-trained"],
+        compatibility: [
+            Compatibility(subject: "Kids", verdict: .yes, note: "Calm with gentle kids"),
+            Compatibility(subject: "Cats", verdict: .yes, note: "Lived with two other cats"),
+            Compatibility(subject: "Dogs", verdict: .caution, note: "Only with calm dogs"),
+            Compatibility(subject: "Apartment", verdict: .yes, note: "Perfect for indoor life"),
+        ],
+        fee: 2_000,
+        feeIncludes: ["Vaccines", "Microchip", "Neutering", "First check-up"],
+        requirements: ["Be 21 or older", "ID and proof of address", "Screens on windows and balconies",
                        "Agreement from everyone at home"],
         shelter: Shelter(name: "Hogar Animal RD", address: "Av. Anacaona 27, Santo Domingo",
                          hours: "Mon–Sat · 9:00–17:00", phone: "+1 809 555 0142")

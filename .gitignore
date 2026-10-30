@@ -10,3 +10,7 @@ build/
 # Swift Package Manager
 .build/
 .swiftpm/
+
+# Fotos y videos de prueba: solo locales, no van al repo
+Pawkit/Assets.xcassets/Photos/milo-*.imageset/
+Pawkit/Resources/Videos/milo-*

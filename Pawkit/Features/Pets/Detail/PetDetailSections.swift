@@ -144,7 +144,7 @@ struct GallerySection: View {
                             .padding(14)
                     }
                     .overlay(alignment: .bottomLeading) {
-                        caption(title: "Playtime", detail: "Fetch, jumps and zero chill")
+                        caption(profile.playCaption)
                     }
                     .clipShape(RoundedRectangle(cornerRadius: 28, style: .continuous))
                     .tracksOnScreen($videoOnScreen, threshold: 0.4)
@@ -155,7 +155,7 @@ struct GallerySection: View {
             photo(profile.photos[3])
                 .frame(height: 230)
                 .overlay(alignment: .bottomLeading) {
-                    caption(title: "Gentle with kids", detail: "Here with Sofía, a shelter volunteer")
+                    caption(profile.lastPhotoCaption)
                 }
                 .clipShape(RoundedRectangle(cornerRadius: 28, style: .continuous))
                 .onTapGesture { open(.photo(profile.photos[3])) }
@@ -185,10 +185,10 @@ struct GallerySection: View {
             .accessibilityAddTraits(.isButton)
     }
 
-    private func caption(title: LocalizedStringKey, detail: LocalizedStringKey) -> some View {
+    private func caption(_ caption: AdoptionProfile.MediaCaption) -> some View {
         VStack(alignment: .leading, spacing: 2) {
-            Text(title).font(.headline)
-            Text(detail).font(.subheadline).opacity(0.8)
+            Text(caption.title).font(.headline)
+            Text(caption.detail).font(.subheadline).opacity(0.8)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(16)
@@ -331,6 +331,15 @@ struct WeightSection: View {
         return last - previous
     }
 
+    /// Escala del gráfico: el historial y el rango saludable, con un poco de margen.
+    private var chartDomain: ClosedRange<Double> {
+        let values = profile.weightHistory.map(\.kilograms)
+            + [profile.healthyWeight.lowerBound, profile.healthyWeight.upperBound]
+        let low = values.min() ?? 0, high = values.max() ?? 1
+        let pad = max((high - low) * 0.12, 0.2)
+        return (low - pad)...(high + pad)
+    }
+
     private var weight: String {
         profile.weightKilograms.formatted(.number.precision(.fractionLength(1)))
     }
@@ -372,7 +381,7 @@ struct WeightSection: View {
                             .foregroundStyle(DetailPalette.gold)
                     }
                 }
-                .chartYScale(domain: 26...35)
+                .chartYScale(domain: chartDomain)
                 .chartXAxis {
                     AxisMarks(values: .stride(by: .month, count: 2)) {
                         AxisValueLabel(format: .dateTime.month(.abbreviated))
@@ -380,7 +389,7 @@ struct WeightSection: View {
                     }
                 }
                 .chartYAxis {
-                    AxisMarks(position: .leading, values: [27, 30, 33]) {
+                    AxisMarks(position: .leading, values: .automatic(desiredCount: 3)) {
                         AxisGridLine().foregroundStyle(DetailPalette.hairline)
                         AxisValueLabel().foregroundStyle(DetailPalette.secondaryText)
                     }
@@ -554,11 +563,12 @@ struct AdoptionSection: View {
 
 /// Refugio donde vive la mascota: tarjeta aparte, siempre visible.
 struct ShelterCard: View {
+    let petName: String
     let shelter: AdoptionProfile.Shelter
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
-            DetailSectionHeader("Where he lives now")
+            DetailSectionHeader("Where \(petName) lives now")
             WhiteCard {
                 VStack(alignment: .leading, spacing: 14) {
                     VStack(alignment: .leading, spacing: 4) {

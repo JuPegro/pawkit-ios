@@ -145,5 +145,18 @@ enum FeedCatalog {
             ],
             caption: "Max is looking for a forever home 🏡 Friendly, vaccinated and great with kids."
         )),
+        .post(FeedPost(
+            author: FeedAuthor(name: "Hogar Animal RD", initials: "HA", color: .orange, isFollowed: true),
+            pet: FeedPet(name: "Milo", breed: "Maine Coon mix", ageInYears: 3, sex: .male, size: .medium,
+                         location: "Santo Domingo", profile: .milo),
+            date: ago(hours: 20),
+            slides: [
+                FeedSlide(symbol: "cat.fill", colors: [.gray, .brown], video: "milo-cuddle"),
+                FeedSlide(symbol: "cat.fill", colors: [.gray, .brown], video: "milo-closeup"),
+                FeedSlide(symbol: "cat.fill", colors: [.gray, .brown], video: "milo-couch"),
+                FeedSlide(symbol: "cat.fill", colors: [.gray, .brown], video: "milo-lap"),
+            ],
+            caption: "Milo is a gentle giant who melts with every head scratch 🐾 Calm, vaccinated and ready for a cozy home."
+        )),
     ]
 }
