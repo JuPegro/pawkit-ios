@@ -4,12 +4,15 @@ import SwiftUI
 /// (en la pestaña Mascotas) o en la barra de arriba (página Mis mascotas).
 struct MyPetsSection: View {
     @Environment(PetStore.self) private var store
+    /// Margen superior del scroll, para que cada tarjeta ocupe justo el alto visible.
+    var topInset: CGFloat = 0
+    var spacing: CGFloat = 28
     /// Sin acción, "Agregar mascota" abre el formulario por navegación.
     var onAdd: (() -> Void)?
     var showsAddButton = true
 
     var body: some View {
-        VStack(spacing: 12) {
+        VStack(spacing: spacing) {
             if store.pets.isEmpty {
                 ContentUnavailableView(
                     "No pets",
@@ -18,17 +21,22 @@ struct MyPetsSection: View {
                 )
                 .padding(.top, 24)
             } else {
-                ForEach(store.pets) { pet in
-                    NavigationLink(value: SettingsPage.petDetail(pet.id)) {
-                        MyPetCard(pet: pet)
-                    }
-                    .buttonStyle(.plain)
+                // Como el feed: cada tarjeta ocupa el alto visible y el scroll encaja de a una.
+                LazyVStack(spacing: spacing) {
+                    ForEach(store.pets) { pet in
+                        NavigationLink(value: SettingsPage.petDetail(pet.id)) {
+                            MyPetCard(pet: pet)
+                        }
+                        .buttonStyle(.plain)
+                        .containerRelativeFrame(.vertical) { length, _ in length - topInset }
                         .contextMenu {
                             Button("Delete", systemImage: "trash", role: .destructive) {
                                 withAnimation { store.remove(pet) }
                             }
                         }
+                    }
                 }
+                .scrollTargetLayout()
             }
 
             if showsAddButton {
@@ -55,17 +63,14 @@ extension MyPetsSection {
     }
 }
 
-/// Tarjeta grande de una mascota, como las del feed de adopción: la portada ocupa la tarjeta, el
+/// Tarjeta grande de una mascota, como las del feed de adopción (toma el alto que le den): la portada ocupa la tarjeta, el
 /// nombre arriba y abajo un recuadro con edad, sexo y peso sobre la parte desenfocada.
 struct MyPetCard: View {
     let pet: Pet
 
-    private static let height: CGFloat = 440
-
     var body: some View {
         Color.clear
-            .frame(height: Self.height)
-            .frame(maxWidth: .infinity)
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
             .overlay {
                 Group {
                     if let data = pet.photo, let image = UIImage(data: data) {
@@ -168,5 +173,34 @@ struct MyPetCard: View {
                 .lineLimit(1)
         }
         .frame(maxWidth: .infinity)
+    }
+}
+
+/// Página "Mis mascotas": las tarjetas a pantalla completa con scroll que encaja, como el feed,
+/// y el botón para agregar en la barra de arriba.
+struct MyPetsPage: View {
+    private static let topInset: CGFloat = 8
+
+    var body: some View {
+        ScrollView {
+            MyPetsSection(topInset: Self.topInset, showsAddButton: false)
+                .padding(.horizontal, 16)
+        }
+        .contentMargins(.top, Self.topInset, for: .scrollContent)
+        .contentMargins(.bottom, 16, for: .scrollContent)
+        .snapsToCards()
+        .scrollIndicators(.hidden)
+        .background(Color(.systemGroupedBackground))
+        .navigationTitle("My Pets")
+        .navigationBarTitleDisplayMode(.inline)
+        .toolbar(.visible, for: .navigationBar)
+        .toolbar {
+            ToolbarItem(placement: .topBarTrailing) {
+                NavigationLink(value: SettingsPage.addPet) {
+                    Image(systemName: "plus")
+                }
+                .accessibilityLabel(Text("Add pet"))
+            }
+        }
     }
 }

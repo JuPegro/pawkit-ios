@@ -52,7 +52,9 @@ struct PetsView: View {
                     case .following:
                         feed(FeedCatalog.items.filter(\.isFollowed))
                     case .myPets:
-                        MyPetsSection { path.append(SettingsPage.addPet) }
+                        MyPetsSection(topInset: Self.feedTopMargin, spacing: Self.cardSpacing) {
+                            path.append(SettingsPage.addPet)
+                        }
                             .padding(.bottom, 16)
                     }
                 }
@@ -205,7 +207,7 @@ struct PetsView: View {
     }
 }
 
-private extension View {
+extension View {
     /// Al soltar el scroll la tarjeta más cercana se acomoda arriba; en iOS 18+ avanza de a una.
     @ViewBuilder
     func snapsToCards() -> some View {
