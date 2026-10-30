@@ -463,6 +463,16 @@
         }
       }
     },
+    "Add co-owner": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Agregar co-dueño"
+          }
+        }
+      }
+    },
     "Add gender": {
       "localizations": {
         "es": {
@@ -499,6 +509,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Agrega productos desde la tienda."
+          }
+        }
+      }
+    },
+    "Add someone": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Agregar a alguien"
           }
         }
       }
@@ -593,12 +613,32 @@
         }
       }
     },
+    "Adoption interests": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Intereses de adopción"
+          }
+        }
+      }
+    },
     "Adoption updates": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
             "value": "Novedades de adopción"
+          }
+        }
+      }
+    },
+    "Adult": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adulto"
           }
         }
       }
@@ -669,6 +709,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Siempre juntas"
+          }
+        }
+      }
+    },
+    "Animals": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Animales"
           }
         }
       }
@@ -1236,6 +1286,16 @@
         }
       }
     },
+    "Child": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hijo o hija"
+          }
+        }
+      }
+    },
     "Choose patient": {
       "localizations": {
         "es": {
@@ -1342,6 +1402,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Arena aglomerante para gato 10 kg"
+          }
+        }
+      }
+    },
+    "Co-owners": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Co-dueños"
+          }
+        }
+      }
+    },
+    "Co-owners can help with appointments and care for your pets.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Los co-dueños pueden ayudar con las citas y el cuidado de tus mascotas."
           }
         }
       }
@@ -1786,6 +1866,16 @@
         }
       }
     },
+    "Edit co-owner": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Editar co-dueño"
+          }
+        }
+      }
+    },
     "Edit name": {
       "localizations": {
         "es": {
@@ -2046,12 +2136,32 @@
         }
       }
     },
+    "Friend": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Amigo o amiga"
+          }
+        }
+      }
+    },
     "Friendly dog walking": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
             "value": "Paseos para tu perro"
+          }
+        }
+      }
+    },
+    "From the account you signed in with": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De la cuenta con la que iniciaste sesión"
           }
         }
       }
@@ -3176,6 +3286,16 @@
         }
       }
     },
+    "Not shared": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No compartido"
+          }
+        }
+      }
+    },
     "Not signed in": {
       "localizations": {
         "es": {
@@ -3296,6 +3416,16 @@
         }
       }
     },
+    "Optional": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opcional"
+          }
+        }
+      }
+    },
     "Order updates": {
       "localizations": {
         "es": {
@@ -3326,6 +3456,16 @@
         }
       }
     },
+    "Other pets": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Otras mascotas"
+          }
+        }
+      }
+    },
     "Overdue": {
       "localizations": {
         "es": {
@@ -3352,6 +3492,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Correa acolchada"
+          }
+        }
+      }
+    },
+    "Parent": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Padre o madre"
+          }
+        }
+      }
+    },
+    "Partner or spouse": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pareja o cónyuge"
           }
         }
       }
@@ -3472,6 +3632,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Foto"
+          }
+        }
+      }
+    },
+    "Pick everything that fits your home. You can change it anytime.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elige todo lo que encaje en tu hogar. Puedes cambiarlo cuando quieras."
           }
         }
       }
@@ -3656,6 +3826,16 @@
         }
       }
     },
+    "Puppy or kitten": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cachorro"
+          }
+        }
+      }
+    },
     "Puppy vaccine plan": {
       "localizations": {
         "es": {
@@ -3672,6 +3852,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "RHDV2 (enfermedad hemorrágica)"
+          }
+        }
+      }
+    },
+    "Rabbits": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conejos"
           }
         }
       }
@@ -3746,12 +3936,42 @@
         }
       }
     },
+    "Relationship": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Relación"
+          }
+        }
+      }
+    },
     "Remove %@": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
             "value": "Quitar %@"
+          }
+        }
+      }
+    },
+    "Remove %@?": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Quitar a %@?"
+          }
+        }
+      }
+    },
+    "Remove co-owner": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quitar co-dueño"
           }
         }
       }
@@ -3782,6 +4002,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Revisado por %@"
+          }
+        }
+      }
+    },
+    "Roommate": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Compañero de casa"
           }
         }
       }
@@ -3896,6 +4126,16 @@
         }
       }
     },
+    "Senior": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mayor"
+          }
+        }
+      }
+    },
     "Services": {
       "localizations": {
         "es": {
@@ -3926,6 +4166,16 @@
         }
       }
     },
+    "Share your pets with your partner, kids, family or friends.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comparte tus mascotas con tu pareja, hijos, familia o amigos."
+          }
+        }
+      }
+    },
     "Shop all": {
       "localizations": {
         "es": {
@@ -3952,6 +4202,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Muestra el Análisis corporal en el menú del avatar del Inicio."
+          }
+        }
+      }
+    },
+    "Sibling": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hermano o hermana"
           }
         }
       }
@@ -4626,6 +4886,16 @@
         }
       }
     },
+    "Young": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Joven"
+          }
+        }
+      }
+    },
     "Your cart is empty": {
       "localizations": {
         "es": {
@@ -4723,6 +4993,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "más"
+          }
+        }
+      }
+    },
+    "relation.other": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Other"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Otra relación"
           }
         }
       }

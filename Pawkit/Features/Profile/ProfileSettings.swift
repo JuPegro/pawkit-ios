@@ -155,11 +155,11 @@ struct SignInSecurityView: View {
                 SettingsRow(label: SettingsLabel(title: "Signed in with", symbol: "person.badge.key.fill"),
                             value: providerName, showsChevron: false)
                 SettingsDivider()
-                NavigationLink(value: SettingsPage.personalInfo) {
-                    SettingsRow(label: SettingsLabel(title: "Email", symbol: "envelope.fill"),
-                                value: email.isEmpty ? Text("Add") : Text(verbatim: email))
-                }
-                .buttonStyle(.plain)
+                // El correo viene de la cuenta con la que se inició sesión: no se edita.
+                SettingsRow(label: SettingsLabel(title: "Email", symbol: "envelope.fill"),
+                            value: (email.isEmpty ? Text("Not shared") : Text(verbatim: email))
+                                + Text(verbatim: "  ") + Text(Image(systemName: "lock.fill")).font(.caption2),
+                            showsChevron: false)
                 SettingsDivider()
                 NavigationLink(value: SettingsPage.personalInfo) {
                     SettingsRow(label: SettingsLabel(title: "Phone", symbol: "phone.fill"),

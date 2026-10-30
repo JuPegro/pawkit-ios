@@ -1,7 +1,7 @@
 import SwiftUI
 
-/// Información personal: avatar grande y una tarjeta con los datos, que se editan en el mismo
-/// lugar y se guardan solos.
+/// Información personal: avatar grande, una tarjeta con los datos (se editan en el mismo lugar
+/// y se guardan solos), los intereses de adopción y los co-dueños.
 struct PersonalInfoView: View {
     @AppStorage(UserProfile.nameKey) private var fullName = ""
     @AppStorage(UserProfile.firstNameKey) private var firstName = ""
@@ -14,7 +14,7 @@ struct PersonalInfoView: View {
     @State private var editsBirthday = false
     @FocusState private var focused: Field?
 
-    private enum Field { case first, last, email, phone }
+    private enum Field { case first, last, phone }
 
     private static let labelWidth: CGFloat = 96
 
@@ -41,7 +41,7 @@ struct PersonalInfoView: View {
                     SettingsDivider()
                     textRow("Last name", text: $lastName, field: .last, content: .familyName)
                     SettingsDivider()
-                    textRow("Email", text: $email, field: .email, content: .emailAddress, keyboard: .emailAddress)
+                    emailRow
                     SettingsDivider()
                     textRow("Phone", text: $phone, field: .phone, content: .telephoneNumber, keyboard: .phonePad,
                             placeholder: "Add phone")
@@ -50,6 +50,11 @@ struct PersonalInfoView: View {
                     SettingsDivider()
                     birthdayRow
                 }
+
+                AdoptionInterestsSection()
+                    .padding(.top, 6)
+                CoOwnersSection()
+                    .padding(.top, 6)
             }
             .padding(16)
         }
@@ -100,6 +105,30 @@ struct PersonalInfoView: View {
         .frame(minHeight: 50)
         .contentShape(Rectangle())
         .onTapGesture { focused = field }
+    }
+
+    /// El correo viene de la cuenta con la que se inició sesión (Apple o Google): no se edita.
+    private var emailRow: some View {
+        HStack(spacing: 12) {
+            label("Email")
+            Group {
+                if email.isEmpty {
+                    Text("Not shared").foregroundStyle(.tertiary)
+                } else {
+                    Text(verbatim: email).foregroundStyle(.primary)
+                }
+            }
+            .font(.subheadline)
+            .lineLimit(1)
+            Spacer()
+            Image(systemName: "lock.fill")
+                .font(.caption2)
+                .foregroundStyle(.secondary)
+        }
+        .padding(.horizontal, 16)
+        .frame(minHeight: 50)
+        .accessibilityElement(children: .combine)
+        .accessibilityHint(Text("From the account you signed in with"))
     }
 
     private var genderRow: some View {
