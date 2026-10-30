@@ -1,7 +1,7 @@
 import SwiftUI
 
 /// Información personal: avatar grande, una tarjeta con los datos e intereses de adopción (se
-/// editan en el mismo lugar y se guardan solos) y los co-dueños.
+/// editan en el mismo lugar y se guardan solos), los co-dueños y el pie de página de Pawkit.
 struct PersonalInfoView: View {
     @AppStorage(UserProfile.nameKey) private var fullName = ""
     @AppStorage(UserProfile.firstNameKey) private var firstName = ""
@@ -20,45 +20,59 @@ struct PersonalInfoView: View {
 
     var body: some View {
         ScrollView {
-            VStack(spacing: 18) {
-                Button { focused = .first } label: {
-                    UserAvatar(size: 88)
-                        .overlay(alignment: .topTrailing) {
-                            IconlyImage(.edit, size: 14)
-                                .foregroundStyle(.primary)
-                                .frame(width: 28, height: 28)
-                                .background(Color(.systemBackground))
-                                .cardStyle(in: Circle())
-                                .offset(x: 4, y: -2)
-                        }
-                }
-                .buttonStyle(.plain)
-                .accessibilityLabel(Text("Edit name"))
-                .padding(.top, 4)
+            VStack(spacing: 0) {
+                VStack(spacing: 18) {
+                    Button { focused = .first } label: {
+                        UserAvatar(size: 88)
+                            .overlay(alignment: .topTrailing) {
+                                IconlyImage(.edit, size: 14)
+                                    .foregroundStyle(.primary)
+                                    .frame(width: 28, height: 28)
+                                    .background(Color(.systemBackground))
+                                    .cardStyle(in: Circle())
+                                    .offset(x: 4, y: -2)
+                            }
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel(Text("Edit name"))
+                    .padding(.top, 4)
 
-                SettingsCard {
-                    textRow("First name", text: $firstName, field: .first, content: .givenName)
-                    SettingsDivider()
-                    textRow("Last name", text: $lastName, field: .last, content: .familyName)
-                    SettingsDivider()
-                    emailRow
-                    SettingsDivider()
-                    textRow("Phone", text: $phone, field: .phone, content: .telephoneNumber, keyboard: .phonePad,
-                            placeholder: "Add phone")
-                    SettingsDivider()
-                    genderRow
-                    SettingsDivider()
-                    birthdayRow
-                    SettingsDivider()
-                    AdoptionInterestsRow(labelWidth: Self.labelWidth)
-                }
+                    SettingsCard {
+                        textRow("First name", text: $firstName, field: .first, content: .givenName)
+                        SettingsDivider()
+                        textRow("Last name", text: $lastName, field: .last, content: .familyName)
+                        SettingsDivider()
+                        emailRow
+                        SettingsDivider()
+                        textRow("Phone", text: $phone, field: .phone, content: .telephoneNumber, keyboard: .phonePad,
+                                placeholder: "Add phone")
+                        SettingsDivider()
+                        genderRow
+                        SettingsDivider()
+                        birthdayRow
+                        SettingsDivider()
+                        AdoptionInterestsRow(labelWidth: Self.labelWidth)
+                    }
 
-                CoOwnersSection()
-                    .padding(.top, 6)
+                    CoOwnersSection()
+                        .padding(.top, 6)
+                }
+                .padding(16)
+                // Fondo propio: el de atrás es blanco en la mitad de abajo.
+                .background(Color(.systemGroupedBackground))
+
+                PawkitFooter()
+                    .padding(.top, 24)
             }
-            .padding(16)
         }
-        .background(Color(.systemGroupedBackground))
+        // Gris arriba y blanco abajo: al estirar el scroll, debajo del pie sigue el blanco.
+        .background {
+            VStack(spacing: 0) {
+                Color(.systemGroupedBackground)
+                Color(.systemBackground)
+            }
+            .ignoresSafeArea()
+        }
         .scrollDismissesKeyboard(.interactively)
         .reservesTabBarSpace()
         .navigationTitle("Personal information")

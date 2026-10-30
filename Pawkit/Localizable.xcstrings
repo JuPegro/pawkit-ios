@@ -2116,6 +2116,36 @@
         }
       }
     },
+    "For pet shops": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Para tiendas de mascotas"
+          }
+        }
+      }
+    },
+    "For shelters": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Para refugios"
+          }
+        }
+      }
+    },
+    "For vets": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Para veterinarios"
+          }
+        }
+      }
+    },
     "Forelimbs": {
       "localizations": {
         "es": {
@@ -2232,6 +2262,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "20% de descuento"
+          }
+        }
+      }
+    },
+    "Get started": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Empieza"
           }
         }
       }
@@ -2536,6 +2576,9 @@
         }
       }
     },
+    "Instagram": {
+      "shouldTranslate": false
+    },
     "Intestinal parasites": {
       "localizations": {
         "es": {
@@ -2656,6 +2699,16 @@
         }
       }
     },
+    "Learn more": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conoce más"
+          }
+        }
+      }
+    },
     "Learning to walk on leash": {
       "localizations": {
         "es": {
@@ -2672,6 +2725,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Lateral"
+          }
+        }
+      }
+    },
+    "Legal": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Legal"
           }
         }
       }
@@ -4296,6 +4359,16 @@
         }
       }
     },
+    "Social": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Redes"
+          }
+        }
+      }
+    },
     "Soft, short coat": {
       "localizations": {
         "es": {
@@ -4766,6 +4839,16 @@
         }
       }
     },
+    "What is Pawkit?": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Qué es Pawkit?"
+          }
+        }
+      }
+    },
     "Where %@ lives now": {
       "localizations": {
         "es": {
@@ -4812,6 +4895,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Golden Retriever anatómico blanco, de pie visto desde la izquierda"
+          }
+        }
+      }
+    },
+    "Why trust Pawkit?": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Por qué confiar en Pawkit?"
           }
         }
       }
