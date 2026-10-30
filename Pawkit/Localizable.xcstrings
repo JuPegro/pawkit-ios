@@ -1516,6 +1516,16 @@
         }
       }
     },
+    "Collection": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Colección"
+          }
+        }
+      }
+    },
     "Color": {
       "localizations": {
         "es": {
@@ -4499,6 +4509,16 @@
         }
       }
     },
+    "See all": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ver todo"
+          }
+        }
+      }
+    },
     "Select": {
       "localizations": {
         "es": {
@@ -4565,6 +4585,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tienda"
+          }
+        }
+      }
+    },
+    "Shop %@": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Compra %@"
           }
         }
       }

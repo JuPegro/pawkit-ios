@@ -1,12 +1,12 @@
 import SwiftUI
 
-/// Tienda: encabezado fijo con el logo, buscador y chips de categorías; debajo, un artículo por
-/// pantalla como el feed de Mascotas.
+/// Tienda: encabezado fijo con el logo, buscador y chips de categorías; debajo, el feed como el
+/// de Mascotas: artículos medianos de dos en dos y colecciones grandes por categoría.
 struct ShopView: View {
     @State private var searchText = ""
     @State private var category: ProductCategory?
     @State private var openedProduct: Product?
-    @State private var scrolledProduct: Product.ID?
+    @State private var scrolledPage: String?
     @State private var isSearchActive = false
     @FocusState private var isSearchFocused: Bool
     /// Solo búsquedas reales del usuario.
@@ -99,10 +99,28 @@ struct ShopView: View {
                 ContentUnavailableView.search(text: query)
                     .padding(.top, 40)
             } else {
+                // Medianas de dos en dos; sin filtro, cada tanto una colección grande por categoría.
                 LazyVStack(spacing: Self.cardSpacing) {
-                    ForEach(products) { product in
-                        ProductFeedCard(product: product) { openedProduct = product }
-                            .containerRelativeFrame(.vertical) { length, _ in length - Self.feedTopMargin }
+                    ForEach(ShopPage.paginate(products, collections: category == nil && query.isEmpty)) { page in
+                        Group {
+                            switch page {
+                            case .pair(let first, let second):
+                                VStack(spacing: Self.cardSpacing) {
+                                    ProductMediumCard(product: first) { openedProduct = first }
+                                    ProductMediumCard(product: second) { openedProduct = second }
+                                }
+                            case .single(let product):
+                                VStack(spacing: Self.cardSpacing) {
+                                    ProductMediumCard(product: product) { openedProduct = product }
+                                    Color.clear
+                                }
+                            case .collection(let group, let items):
+                                ProductCollectionCard(category: group, products: items,
+                                                      onOpen: { openedProduct = $0 },
+                                                      onShowAll: { withAnimation(.snappy) { category = group } })
+                            }
+                        }
+                        .containerRelativeFrame(.vertical) { length, _ in length - Self.feedTopMargin }
                     }
                 }
                 .scrollTargetLayout()
@@ -134,9 +152,9 @@ struct ShopView: View {
         }
         .reservesTabBarSpace(adjust: -Self.extraDepth)
         .toolbar(.hidden, for: .navigationBar)
-        .scrollPosition(id: $scrolledProduct)
-        // Al cambiar el filtro, volver a la primera tarjeta.
-        .onChange(of: category) { scrolledProduct = products.first?.id }
+        .scrollPosition(id: $scrolledPage)
+        // Al cambiar el filtro, volver a la primera pantalla.
+        .onChange(of: category) { scrolledPage = nil }
     }
 
     // MARK: - Encabezado

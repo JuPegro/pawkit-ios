@@ -37,3 +37,28 @@ struct RecentlyViewedStoreTests {
         #expect(store.products.map(\.id) == [products[2].id, products[0].id])
     }
 }
+
+struct ShopPageTests {
+    @Test func pairsWithACollectionEveryTwoScreens() {
+        let pages = ShopPage.paginate(ShopCatalog.products, collections: true)
+        let kinds = pages.map { page -> String in
+            switch page {
+            case .pair: "pair"
+            case .single: "single"
+            case .collection: "collection"
+            }
+        }
+        #expect(kinds.prefix(3) == ["pair", "pair", "collection"])
+        let shown = pages.reduce(0) { count, page in
+            switch page {
+            case .pair: count + 2
+            case .single: count + 1
+            case .collection: count
+            }
+        }
+        #expect(shown == ShopCatalog.products.count)
+        #expect(!ShopPage.paginate(ShopCatalog.products, collections: false).contains {
+            if case .collection = $0 { true } else { false }
+        })
+    }
+}

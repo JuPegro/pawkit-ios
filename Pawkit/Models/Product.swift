@@ -138,3 +138,50 @@ enum ShopCatalog {
         products.sorted { $0.sold > $1.sold }.prefix(5).map { $0 }
     }
 }
+
+/// Lo que ocupa una pantalla de la Tienda: dos artículos medianos, uno solo (si sobra) o una
+/// colección grande que agrupa los artículos de una categoría.
+enum ShopPage: Identifiable {
+    case pair(Product, Product)
+    case single(Product)
+    case collection(ProductCategory, [Product])
+
+    var id: String {
+        switch self {
+        case .pair(let first, _): "pair-\(first.id)"
+        case .single(let product): "single-\(product.id)"
+        case .collection(let category, _): "collection-\(category)"
+        }
+    }
+
+    /// Artículos de dos en dos; con `collections`, cada dos pantallas va una colección de la
+    /// siguiente categoría que tenga al menos 3 artículos.
+    static func paginate(_ products: [Product], collections: Bool) -> [ShopPage] {
+        var groups = collections
+            ? ProductCategory.allCases.compactMap { category -> (ProductCategory, [Product])? in
+                let items = products.filter { $0.category == category }
+                return items.count >= 3 ? (category, items) : nil
+            }
+            : []
+        var pages: [ShopPage] = []
+        var pairsSinceCollection = 0
+        var index = products.startIndex
+        while index < products.endIndex {
+            if index + 1 < products.endIndex {
+                pages.append(.pair(products[index], products[index + 1]))
+                index += 2
+            } else {
+                pages.append(.single(products[index]))
+                index += 1
+            }
+            pairsSinceCollection += 1
+            if pairsSinceCollection == 2, !groups.isEmpty {
+                let (category, items) = groups.removeFirst()
+                pages.append(.collection(category, items))
+                pairsSinceCollection = 0
+            }
+        }
+        pages += groups.map { .collection($0.0, $0.1) }
+        return pages
+    }
+}
