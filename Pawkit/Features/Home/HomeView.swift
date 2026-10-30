@@ -83,9 +83,8 @@ struct HomeView: View {
                 .font(.subheadline)
                 .opacity(0.9)
         }
-        // En blanco sobre el degradado verde, con una sombra suave para que se lea.
-        .foregroundStyle(.white)
-        .shadow(color: Theme.greenDark.opacity(0.35), radius: 6, y: 1)
+        // Verde oscuro de la marca (el del borde del logo): se lee bien sobre el degradado.
+        .foregroundStyle(Theme.greenDark)
     }
 
     // MARK: - Mascotas
