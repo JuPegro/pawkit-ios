@@ -48,8 +48,8 @@ struct HomeView: View {
                 // Fondo de círculos verdes desenfocados que se va con el scroll.
                 .background(alignment: .top) {
                     HomeBackground()
-                        .frame(height: 560)
-                        .padding(.top, -200)
+                        .frame(height: 900)
+                        .padding(.top, -260)
                         .allowsHitTesting(false)
                 }
             }
@@ -189,10 +189,10 @@ private struct HomeBackground: View {
     }
 
     private static let blobs: [Blob] = [
-        Blob(color: Color(red: 0.62, green: 0.86, blue: 0.80), size: 300, x: -0.15, y: 0.25),
-        Blob(color: Color(red: 0.86, green: 0.95, blue: 0.68), size: 260, x: 0.55, y: 0.18),
-        Blob(color: Color(red: 0.55, green: 0.82, blue: 0.62), size: 280, x: 1.05, y: 0.4),
-        Blob(color: Color(red: 0.72, green: 0.90, blue: 0.86), size: 240, x: 0.25, y: 0.55),
+        Blob(color: Color(red: 0.62, green: 0.86, blue: 0.80), size: 480, x: -0.1, y: 0.28),
+        Blob(color: Color(red: 0.86, green: 0.95, blue: 0.68), size: 420, x: 0.6, y: 0.2),
+        Blob(color: Color(red: 0.55, green: 0.82, blue: 0.62), size: 460, x: 1.1, y: 0.42),
+        Blob(color: Color(red: 0.72, green: 0.90, blue: 0.86), size: 400, x: 0.3, y: 0.55),
     ]
 
     var body: some View {
@@ -206,11 +206,14 @@ private struct HomeBackground: View {
                         .position(x: proxy.size.width * blob.x, y: proxy.size.height * blob.y)
                 }
             }
-            .blur(radius: 60)
-            .opacity(0.9)
+            .blur(radius: 90)
+            .opacity(0.85)
+            // Desvanecido largo y gradual: no se nota dónde termina.
             .mask(LinearGradient(stops: [
                 .init(color: .black, location: 0),
-                .init(color: .black, location: 0.5),
+                .init(color: .black, location: 0.35),
+                .init(color: .black.opacity(0.6), location: 0.6),
+                .init(color: .black.opacity(0.2), location: 0.82),
                 .init(color: .clear, location: 1),
             ], startPoint: .top, endPoint: .bottom))
         }
