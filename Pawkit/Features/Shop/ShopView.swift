@@ -91,6 +91,18 @@ struct ShopView: View {
         ], startPoint: .top, endPoint: .bottom)
     }
 
+    /// Fondo gris con los círculos verdes desenfocados arriba, anclado al borde de la pantalla
+    /// (el del scroll y el del encabezado coinciden).
+    private var backdrop: some View {
+        Color(.systemGroupedBackground)
+            .overlay(alignment: .top) {
+                HomeBackground()
+                    .frame(height: 900)
+                    .padding(.top, -260)
+            }
+            .allowsHitTesting(false)
+    }
+
     /// Como el feed de Mascotas: encabezado fijo arriba y un artículo por pantalla, con scroll
     /// que encaja de a una tarjeta.
     private var mainContent: some View {
@@ -130,7 +142,7 @@ struct ShopView: View {
         .contentMargins(.top, Self.feedTopMargin, for: .scrollContent)
         .snapsToCards()
         .scrollIndicators(.hidden)
-        .background(Color(.systemGroupedBackground))
+        .background { backdrop.ignoresSafeArea() }
         .safeAreaInset(edge: .top, spacing: 0) {
             VStack(spacing: 12) {
                 header
@@ -139,15 +151,18 @@ struct ShopView: View {
             }
             .padding(.bottom, 4)
             .background {
-                // Sólido detrás del encabezado y una franja corta de degradado debajo.
-                VStack(spacing: 0) {
-                    Color(.systemGroupedBackground)
-                    Self.easedFade(Color(.systemGroupedBackground))
-                        .frame(height: Self.headerFadeHeight)
-                }
-                .padding(.bottom, -Self.headerFadeHeight)
-                .ignoresSafeArea(edges: .top)
-                .allowsHitTesting(false)
+                // El mismo fondo (con el degradado verde) tapa las tarjetas que pasan por debajo
+                // del encabezado y se desvanece en una franja corta al final.
+                backdrop
+                    .mask {
+                        VStack(spacing: 0) {
+                            Color.black
+                            Self.easedFade(.black)
+                                .frame(height: Self.headerFadeHeight)
+                        }
+                    }
+                    .padding(.bottom, -Self.headerFadeHeight)
+                    .ignoresSafeArea(edges: .top)
             }
         }
         .reservesTabBarSpace(adjust: -Self.extraDepth)
