@@ -19,7 +19,7 @@ struct ProfileView: View {
     @State private var openedProduct: Product?
 
     private static let supportEmail = URL(string: "mailto:support@pawkit.app")!
-    private static let cardRadius: CGFloat = 26
+    private static let cardRadius: CGFloat = 20
 
     /// Cuentas y tiendas que sigue el usuario en el feed, sin repetir.
     private static let following: [FeedAuthor] = {
@@ -41,7 +41,7 @@ struct ProfileView: View {
     var body: some View {
         NavigationStack {
             ScrollView {
-                VStack(alignment: .leading, spacing: 18) {
+                VStack(alignment: .leading, spacing: 14) {
                     accountCard
                     if phone.isEmpty { phoneCard }
                     HStack(spacing: 14) {
@@ -88,24 +88,24 @@ struct ProfileView: View {
     private var accountCard: some View {
         Button { isEditing = true } label: {
             card {
-                HStack(spacing: 14) {
-                    UserAvatar(size: 56)
+                HStack(spacing: 12) {
+                    UserAvatar(size: 44)
                     VStack(alignment: .leading, spacing: 2) {
                         Group {
                             if name.isEmpty { Text("Add your name") } else { Text(verbatim: name) }
                         }
-                        .font(.title3.weight(.semibold))
+                        .font(.subheadline.weight(.semibold))
                         .foregroundStyle(.primary)
                         subtitle
-                            .font(.subheadline)
+                            .font(.footnote)
                             .foregroundStyle(.secondary)
                             .lineLimit(1)
                     }
                     Spacer(minLength: 8)
-                    IconlyImage(.chevronRight, size: 18)
+                    IconlyImage(.chevronRight, size: 14)
                         .foregroundStyle(.secondary)
                 }
-                .padding(16)
+                .padding(14)
             }
         }
         .buttonStyle(.plain)
@@ -127,13 +127,13 @@ struct ProfileView: View {
 
     private var phoneCard: some View {
         card {
-            VStack(alignment: .leading, spacing: 18) {
-                HStack(alignment: .top, spacing: 16) {
-                    VStack(alignment: .leading, spacing: 8) {
+            VStack(alignment: .leading, spacing: 14) {
+                HStack(alignment: .top, spacing: 12) {
+                    VStack(alignment: .leading, spacing: 4) {
                         Text("Book visits faster")
-                            .font(.title3.weight(.semibold))
+                            .font(.subheadline.weight(.semibold))
                         Text("Add a phone number so your vet can confirm appointments by text.")
-                            .font(.subheadline)
+                            .font(.footnote)
                             .foregroundStyle(.secondary)
                             .fixedSize(horizontal: false, vertical: true)
                     }
@@ -142,32 +142,32 @@ struct ProfileView: View {
                 }
                 Button { isEditing = true } label: {
                     Text("Add phone")
-                        .font(.headline)
+                        .font(.subheadline.weight(.semibold))
                         .foregroundStyle(.white)
                         .frame(maxWidth: .infinity)
-                        .padding(.vertical, 14)
+                        .padding(.vertical, 10)
                         .background(Theme.green, in: Capsule())
                 }
                 .buttonStyle(.plain)
             }
-            .padding(18)
+            .padding(14)
         }
     }
 
     /// Teléfono pequeño con un mensaje, en los verdes de la marca.
     private var phoneArt: some View {
-        RoundedRectangle(cornerRadius: 9, style: .continuous)
+        RoundedRectangle(cornerRadius: 7, style: .continuous)
             .fill(LinearGradient(colors: [Theme.green, Theme.greenDark], startPoint: .top, endPoint: .bottom))
-            .frame(width: 40, height: 74)
+            .frame(width: 30, height: 54)
             .overlay {
-                IconlyImage(.chat, style: .bold, size: 20)
+                IconlyImage(.chat, style: .bold, size: 15)
                     .foregroundStyle(.white)
             }
             .overlay(alignment: .topTrailing) {
                 Circle()
                     .fill(Theme.highlight)
-                    .frame(width: 9, height: 9)
-                    .offset(x: 3, y: -3)
+                    .frame(width: 7, height: 7)
+                    .offset(x: 2, y: -2)
             }
             .rotationEffect(.degrees(8))
             .padding(.trailing, 6)
@@ -179,28 +179,28 @@ struct ProfileView: View {
     private func tile<Stack: View>(_ title: LocalizedStringKey, detail: Text,
                                    @ViewBuilder stack: () -> Stack) -> some View {
         card {
-            VStack(alignment: .leading, spacing: 14) {
+            VStack(alignment: .leading, spacing: 10) {
                 stack()
-                    .frame(height: 52, alignment: .leading)
-                VStack(alignment: .leading, spacing: 2) {
+                    .frame(height: 38, alignment: .leading)
+                VStack(alignment: .leading, spacing: 1) {
                     Text(title)
-                        .font(.headline)
+                        .font(.subheadline.weight(.semibold))
                         .foregroundStyle(.primary)
                     detail
-                        .font(.footnote)
+                        .font(.caption)
                         .foregroundStyle(.secondary)
                 }
             }
-            .padding(16)
+            .padding(14)
         }
     }
 
     /// Círculos encimados, como una pila de avatares.
     private func bubble<Content: View>(_ index: Int, @ViewBuilder content: () -> Content) -> some View {
         content()
-            .frame(width: 52, height: 52)
+            .frame(width: 38, height: 38)
             .cardStyle(in: Circle(), border: .white, borderWidth: 2)
-            .offset(x: CGFloat(index) * 32)
+            .offset(x: CGFloat(index) * 24)
             .zIndex(Double(-index))
     }
 
@@ -213,7 +213,7 @@ struct ProfileView: View {
                     if pets.pets.isEmpty {
                         bubble(0) {
                             Image(systemName: "plus")
-                                .font(.title3.weight(.semibold))
+                                .font(.subheadline.weight(.semibold))
                                 .foregroundStyle(Theme.green)
                                 .frame(maxWidth: .infinity, maxHeight: .infinity)
                                 .background(Theme.greenLight)
@@ -222,7 +222,7 @@ struct ProfileView: View {
                         ForEach(Array(pets.pets.prefix(3).enumerated()), id: \.element.id) { index, pet in
                             bubble(index) {
                                 Image(systemName: pet.species.symbol)
-                                    .font(.title3)
+                                    .font(.subheadline)
                                     .foregroundStyle(Theme.green)
                                     .frame(maxWidth: .infinity, maxHeight: .infinity)
                                     .background(Theme.greenLight)
@@ -241,7 +241,7 @@ struct ProfileView: View {
                 ForEach(Array(Self.following.prefix(3).enumerated()), id: \.offset) { index, author in
                     bubble(index) {
                         Text(verbatim: author.initials)
-                            .font(.subheadline.weight(.bold))
+                            .font(.caption.weight(.bold))
                             .foregroundStyle(.white)
                             .frame(maxWidth: .infinity, maxHeight: .infinity)
                             .background(author.color.gradient)
@@ -254,27 +254,27 @@ struct ProfileView: View {
     // MARK: - Vistos recientemente
 
     private var recentlyViewedSection: some View {
-        VStack(alignment: .leading, spacing: 12) {
+        VStack(alignment: .leading, spacing: 10) {
             Text("Recently viewed")
-                .font(.title2.weight(.bold))
+                .font(.headline)
             ScrollView(.horizontal) {
-                HStack(spacing: 12) {
+                HStack(spacing: 10) {
                     ForEach(recentlyViewed.products) { product in
                         Button { openedProduct = product } label: {
                             ProductImage(product: product)
-                                .frame(width: 128, height: 128)
+                                .frame(width: 96, height: 96)
                                 .background(Color(.systemBackground))
                                 .overlay(alignment: .topLeading) {
                                     Text(verbatim: product.price.dollars)
-                                        .font(.caption.weight(.semibold))
+                                        .font(.caption2.weight(.semibold))
                                         .foregroundStyle(.white)
-                                        .padding(.horizontal, 8)
-                                        .padding(.vertical, 4)
+                                        .padding(.horizontal, 6)
+                                        .padding(.vertical, 3)
                                         .background(.black.opacity(0.45), in: Capsule())
-                                        .padding(8)
+                                        .padding(6)
                                 }
-                                .contentShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
-                                .cardStyle(cornerRadius: 22)
+                                .contentShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
+                                .cardStyle(cornerRadius: 18)
                         }
                         .buttonStyle(.plain)
                         .accessibilityLabel(Text(product.name))
@@ -291,33 +291,33 @@ struct ProfileView: View {
 
     /// Una sola tarjeta con íconos sólidos y flechas; cerrar sesión va aparte, como texto.
     private var settingsSection: some View {
-        VStack(spacing: 28) {
+        VStack(spacing: 18) {
             card {
                 VStack(spacing: 0) {
-                    row("Personal information", icon: IconlyImage(.user, style: .bold, size: 22)) {
+                    row("Personal information", icon: IconlyImage(.user, style: .bold, size: 18)) {
                         isEditing = true
                     }
                     divider
                     Toggle(isOn: $notificationsEnabled) {
-                        rowLabel("Notifications", icon: IconlyImage(.notification, style: .bold, size: 22))
+                        rowLabel("Notifications", icon: IconlyImage(.notification, style: .bold, size: 18))
                     }
                     .tint(Theme.green)
-                    .padding(.horizontal, 18)
-                    .frame(minHeight: 58)
+                    .padding(.horizontal, 16)
+                    .frame(minHeight: 46)
                     divider
                     row("Language", value: currentLanguage,
-                        icon: Image(systemName: "globe.americas.fill").font(.system(size: 20))) {
+                        icon: Image(systemName: "globe.americas.fill").font(.system(size: 16))) {
                         if let url = URL(string: UIApplication.openSettingsURLString) { openURL(url) }
                     }
                     divider
-                    row("Help & support", icon: IconlyImage(.chat, style: .bold, size: 22)) {
+                    row("Help & support", icon: IconlyImage(.chat, style: .bold, size: 18)) {
                         openURL(Self.supportEmail)
                     }
                 }
             }
             Button { confirmsSignOut = true } label: {
                 Label("Sign out", systemImage: "rectangle.portrait.and.arrow.right")
-                    .font(.headline)
+                    .font(.subheadline.weight(.semibold))
                     .foregroundStyle(.primary)
                     .padding(.horizontal, 24)
                     .padding(.vertical, 10)
@@ -329,15 +329,16 @@ struct ProfileView: View {
     }
 
     private var divider: some View {
-        Divider().padding(.horizontal, 18)
+        Divider().padding(.horizontal, 16)
     }
 
     private func rowLabel<Icon: View>(_ title: LocalizedStringKey, icon: Icon) -> some View {
-        HStack(spacing: 16) {
+        HStack(spacing: 12) {
             icon
                 .foregroundStyle(.primary)
-                .frame(width: 24)
+                .frame(width: 20)
             Text(title)
+                .font(.subheadline)
                 .foregroundStyle(.primary)
         }
     }
@@ -350,14 +351,15 @@ struct ProfileView: View {
                 Spacer()
                 if let value {
                     Text(verbatim: value)
+                        .font(.subheadline)
                         .foregroundStyle(.secondary)
                 }
                 Image(systemName: "chevron.right")
-                    .font(.subheadline.weight(.bold))
+                    .font(.caption.weight(.bold))
                     .foregroundStyle(.primary)
             }
-            .padding(.horizontal, 18)
-            .frame(minHeight: 58)
+            .padding(.horizontal, 16)
+            .frame(minHeight: 46)
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
@@ -365,7 +367,7 @@ struct ProfileView: View {
 
     /// Versión y enlaces legales subrayados.
     private var footer: some View {
-        VStack(spacing: 12) {
+        VStack(spacing: 8) {
             Text("Version \(appVersion) (\(buildNumber))")
             HStack(spacing: 24) {
                 Link("Terms of Service", destination: LegalLinks.terms)
@@ -373,7 +375,7 @@ struct ProfileView: View {
             }
             .underline()
         }
-        .font(.footnote)
+        .font(.caption)
         .foregroundStyle(.secondary)
         .tint(.secondary)
         .frame(maxWidth: .infinity)
