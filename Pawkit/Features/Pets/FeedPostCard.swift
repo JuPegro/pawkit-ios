@@ -27,10 +27,11 @@ struct FeedPostCard: View {
 
     private var hasKit: Bool { post.showsMediaStrip && !stripMedia.isEmpty }
 
-    /// Fotos y videos de la mascota para la tira (los mismos del visor del perfil).
+    /// Fotos y videos de la mascota para la tira, sin la principal (ya se ve de fondo).
     private var stripMedia: [GalleryMedia] {
         guard let profile = post.pet?.profile else { return [] }
-        var items = profile.photos.map(GalleryMedia.photo)
+        let main = post.slides.first?.photo
+        var items = profile.photos.filter { $0 != main }.map(GalleryMedia.photo)
         if let video = profile.playVideo { items.insert(.video(video), at: min(3, items.count)) }
         for video in post.slides.compactMap(\.video) where !items.contains(.video(video)) {
             items.append(.video(video))
