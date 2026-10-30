@@ -353,6 +353,16 @@
         }
       }
     },
+    "A few days": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hace unos días"
+          }
+        }
+      }
+    },
     "A finding description is required for follow-up or finding status.": {
       "localizations": {
         "es": {
@@ -813,6 +823,16 @@
         }
       }
     },
+    "Appointment": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cita"
+          }
+        }
+      }
+    },
     "Appointment reminders": {
       "localizations": {
         "es": {
@@ -863,6 +883,16 @@
         }
       }
     },
+    "Assessment": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Evaluación"
+          }
+        }
+      }
+    },
     "Assessment history": {
       "localizations": {
         "es": {
@@ -899,6 +929,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "En el refugio desde"
+          }
+        }
+      }
+    },
+    "Attach": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adjuntar"
           }
         }
       }
@@ -1109,6 +1149,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Reservar una cita"
+          }
+        }
+      }
+    },
+    "Booked": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reservada"
           }
         }
       }
@@ -1416,6 +1466,16 @@
         }
       }
     },
+    "Check-up": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chequeo"
+          }
+        }
+      }
+    },
     "Check-ups, vaccines & more": {
       "localizations": {
         "es": {
@@ -1672,6 +1732,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Condiciones registradas"
+          }
+        }
+      }
+    },
+    "Confirmed": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Confirmada"
           }
         }
       }
@@ -1956,6 +2026,16 @@
         }
       }
     },
+    "Details": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Detalles"
+          }
+        }
+      }
+    },
     "Development mode": {
       "localizations": {
         "es": {
@@ -1992,6 +2072,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Cómo llegar"
+          }
+        }
+      }
+    },
+    "Document": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Documento"
           }
         }
       }
@@ -2042,6 +2132,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Listo"
+          }
+        }
+      }
+    },
+    "Done! I've requested the appointment. I'll confirm it in a moment.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¡Listo! Solicité la cita. Te la confirmo en un momento."
           }
         }
       }
@@ -2286,6 +2386,16 @@
         }
       }
     },
+    "Feeling sick": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se siente mal"
+          }
+        }
+      }
+    },
     "Female": {
       "localizations": {
         "es": {
@@ -2302,6 +2412,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Pelota, saltos y cero calma"
+          }
+        }
+      }
+    },
+    "Files shared": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Archivos enviados"
           }
         }
       }
@@ -2606,6 +2726,16 @@
         }
       }
     },
+    "Got it, thanks. Send anything else that helps, or tap \"That's everything\".": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recibido, gracias. Envía lo que ayude o toca \"Eso es todo\"."
+          }
+        }
+      }
+    },
     "Gourmet wet food, 12 pack": {
       "localizations": {
         "es": {
@@ -2786,22 +2916,22 @@
         }
       }
     },
-    "Hi %@! I wanted to check in about %@. How have they been doing lately? Any changes in their appetite, energy, or behavior?": {
+    "Hi %@! I'm here to help you book a visit. Which pet is this for?": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "¡Hola, %1$@! Quería saber cómo sigue %2$@. ¿Cómo ha estado últimamente? ¿Algún cambio en su apetito, energía o comportamiento?"
+            "value": "¡Hola, %@! Estoy aquí para ayudarte a reservar una visita. ¿Para qué mascota es?"
           }
         }
       }
     },
-    "Hi! I wanted to check in about %@. How have they been doing lately? Any changes in their appetite, energy, or behavior?": {
+    "Hi! I'm here to help you book a visit. Which pet is this for?": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "¡Hola! Quería saber cómo sigue %@. ¿Cómo ha estado últimamente? ¿Algún cambio en su apetito, energía o comportamiento?"
+            "value": "¡Hola! Estoy aquí para ayudarte a reservar una visita. ¿Para qué mascota es?"
           }
         }
       }
@@ -2866,6 +2996,16 @@
         }
       }
     },
+    "How long has this been going on?": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Desde cuándo pasa esto?"
+          }
+        }
+      }
+    },
     "How to adopt %@": {
       "localizations": {
         "es": {
@@ -2912,6 +3052,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Espacio interior sin cables al alcance"
+          }
+        }
+      }
+    },
+    "Injury": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lesión"
           }
         }
       }
@@ -3959,6 +4109,16 @@
         }
       }
     },
+    "Over a week": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Más de una semana"
+          }
+        }
+      }
+    },
     "Overdue": {
       "localizations": {
         "es": {
@@ -4049,12 +4209,32 @@
         }
       }
     },
+    "Pending": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pendiente"
+          }
+        }
+      }
+    },
     "Perfect for indoor life": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
             "value": "Ideal para vivir en interiores"
+          }
+        }
+      }
+    },
+    "Perfect. Here are my next available times:": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Perfecto. Estos son mis próximos horarios disponibles:"
           }
         }
       }
@@ -4075,6 +4255,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Personalidad"
+          }
+        }
+      }
+    },
+    "Pet": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mascota"
           }
         }
       }
@@ -4165,6 +4355,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Foto"
+          }
+        }
+      }
+    },
+    "Photo or video": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Foto o video"
           }
         }
       }
@@ -4419,6 +4619,16 @@
         }
       }
     },
+    "Reason": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Motivo"
+          }
+        }
+      }
+    },
     "Recent searches": {
       "localizations": {
         "es": {
@@ -4445,6 +4655,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Grabar video"
+          }
+        }
+      }
+    },
+    "Record voice note": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grabar nota de voz"
           }
         }
       }
@@ -4619,6 +4839,16 @@
         }
       }
     },
+    "Routine": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rutina"
+          }
+        }
+      }
+    },
     "Same as your iPhone": {
       "localizations": {
         "es": {
@@ -4709,6 +4939,16 @@
         }
       }
     },
+    "Schedule": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Horario"
+          }
+        }
+      }
+    },
     "Schedule a new visit for your pet.": {
       "localizations": {
         "es": {
@@ -4779,6 +5019,16 @@
         }
       }
     },
+    "See soon": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pronto"
+          }
+        }
+      }
+    },
     "Select": {
       "localizations": {
         "es": {
@@ -4815,16 +5065,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Enviar"
-          }
-        }
-      }
-    },
-    "Send photo": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Enviar foto"
           }
         }
       }
@@ -4989,6 +5229,16 @@
         }
       }
     },
+    "Since today": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desde hoy"
+          }
+        }
+      }
+    },
     "Sit": {
       "localizations": {
         "es": {
@@ -5035,6 +5285,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Piel"
+          }
+        }
+      }
+    },
+    "Skin or ears": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Piel u oídos"
           }
         }
       }
@@ -5169,6 +5429,16 @@
         }
       }
     },
+    "Step %lld of %lld: %@": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paso %1$lld de %2$lld: %3$@"
+          }
+        }
+      }
+    },
     "Steps up and enjoys gentle scratches": {
       "localizations": {
         "es": {
@@ -5299,6 +5569,16 @@
         }
       }
     },
+    "Tell me what you've noticed. Photos, videos, documents like lab results, or a voice note all help with the diagnosis.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cuéntame qué has notado. Fotos, videos, documentos como resultados de laboratorio o una nota de voz ayudan con el diagnóstico."
+          }
+        }
+      }
+    },
     "Tender salmon and tuna pâté with no artificial colors.": {
       "localizations": {
         "es": {
@@ -5315,6 +5595,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Términos del servicio"
+          }
+        }
+      }
+    },
+    "Thanks, I've reviewed everything. Here are my next available times:": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gracias, ya revisé todo. Estos son mis próximos horarios disponibles:"
+          }
+        }
+      }
+    },
+    "That's everything": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eso es todo"
           }
         }
       }
@@ -5399,6 +5699,16 @@
         }
       }
     },
+    "Timing": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tiempo"
+          }
+        }
+      }
+    },
     "Today": {
       "localizations": {
         "es": {
@@ -5479,6 +5789,16 @@
         }
       }
     },
+    "Typing…": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escribiendo…"
+          }
+        }
+      }
+    },
     "Unspecified side": {
       "localizations": {
         "es": {
@@ -5505,6 +5825,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "De cabeza"
+          }
+        }
+      }
+    },
+    "Urgent": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Urgente"
           }
         }
       }
@@ -5619,6 +5949,16 @@
         }
       }
     },
+    "Vet": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Veterinario"
+          }
+        }
+      }
+    },
     "Vet check-up": {
       "localizations": {
         "es": {
@@ -5655,6 +5995,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Maullidos"
+          }
+        }
+      }
+    },
+    "Voice note": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nota de voz"
           }
         }
       }
@@ -5725,6 +6075,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "¿Qué es Pawkit?"
+          }
+        }
+      }
+    },
+    "What's the reason for %@'s visit?": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Cuál es el motivo de la visita de %@?"
           }
         }
       }
@@ -5865,6 +6225,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ahora son co-dueños"
+          }
+        }
+      }
+    },
+    "Your appointment is confirmed. See you soon!": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tu cita está confirmada. ¡Nos vemos pronto!"
           }
         }
       }
