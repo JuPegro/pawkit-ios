@@ -28,6 +28,15 @@ enum ProductCategory: CaseIterable, Identifiable, Hashable {
         case .grooming: "Grooming"
         }
     }
+
+    var icon: Iconly {
+        switch self {
+        case .food: .bag
+        case .toys: .heart
+        case .accessories: .ticketStar
+        case .grooming: .star
+        }
+    }
 }
 
 struct Product: Identifiable, Hashable {

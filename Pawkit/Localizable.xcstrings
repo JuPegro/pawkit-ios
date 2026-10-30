@@ -1073,16 +1073,6 @@
         }
       }
     },
-    "Book now": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Reservar"
-          }
-        }
-      }
-    },
     "Bordetella (kennel cough)": {
       "localizations": {
         "es": {
@@ -2436,16 +2426,6 @@
         }
       }
     },
-    "Get 20% off": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "20% de descuento"
-          }
-        }
-      }
-    },
     "Get started": {
       "localizations": {
         "es": {
@@ -3669,16 +3649,6 @@
         }
       }
     },
-    "On your first vet visit": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "En tu primera consulta"
-          }
-        }
-      }
-    },
     "Only very calm cats": {
       "localizations": {
         "es": {
@@ -4259,16 +4229,6 @@
         }
       }
     },
-    "Recommended for you": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Recomendado para ti"
-          }
-        }
-      }
-    },
     "Record video": {
       "localizations": {
         "es": {
@@ -4539,12 +4499,12 @@
         }
       }
     },
-    "Search services and products": {
+    "Search products": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Buscar servicios y productos"
+            "value": "Buscar productos"
           }
         }
       }
@@ -4585,16 +4545,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Región seleccionada"
-          }
-        }
-      }
-    },
-    "Services": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Servicios"
           }
         }
       }

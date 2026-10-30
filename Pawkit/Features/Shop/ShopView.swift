@@ -1,10 +1,10 @@
 import SwiftUI
 
-/// Tienda (antes era el Inicio): encabezado con el logo, buscador, chips de servicios, una
-/// promoción, los servicios recomendados y los productos.
+/// Tienda (antes era el Inicio): encabezado con el logo, buscador, chips de categorías y los
+/// artículos. Los servicios ya no van aquí.
 struct ShopView: View {
     @State private var searchText = ""
-    @State private var category: ServiceCategory?
+    @State private var category: ProductCategory?
     @State private var openedProduct: Product?
     @State private var isSearchActive = false
     @FocusState private var isSearchFocused: Bool
@@ -22,19 +22,10 @@ struct ShopView: View {
 
     private var query: String { searchText.trimmingCharacters(in: .whitespaces) }
 
-    private var services: [HomeService] {
-        HomeCatalog.services.filter { service in
-            (category.map { service.category == $0 } ?? true)
-                && (query.isEmpty || String(localized: service.name).localizedCaseInsensitiveContains(query)
-                    || service.provider.localizedCaseInsensitiveContains(query))
-        }
-    }
-
-    /// Productos según el chip y la búsqueda de arriba; un chip de servicio sin productos no muestra ninguno.
+    /// Artículos según el chip y la búsqueda de arriba.
     private var products: [Product] {
-        if let category, category.productCategory == nil { return [] }
-        return ShopCatalog.products.filter { product in
-            (category?.productCategory.map { product.category == $0 } ?? true)
+        ShopCatalog.products.filter { product in
+            (category.map { product.category == $0 } ?? true)
                 && (query.isEmpty || product.name.localizedCaseInsensitiveContains(query))
         }
     }
@@ -88,12 +79,10 @@ struct ShopView: View {
                 header
                 searchBar
                 categoryChips
-                if !isFiltering { PromoCard() }
-                if !services.isEmpty { recommended }
                 if !products.isEmpty {
                     HomeShopSection(products: products, showsBestSellers: !isFiltering) { openedProduct = $0 }
                 }
-                if services.isEmpty && products.isEmpty {
+                if products.isEmpty {
                     ContentUnavailableView.search(text: query)
                 }
             }
@@ -186,7 +175,7 @@ struct ShopView: View {
                     .foregroundStyle(.secondary)
                 Group {
                     if searchText.isEmpty {
-                        Text("Search services and products")
+                        Text("Search products")
                     } else {
                         Text(verbatim: searchText)
                     }
@@ -359,21 +348,6 @@ struct ShopView: View {
 
     private var searchResultsSection: some View {
         VStack(alignment: .leading, spacing: 20) {
-            if !services.isEmpty {
-                VStack(alignment: .leading, spacing: 12) {
-                    Text("Services")
-                        .font(.title3.weight(.semibold))
-                        .padding(.horizontal, 16)
-
-                    VStack(spacing: 12) {
-                        ForEach(services) { service in
-                            ServiceRow(service: service)
-                        }
-                    }
-                    .padding(.horizontal, 16)
-                }
-            }
-
             if !products.isEmpty {
                 VStack(alignment: .leading, spacing: 12) {
                     Text("Products")
@@ -389,7 +363,7 @@ struct ShopView: View {
                 }
             }
 
-            if services.isEmpty && products.isEmpty {
+            if products.isEmpty {
                 ContentUnavailableView.search(text: query)
                     .padding(.top, 40)
             }
@@ -402,7 +376,7 @@ struct ShopView: View {
     private var categoryChips: some View {
         ScrollView(.horizontal, showsIndicators: false) {
             HStack(spacing: 8) {
-                ForEach(ServiceCategory.allCases) { item in
+                ForEach(ProductCategory.allCases) { item in
                     let isSelected = item == category
                     HStack(spacing: 8) {
                         IconlyImage(item.icon, style: .bold, size: 13)
@@ -433,22 +407,6 @@ struct ShopView: View {
         .sensoryFeedback(.selection, trigger: category)
     }
 
-    // MARK: - Recomendados
-
-    private var recommended: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            HStack {
-                Text("Recommended for you")
-                    .font(.title3.weight(.semibold))
-                Spacer()
-                Button("View all") { withAnimation(.snappy) { category = nil } }
-                    .font(.subheadline)
-                    .foregroundStyle(.secondary)
-            }
-            ForEach(services) { ServiceRow(service: $0) }
-        }
-        .padding(.horizontal, 16)
-    }
 }
 
 /// Círculos verdes grandes y desenfocados (como el fondo del login) que se funden hacia abajo
@@ -490,104 +448,6 @@ struct HomeBackground: View {
                 .init(color: .clear, location: 1),
             ], startPoint: .top, endPoint: .bottom))
         }
-    }
-}
-
-/// Promoción con foto: titular, subtítulo y botón para reservar.
-private struct PromoCard: View {
-    var body: some View {
-        Color.clear
-            .frame(height: 220)
-            .overlay {
-                // Sin toque: la foto rellena más allá de la tarjeta y su área tapaba el buscador.
-                Image("milo-treat").resizable().scaledToFill().allowsHitTesting(false)
-            }
-            .overlay {
-                LinearGradient(colors: [.black.opacity(0.1), .black.opacity(0.65)],
-                               startPoint: .top, endPoint: .bottom)
-            }
-            .overlay(alignment: .topLeading) {
-                IconlyImage(.paw, style: .bold, size: 34)
-                    .foregroundStyle(.white)
-                    .padding(18)
-            }
-            .overlay(alignment: .topTrailing) {
-                Text("New")
-                    .font(.footnote.weight(.semibold))
-                    .foregroundStyle(.white)
-                    .padding(.horizontal, 12)
-                    .padding(.vertical, 6)
-                    .background(Theme.green, in: Capsule())
-                    .padding(16)
-            }
-            .overlay(alignment: .bottomLeading) {
-                VStack(alignment: .leading, spacing: 4) {
-                    Text("Get 20% off")
-                        .font(.system(size: 28, weight: .heavy, design: .rounded))
-                    Text("On your first vet visit")
-                        .font(.subheadline)
-                        .opacity(0.9)
-                    Button {} label: {
-                        Text("Book now")
-                            .font(.subheadline.weight(.semibold))
-                            .foregroundStyle(.black)
-                            .padding(.horizontal, 20)
-                            .frame(height: 40)
-                            .background(.white, in: Capsule())
-                    }
-                    .buttonStyle(.plain)
-                    .padding(.top, 8)
-                }
-                .foregroundStyle(.white)
-                .padding(18)
-            }
-            .clipShape(RoundedRectangle(cornerRadius: 28, style: .continuous))
-            .cardStyle(cornerRadius: 28)
-            .padding(.horizontal, 16)
-    }
-}
-
-/// Fila de servicio recomendado: foto, nombre, quién lo da, calificación, distancia y precio.
-private struct ServiceRow: View {
-    let service: HomeService
-
-    var body: some View {
-        HStack(spacing: 14) {
-            Color.clear
-                .frame(width: 92, height: 92)
-                .overlay { Image(service.photo).resizable().scaledToFill().allowsHitTesting(false) }
-                .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
-
-            VStack(alignment: .leading, spacing: 4) {
-                Text(service.name)
-                    .font(.headline)
-                    .lineLimit(1)
-                Text("by \(service.provider)")
-                    .font(.subheadline)
-                    .foregroundStyle(.secondary)
-                    .lineLimit(1)
-                Spacer(minLength: 4)
-                HStack(spacing: 4) {
-                    IconlyImage(.star, style: .bold, size: 14)
-                        .foregroundStyle(.orange)
-                    Text(service.rating.formatted(.number.precision(.fractionLength(1))))
-                        .font(.caption.weight(.semibold))
-                    Text(verbatim: "(\(service.reviews)) · \(service.distanceKm.formatted(.number.precision(.fractionLength(1)))) km")
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
-                    Spacer(minLength: 6)
-                    Text(verbatim: service.price.dollars)
-                        .font(.headline)
-                        .foregroundStyle(Theme.greenDark)
-                }
-            }
-            .padding(.vertical, 4)
-        }
-        .padding(10)
-        .frame(height: 112)
-        .background(Color(.systemBackground))
-        .cardStyle(cornerRadius: 24)
-        .accessibilityElement(children: .combine)
     }
 }
 
