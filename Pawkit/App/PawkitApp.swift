@@ -5,6 +5,8 @@ struct PawkitApp: App {
     @State private var petStore = PetStore()
     @State private var cartStore = CartStore()
     @State private var showsSplash = true
+    /// Proveedor con el que se inició sesión; vacío si no hay sesión.
+    @AppStorage("signInProvider") private var signInProvider = ""
 
     var body: some Scene {
         WindowGroup {
@@ -12,6 +14,13 @@ struct PawkitApp: App {
                 RootView()
                     .environment(petStore)
                     .environment(cartStore)
+
+                if signInProvider.isEmpty {
+                    LoginView { provider in
+                        withAnimation(.easeInOut(duration: 0.35)) { signInProvider = provider.rawValue }
+                    }
+                    .transition(.opacity)
+                }
 
                 if showsSplash {
                     SplashView { showsSplash = false }

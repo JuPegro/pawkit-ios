@@ -123,7 +123,21 @@ struct PetDetailView: View {
         .navigationBarTitleDisplayMode(.inline)
         .task { heroEdgeColor = sampledHeroEdgeColor() }
         .toolbar {
-            ToolbarItemGroup(placement: .topBarTrailing) {
+            // Favorito y compartir en círculos separados; compartir a la derecha.
+            ToolbarItem(placement: .topBarTrailing) {
+                Button {
+                    withAnimation(.snappy) { isSaved.toggle() }
+                } label: {
+                    IconlyImage(.heart, style: isSaved ? .bold : .light, size: 22)
+                        .foregroundStyle(isSaved ? .pink : .primary)
+                }
+                .accessibilityLabel(Text(isSaved ? "Saved" : "Save"))
+                .sensoryFeedback(.selection, trigger: isSaved)
+            }
+            if #available(iOS 26.0, *) {
+                ToolbarSpacer(.fixed, placement: .topBarTrailing)
+            }
+            ToolbarItem(placement: .topBarTrailing) {
                 if let photo = profile.photos.first {
                     ShareLink(item: Image(photo),
                               subject: Text(verbatim: pet.name),
@@ -133,14 +147,6 @@ struct PetDetailView: View {
                     }
                     .accessibilityLabel(Text("Share"))
                 }
-                Button {
-                    withAnimation(.snappy) { isSaved.toggle() }
-                } label: {
-                    IconlyImage(.heart, style: isSaved ? .bold : .light, size: 22)
-                        .foregroundStyle(isSaved ? .pink : .primary)
-                }
-                .accessibilityLabel(Text(isSaved ? "Saved" : "Save"))
-                .sensoryFeedback(.selection, trigger: isSaved)
             }
         }
     }

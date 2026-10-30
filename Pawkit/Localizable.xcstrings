@@ -217,6 +217,16 @@
         }
       }
     },
+    "Adopt, care for and shop for your pet, all in one place.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adopta, cuida y compra para tu mascota, todo en un solo lugar."
+          }
+        }
+      }
+    },
     "Adoption": {
       "localizations": {
         "es": {
@@ -427,6 +437,16 @@
         }
       }
     },
+    "By continuing you agree to our Terms and Privacy Policy.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Al continuar aceptas nuestros Términos y la Política de privacidad."
+          }
+        }
+      }
+    },
     "Call": {
       "localizations": {
         "es": {
@@ -583,6 +603,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Condiciones registradas"
+          }
+        }
+      }
+    },
+    "Continue with Apple": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Continuar con Apple"
+          }
+        }
+      }
+    },
+    "Continue with Google": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Continuar con Google"
           }
         }
       }
@@ -753,6 +793,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Energía"
+          }
+        }
+      }
+    },
+    "Every pet deserves a home": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toda mascota merece un hogar"
           }
         }
       }
@@ -1657,12 +1707,12 @@
         }
       }
     },
-    "Sign in to manage your account.": {
+    "Sign out": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Inicia sesión para gestionar tu cuenta."
+            "value": "Cerrar sesión"
           }
         }
       }
@@ -1903,6 +1953,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tu carrito está vacío"
+          }
+        }
+      }
+    },
+    "Your profile is coming soon.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tu perfil llegará pronto."
           }
         }
       }
