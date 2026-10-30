@@ -33,7 +33,12 @@ struct UpcomingAppointmentsSection: View {
                             .opacity(0.55)
                             .padding(.vertical, 12)
                     }
-                    UpcomingAppointmentRow(visit: visit, pets: pets)
+                    // Al tocar una cita se abre el chat con su veterinario.
+                    NavigationLink(value: SettingsPage.chat(vet: visit.vet, petName: visit.petName)) {
+                        UpcomingAppointmentRow(visit: visit, pets: pets)
+                            .contentShape(Rectangle())
+                    }
+                    .buttonStyle(.plain)
                 }
             }
             .padding(16)
