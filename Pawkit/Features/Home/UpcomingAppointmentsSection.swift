@@ -44,10 +44,10 @@ struct UpcomingAppointmentsSection: View {
                     UpcomingAppointmentRow(visit: visit, pets: pets)
                 }
             }
+            .padding(16)
+            .background(Color(.systemBackground))
+            .cardStyle(cornerRadius: 24)
         }
-        .padding(16)
-        .background(Color(.systemBackground))
-        .cardStyle(cornerRadius: 24)
     }
 }
 
