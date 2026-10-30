@@ -18,18 +18,19 @@ struct LoginView: View {
             LoginBackground()
 
             VStack(spacing: 0) {
-                Spacer(minLength: 40)
-
-                PawkitLogo(size: 44, color: Theme.greenDark, dotColor: Theme.green)
+                PawkitLogo(size: 46, dotColor: .white, showsMark: false,
+                           outline: AnyShapeStyle(LinearGradient(colors: [Theme.green, Theme.greenDark],
+                                                                 startPoint: .top, endPoint: .bottom)))
+                    .padding(.top, 16)
 
                 Spacer(minLength: 40)
 
                 VStack(spacing: 10) {
                     Text("Every pet deserves a home")
-                        .font(.system(size: 32, weight: .bold, design: .rounded))
+                        .font(.system(size: 34, weight: .heavy, design: .rounded))
                         .multilineTextAlignment(.center)
                     Text("Adopt, care for and shop for your pet, all in one place.")
-                        .font(.body)
+                        .font(.subheadline)
                         .foregroundStyle(.secondary)
                         .multilineTextAlignment(.center)
                 }
@@ -39,7 +40,11 @@ struct LoginView: View {
                     providerButton(.apple)
                     providerButton(.google)
                 }
-                .padding(.top, 32)
+                .padding(.top, 28)
+
+                // Más aire abajo: el bloque queda más arriba que el borde inferior.
+                Spacer(minLength: 24)
+                    .frame(maxHeight: 90)
 
                 Text("By continuing you agree to our Terms and Privacy Policy.")
                     .font(.caption)
