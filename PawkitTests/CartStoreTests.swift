@@ -24,3 +24,16 @@ struct CartStoreTests {
         #expect(ball.discountPercent == nil)
     }
 }
+
+struct RecentlyViewedStoreTests {
+    @Test func newestFirstWithoutDuplicates() {
+        let store = RecentlyViewedStore(limit: 2)
+        let products = ShopCatalog.products
+        store.record(products[0])
+        store.record(products[1])
+        store.record(products[0])
+        #expect(store.products.map(\.id) == [products[0].id, products[1].id])
+        store.record(products[2])
+        #expect(store.products.map(\.id) == [products[2].id, products[0].id])
+    }
+}

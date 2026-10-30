@@ -43,6 +43,46 @@
     "%@ · %@ · %@": {
       "shouldTranslate": false
     },
+    "%lld accounts": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld account"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld accounts"
+                }
+              }
+            }
+          }
+        },
+        "es": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld cuenta"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld cuentas"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "%lld days at the shelter": {
       "localizations": {
         "en": {
@@ -189,6 +229,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "%lld de 5"
+          }
+        }
+      }
+    },
+    "%lld pets": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld pet"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld pets"
+                }
+              }
+            }
+          }
+        },
+        "es": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld mascota"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld mascotas"
+                }
+              }
+            }
           }
         }
       }
@@ -343,12 +423,12 @@
         }
       }
     },
-    "Account": {
+    "Add a phone number so your vet can confirm appointments by text.": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Cuenta"
+            "value": "Agrega un número de teléfono para que tu veterinario confirme tus citas por mensaje."
           }
         }
       }
@@ -369,6 +449,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Agregar mascota"
+          }
+        }
+      }
+    },
+    "Add phone": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Agregar teléfono"
           }
         }
       }
@@ -399,6 +489,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Agregar al carrito · %@"
+          }
+        }
+      }
+    },
+    "Add your first pet": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Agrega tu primera mascota"
           }
         }
       }
@@ -799,6 +899,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Reservar"
+          }
+        }
+      }
+    },
+    "Book visits faster": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reserva visitas más rápido"
           }
         }
       }
@@ -1483,16 +1593,6 @@
         }
       }
     },
-    "Edit profile": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Editar perfil"
-          }
-        }
-      }
-    },
     "Ehrlichia (tick fever)": {
       "localizations": {
         "es": {
@@ -2099,16 +2199,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ideal con un área de juego segura"
-          }
-        }
-      }
-    },
-    "In cart": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "En el carrito"
           }
         }
       }
@@ -3316,6 +3406,16 @@
         }
       }
     },
+    "Recently viewed": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vistos recientemente"
+          }
+        }
+      }
+    },
     "Recommended for you": {
       "localizations": {
         "es": {
@@ -3482,6 +3582,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Servicios"
+          }
+        }
+      }
+    },
+    "Settings": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajustes"
           }
         }
       }
@@ -3712,16 +3822,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Descansos al sol"
-          }
-        }
-      }
-    },
-    "Support": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Soporte"
           }
         }
       }

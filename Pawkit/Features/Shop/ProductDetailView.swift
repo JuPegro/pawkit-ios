@@ -6,6 +6,7 @@ struct ProductDetailView: View {
     let product: Product
 
     @Environment(CartStore.self) private var cart
+    @Environment(RecentlyViewedStore.self) private var recentlyViewed
     @State private var quantity = 1
     @State private var isSaved = false
     @State private var addedCount = 0
@@ -120,6 +121,7 @@ struct ProductDetailView: View {
         .reservesTabBarSpace()
         .navigationBarTitleDisplayMode(.inline)
         .navigationDestination(for: Product.self) { ProductDetailView(product: $0) }
+        .onAppear { recentlyViewed.record(product) }
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
                 Button {

@@ -220,4 +220,5 @@ private extension View {
     PetsView()
         .environment(PetStore.preview)
         .environment(CartStore())
+        .environment(RecentlyViewedStore())
 }

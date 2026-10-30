@@ -60,4 +60,5 @@ struct RootView: View {
     RootView()
         .environment(PetStore.preview)
         .environment(CartStore())
+        .environment(RecentlyViewedStore())
 }

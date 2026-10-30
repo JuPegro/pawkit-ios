@@ -4,6 +4,7 @@ import SwiftUI
 struct PawkitApp: App {
     @State private var petStore = PetStore()
     @State private var cartStore = CartStore()
+    @State private var recentlyViewed = RecentlyViewedStore()
     @State private var showsSplash = true
     /// Proveedor con el que se inició sesión; vacío si no hay sesión.
     @AppStorage("signInProvider") private var signInProvider = ""
@@ -14,6 +15,7 @@ struct PawkitApp: App {
                 RootView()
                     .environment(petStore)
                     .environment(cartStore)
+                    .environment(recentlyViewed)
 
                 if signInProvider.isEmpty {
                     LoginView { provider in

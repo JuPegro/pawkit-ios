@@ -1,51 +1,62 @@
 import SwiftUI
 
-/// Pestaña Perfil: datos del usuario, resumen, sus mascotas, ajustes, soporte y cerrar sesión.
+/// Pestaña Perfil: cuenta, aviso para agregar teléfono, mascotas y seguidos, vistos
+/// recientemente, ajustes y cerrar sesión. Tarjetas blancas limpias sobre el fondo verde.
 struct ProfileView: View {
     @Environment(PetStore.self) private var pets
-    @Environment(CartStore.self) private var cart
+    @Environment(RecentlyViewedStore.self) private var recentlyViewed
     @Environment(\.openURL) private var openURL
 
     @AppStorage("signInProvider") private var signInProvider = ""
     @AppStorage(UserProfile.nameKey) private var name = ""
     @AppStorage(UserProfile.emailKey) private var email = ""
+    @AppStorage(UserProfile.phoneKey) private var phone = ""
     @AppStorage("notificationsEnabled") private var notificationsEnabled = true
 
     @State private var isEditing = false
     @State private var isAddingPet = false
     @State private var confirmsSignOut = false
+    @State private var openedProduct: Product?
 
     private static let supportEmail = URL(string: "mailto:support@pawkit.app")!
+    private static let cardRadius: CGFloat = 26
+
+    /// Cuentas y tiendas que sigue el usuario en el feed, sin repetir.
+    private static let following: [FeedAuthor] = {
+        var seen = Set<String>()
+        return FeedCatalog.items.compactMap { item -> FeedAuthor? in
+            switch item {
+            case .post(let post) where post.author.isFollowed:
+                return post.author
+            case .shop(let shop) where shop.isFollowed:
+                return FeedAuthor(name: shop.name, initials: UserProfile.initials(from: shop.name),
+                                  color: Theme.green, isFollowed: true)
+            default:
+                return nil
+            }
+        }
+        .filter { seen.insert($0.name).inserted }
+    }()
 
     var body: some View {
         NavigationStack {
             ScrollView {
-                VStack(spacing: 24) {
-                    header
-                    stats
-                    petsSection
-                    section("Account") {
-                        row(icon: .user, title: "Personal information") { isEditing = true }
-                        divider
-                        toggleRow(icon: .notification, title: "Notifications", isOn: $notificationsEnabled)
-                        divider
-                        row(icon: .location, title: "Language", value: currentLanguage) {
-                            if let url = URL(string: UIApplication.openSettingsURLString) { openURL(url) }
-                        }
+                VStack(alignment: .leading, spacing: 18) {
+                    accountCard
+                    if phone.isEmpty { phoneCard }
+                    HStack(spacing: 14) {
+                        petsTile
+                        followingTile
                     }
-                    section("Support") {
-                        row(icon: .chat, title: "Help & support") { openURL(Self.supportEmail) }
-                        divider
-                        row(icon: .ticketStar, title: "Terms of Service") { openURL(LegalLinks.terms) }
-                        divider
-                        row(icon: .shieldDone, title: "Privacy Policy") { openURL(LegalLinks.privacy) }
-                    }
-                    signOutButton
+                    if !recentlyViewed.products.isEmpty { recentlyViewedSection }
+                    settingsSection
                     Text("Pawkit \(appVersion)")
                         .font(.footnote)
                         .foregroundStyle(.tertiary)
+                        .frame(maxWidth: .infinity)
                 }
                 .padding(.horizontal, 16)
+                .padding(.top, 12)
                 .padding(.bottom, 16)
             }
             .background(alignment: .top) {
@@ -57,6 +68,7 @@ struct ProfileView: View {
             .background(Color(.systemGroupedBackground))
             .reservesTabBarSpace()
             .toolbar(.hidden, for: .navigationBar)
+            .navigationDestination(item: $openedProduct) { ProductDetailView(product: $0) }
             .sheet(isPresented: $isEditing) { PersonalInfoView() }
             .sheet(isPresented: $isAddingPet) { AddPetView() }
             .confirmationDialog("Sign out of Pawkit?", isPresented: $confirmsSignOut, titleVisibility: .visible) {
@@ -67,158 +79,273 @@ struct ProfileView: View {
         }
     }
 
-    // MARK: - Encabezado
+    private func card<Content: View>(@ViewBuilder content: () -> Content) -> some View {
+        content()
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(Color(.systemBackground))
+            .cardStyle(cornerRadius: Self.cardRadius)
+    }
 
-    private var header: some View {
-        VStack(spacing: 10) {
-            UserAvatar(size: 92)
-                .padding(.bottom, 4)
-            if name.isEmpty {
-                Button("Add your name") { isEditing = true }
-                    .font(.title2.weight(.bold))
-                    .foregroundStyle(Theme.greenDark)
-            } else {
-                Text(verbatim: name)
-                    .font(.title2.weight(.bold))
-            }
-            if !email.isEmpty {
-                Text(verbatim: email)
-                    .font(.subheadline)
-                    .foregroundStyle(.secondary)
-            }
-            if let provider = SignInProvider(rawValue: signInProvider) {
-                Label {
-                    switch provider {
-                    case .apple: Text("Signed in with Apple")
-                    case .google: Text("Signed in with Google")
+    // MARK: - Cuenta
+
+    private var accountCard: some View {
+        Button { isEditing = true } label: {
+            card {
+                HStack(spacing: 14) {
+                    UserAvatar(size: 56)
+                    VStack(alignment: .leading, spacing: 2) {
+                        Group {
+                            if name.isEmpty { Text("Add your name") } else { Text(verbatim: name) }
+                        }
+                        .font(.title3.weight(.semibold))
+                        .foregroundStyle(.primary)
+                        subtitle
+                            .font(.subheadline)
+                            .foregroundStyle(.secondary)
+                            .lineLimit(1)
                     }
-                } icon: {
-                    IconlyImage(.shieldDone, style: .bold, size: 14)
+                    Spacer(minLength: 8)
+                    IconlyImage(.chevronRight, size: 18)
+                        .foregroundStyle(.secondary)
                 }
-                .font(.footnote.weight(.medium))
-                .foregroundStyle(Theme.greenDark)
-                .padding(.horizontal, 12)
-                .padding(.vertical, 6)
-                .background(.white.opacity(0.7), in: Capsule())
+                .padding(16)
             }
-            Button { isEditing = true } label: {
-                Text("Edit profile")
-                    .font(.subheadline.weight(.semibold))
+        }
+        .buttonStyle(.plain)
+    }
+
+    @ViewBuilder private var subtitle: some View {
+        if !email.isEmpty {
+            Text(verbatim: email)
+        } else {
+            switch SignInProvider(rawValue: signInProvider) {
+            case .apple: Text("Signed in with Apple")
+            case .google: Text("Signed in with Google")
+            case nil: Text("Personal information")
+            }
+        }
+    }
+
+    // MARK: - Teléfono
+
+    private var phoneCard: some View {
+        card {
+            VStack(alignment: .leading, spacing: 18) {
+                HStack(alignment: .top, spacing: 16) {
+                    VStack(alignment: .leading, spacing: 8) {
+                        Text("Book visits faster")
+                            .font(.title3.weight(.semibold))
+                        Text("Add a phone number so your vet can confirm appointments by text.")
+                            .font(.subheadline)
+                            .foregroundStyle(.secondary)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+                    Spacer(minLength: 0)
+                    phoneArt
+                }
+                Button { isEditing = true } label: {
+                    Text("Add phone")
+                        .font(.headline)
+                        .foregroundStyle(.white)
+                        .frame(maxWidth: .infinity)
+                        .padding(.vertical, 14)
+                        .background(Theme.green, in: Capsule())
+                }
+                .buttonStyle(.plain)
+            }
+            .padding(18)
+        }
+    }
+
+    /// Teléfono pequeño con un mensaje, en los verdes de la marca.
+    private var phoneArt: some View {
+        RoundedRectangle(cornerRadius: 9, style: .continuous)
+            .fill(LinearGradient(colors: [Theme.green, Theme.greenDark], startPoint: .top, endPoint: .bottom))
+            .frame(width: 40, height: 74)
+            .overlay {
+                IconlyImage(.chat, style: .bold, size: 20)
                     .foregroundStyle(.white)
-                    .padding(.horizontal, 22)
-                    .padding(.vertical, 10)
-                    .background(Theme.green, in: Capsule())
             }
-            .buttonStyle(.plain)
-            .padding(.top, 4)
-        }
-        .frame(maxWidth: .infinity)
-        .padding(.top, 24)
+            .overlay(alignment: .topTrailing) {
+                Circle()
+                    .fill(Theme.highlight)
+                    .frame(width: 9, height: 9)
+                    .offset(x: 3, y: -3)
+            }
+            .rotationEffect(.degrees(8))
+            .padding(.trailing, 6)
+            .accessibilityHidden(true)
     }
 
-    // MARK: - Resumen
+    // MARK: - Mascotas y seguidos
 
-    private var stats: some View {
-        HStack(spacing: 0) {
-            stat(value: pets.pets.count, label: "Pets", icon: .paw)
-            Divider().frame(height: 36)
-            stat(value: 0, label: "Appointments", icon: .calendar)
-            Divider().frame(height: 36)
-            stat(value: cart.itemCount, label: "In cart", icon: .buy)
+    private func tile<Stack: View>(_ title: LocalizedStringKey, detail: Text,
+                                   @ViewBuilder stack: () -> Stack) -> some View {
+        card {
+            VStack(alignment: .leading, spacing: 14) {
+                stack()
+                    .frame(height: 52, alignment: .leading)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(title)
+                        .font(.headline)
+                        .foregroundStyle(.primary)
+                    detail
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
+                }
+            }
+            .padding(16)
         }
-        .padding(.vertical, 16)
-        .background(Color(.systemBackground))
-        .cardStyle(cornerRadius: 20)
     }
 
-    private func stat(value: Int, label: LocalizedStringKey, icon: Iconly) -> some View {
-        VStack(spacing: 4) {
-            IconlyImage(icon, style: .bold, size: 20)
-                .foregroundStyle(Theme.green)
-            Text(value, format: .number)
-                .font(.title3.weight(.bold))
-            Text(label)
-                .font(.caption)
-                .foregroundStyle(.secondary)
-        }
-        .frame(maxWidth: .infinity)
-        .accessibilityElement(children: .combine)
+    /// Círculos encimados, como una pila de avatares.
+    private func bubble<Content: View>(_ index: Int, @ViewBuilder content: () -> Content) -> some View {
+        content()
+            .frame(width: 52, height: 52)
+            .cardStyle(in: Circle(), border: .white, borderWidth: 2)
+            .offset(x: CGFloat(index) * 32)
+            .zIndex(Double(-index))
     }
 
-    // MARK: - Mascotas
+    private var petsTile: some View {
+        Button {
+            if pets.pets.isEmpty { isAddingPet = true }
+        } label: {
+            tile("My Pets", detail: pets.pets.isEmpty ? Text("Add your first pet") : Text("\(pets.pets.count) pets")) {
+                ZStack(alignment: .leading) {
+                    if pets.pets.isEmpty {
+                        bubble(0) {
+                            Image(systemName: "plus")
+                                .font(.title3.weight(.semibold))
+                                .foregroundStyle(Theme.green)
+                                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                                .background(Theme.greenLight)
+                        }
+                    } else {
+                        ForEach(Array(pets.pets.prefix(3).enumerated()), id: \.element.id) { index, pet in
+                            bubble(index) {
+                                Image(systemName: pet.species.symbol)
+                                    .font(.title3)
+                                    .foregroundStyle(Theme.green)
+                                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                                    .background(Theme.greenLight)
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        .buttonStyle(.plain)
+    }
 
-    private var petsSection: some View {
+    private var followingTile: some View {
+        tile("Following", detail: Text("\(Self.following.count) accounts")) {
+            ZStack(alignment: .leading) {
+                ForEach(Array(Self.following.prefix(3).enumerated()), id: \.offset) { index, author in
+                    bubble(index) {
+                        Text(verbatim: author.initials)
+                            .font(.subheadline.weight(.bold))
+                            .foregroundStyle(.white)
+                            .frame(maxWidth: .infinity, maxHeight: .infinity)
+                            .background(author.color.gradient)
+                    }
+                }
+            }
+        }
+    }
+
+    // MARK: - Vistos recientemente
+
+    private var recentlyViewedSection: some View {
         VStack(alignment: .leading, spacing: 12) {
-            Text("My Pets")
-                .font(.title3.weight(.semibold))
+            Text("Recently viewed")
+                .font(.title2.weight(.bold))
             ScrollView(.horizontal) {
                 HStack(spacing: 12) {
-                    ForEach(pets.pets) { pet in
-                        VStack(spacing: 6) {
-                            Image(systemName: pet.species.symbol)
-                                .font(.title2)
-                                .foregroundStyle(Theme.green)
-                                .frame(width: 64, height: 64)
-                                .background(Theme.greenLight, in: Circle())
-                            Text(verbatim: pet.name)
-                                .font(.subheadline.weight(.medium))
-                                .lineLimit(1)
-                        }
-                        .frame(width: 76)
-                    }
-                    Button { isAddingPet = true } label: {
-                        VStack(spacing: 6) {
-                            Image(systemName: "plus")
-                                .font(.title2.weight(.semibold))
-                                .foregroundStyle(Theme.green)
-                                .frame(width: 64, height: 64)
+                    ForEach(recentlyViewed.products) { product in
+                        Button { openedProduct = product } label: {
+                            ProductImage(product: product)
+                                .frame(width: 128, height: 128)
                                 .background(Color(.systemBackground))
-                                .cardStyle(in: Circle(), border: Theme.green.opacity(0.4))
-                            Text("Add pet")
-                                .font(.subheadline.weight(.medium))
-                                .foregroundStyle(.secondary)
+                                .overlay(alignment: .topLeading) {
+                                    Text(verbatim: product.price.dollars)
+                                        .font(.caption.weight(.semibold))
+                                        .foregroundStyle(.white)
+                                        .padding(.horizontal, 8)
+                                        .padding(.vertical, 4)
+                                        .background(.black.opacity(0.45), in: Capsule())
+                                        .padding(8)
+                                }
+                                .contentShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
+                                .cardStyle(cornerRadius: 22)
                         }
-                        .frame(width: 76)
+                        .buttonStyle(.plain)
+                        .accessibilityLabel(Text(product.name))
                     }
-                    .buttonStyle(.plain)
                 }
                 .padding(.vertical, 4)
             }
             .scrollClipDisabled()
         }
+        .padding(.top, 6)
     }
 
     // MARK: - Ajustes
 
-    private func section<Content: View>(_ title: LocalizedStringKey,
-                                         @ViewBuilder content: () -> Content) -> some View {
-        VStack(alignment: .leading, spacing: 10) {
-            Text(title)
-                .font(.title3.weight(.semibold))
-            VStack(spacing: 0) { content() }
-                .background(Color(.systemBackground))
-                .cardStyle(cornerRadius: 20)
+    private var settingsSection: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Text("Settings")
+                .font(.title2.weight(.bold))
+            card {
+                VStack(spacing: 0) {
+                    Toggle(isOn: $notificationsEnabled) { rowLabel(.notification, "Notifications") }
+                        .tint(Theme.green)
+                        .padding(.horizontal, 16)
+                        .padding(.vertical, 11)
+                    divider
+                    row(.location, "Language", value: currentLanguage) {
+                        if let url = URL(string: UIApplication.openSettingsURLString) { openURL(url) }
+                    }
+                    divider
+                    row(.chat, "Help & support") { openURL(Self.supportEmail) }
+                    divider
+                    row(.ticketStar, "Terms of Service") { openURL(LegalLinks.terms) }
+                    divider
+                    row(.shieldDone, "Privacy Policy") { openURL(LegalLinks.privacy) }
+                }
+            }
+            Button(role: .destructive) { confirmsSignOut = true } label: {
+                card {
+                    Text("Sign out")
+                        .font(.headline)
+                        .foregroundStyle(.red)
+                        .frame(maxWidth: .infinity)
+                        .padding(.vertical, 16)
+                }
+            }
+            .buttonStyle(.plain)
         }
+        .padding(.top, 6)
     }
 
     private var divider: some View {
-        Divider().padding(.leading, 64)
+        Divider().padding(.leading, 52)
     }
 
-    private func rowIcon(_ icon: Iconly) -> some View {
-        IconlyImage(icon, size: 20)
-            .foregroundStyle(Theme.green)
-            .frame(width: 36, height: 36)
-            .background(Theme.greenLight, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+    private func rowLabel(_ icon: Iconly, _ title: LocalizedStringKey) -> some View {
+        HStack(spacing: 14) {
+            IconlyImage(icon, size: 22)
+                .foregroundStyle(Theme.green)
+            Text(title)
+                .foregroundStyle(.primary)
+        }
     }
 
-    private func row(icon: Iconly, title: LocalizedStringKey, value: String? = nil,
+    private func row(_ icon: Iconly, _ title: LocalizedStringKey, value: String? = nil,
                      action: @escaping () -> Void) -> some View {
         Button(action: action) {
-            HStack(spacing: 14) {
-                rowIcon(icon)
-                Text(title)
-                    .foregroundStyle(.primary)
+            HStack {
+                rowLabel(icon, title)
                 Spacer()
                 if let value {
                     Text(verbatim: value)
@@ -227,34 +354,9 @@ struct ProfileView: View {
                 IconlyImage(.chevronRight, size: 16)
                     .foregroundStyle(.tertiary)
             }
-            .padding(.horizontal, 14)
-            .padding(.vertical, 12)
+            .padding(.horizontal, 16)
+            .padding(.vertical, 15)
             .contentShape(Rectangle())
-        }
-        .buttonStyle(.plain)
-    }
-
-    private func toggleRow(icon: Iconly, title: LocalizedStringKey, isOn: Binding<Bool>) -> some View {
-        Toggle(isOn: isOn) {
-            HStack(spacing: 14) {
-                rowIcon(icon)
-                Text(title)
-            }
-        }
-        .tint(Theme.green)
-        .padding(.horizontal, 14)
-        .padding(.vertical, 12)
-    }
-
-    private var signOutButton: some View {
-        Button(role: .destructive) { confirmsSignOut = true } label: {
-            Text("Sign out")
-                .font(.headline)
-                .foregroundStyle(.red)
-                .frame(maxWidth: .infinity)
-                .padding(.vertical, 14)
-                .background(Color(.systemBackground))
-                .cardStyle(in: Capsule())
         }
         .buttonStyle(.plain)
     }
@@ -327,4 +429,5 @@ struct PersonalInfoView: View {
     ProfileView()
         .environment(PetStore.preview)
         .environment(CartStore())
+        .environment(RecentlyViewedStore())
 }
