@@ -1,16 +1,15 @@
 import SwiftUI
 
 enum AppTab: Hashable, CaseIterable {
-    case home, shop, pets, appointments, cart
+    case home, shop, pets, cart
 
-    static let barTabs: [AppTab] = [.home, .shop, .pets, .appointments]
+    static let barTabs: [AppTab] = [.home, .shop, .pets]
 
     var title: LocalizedStringResource {
         switch self {
         case .home: "Home"
         case .shop: "Shop"
         case .pets: "Pets"
-        case .appointments: "Appointments"
         case .cart: "Cart"
         }
     }
@@ -20,7 +19,6 @@ enum AppTab: Hashable, CaseIterable {
         case .home: .home
         case .shop: .bag
         case .pets: .paw
-        case .appointments: .calendar
         case .cart: .buy
         }
     }
