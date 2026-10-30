@@ -110,7 +110,8 @@ struct PawkitTabBar: View {
                             if selection == tab {
                                 Circle()
                                     .fill(.white)
-                                    .cardStyle(in: Circle())
+                                    // Sin borde gris: sobre el vidrio solo lleva la sombra suave.
+                                    .cardStyle(in: Circle(), border: .clear)
                                     .matchedGeometryEffect(id: "indicator", in: indicator)
                             }
                         }
