@@ -833,6 +833,16 @@
         }
       }
     },
+    "Arches": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arcos"
+          }
+        }
+      }
+    },
     "As their %@": {
       "localizations": {
         "es": {
@@ -1079,6 +1089,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Galletas en forma de hueso"
+          }
+        }
+      }
+    },
+    "Book": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reservar"
           }
         }
       }
@@ -1396,12 +1416,32 @@
         }
       }
     },
+    "Check-ups, vaccines & more": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Consultas, vacunas y más"
+          }
+        }
+      }
+    },
     "Child": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
             "value": "Hijo o hija"
+          }
+        }
+      }
+    },
+    "Choose a background for your Home cover.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elige un fondo para la portada de Inicio."
           }
         }
       }
@@ -1712,6 +1752,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Portada"
+          }
+        }
+      }
+    },
+    "Cover designs": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diseños de portada"
           }
         }
       }
@@ -2732,6 +2782,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Hola"
+          }
+        }
+      }
+    },
+    "Hi %@! I wanted to check in about %@. How have they been doing lately? Any changes in their appetite, energy, or behavior?": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¡Hola, %1$@! Quería saber cómo sigue %2$@. ¿Cómo ha estado últimamente? ¿Algún cambio en su apetito, energía o comportamiento?"
+          }
+        }
+      }
+    },
+    "Hi! I wanted to check in about %@. How have they been doing lately? Any changes in their appetite, energy, or behavior?": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¡Hola! Quería saber cómo sigue %@. ¿Cómo ha estado últimamente? ¿Algún cambio en su apetito, energía o comportamiento?"
           }
         }
       }
@@ -3759,6 +3829,16 @@
         }
       }
     },
+    "Online": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En línea"
+          }
+        }
+      }
+    },
     "Only very calm cats": {
       "localizations": {
         "es": {
@@ -3835,6 +3915,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Novedades de pedidos"
+          }
+        }
+      }
+    },
+    "Organic": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Orgánico"
           }
         }
       }
@@ -4679,6 +4769,16 @@
         }
       }
     },
+    "See all appointments": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ver todas las citas"
+          }
+        }
+      }
+    },
     "Select": {
       "localizations": {
         "es": {
@@ -4705,6 +4805,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Región seleccionada"
+          }
+        }
+      }
+    },
+    "Send": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enviar"
+          }
+        }
+      }
+    },
+    "Send photo": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enviar foto"
           }
         }
       }
@@ -4955,6 +5075,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Redes"
+          }
+        }
+      }
+    },
+    "Soft": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suave"
           }
         }
       }
@@ -5269,6 +5399,16 @@
         }
       }
     },
+    "Today": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hoy"
+          }
+        }
+      }
+    },
     "Total": {
       "localizations": {
         "es": {
@@ -5329,12 +5469,32 @@
         }
       }
     },
+    "Type a message": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escribe un mensaje"
+          }
+        }
+      }
+    },
     "Unspecified side": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
             "value": "Sin especificar lado"
+          }
+        }
+      }
+    },
+    "Upcoming appointments": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Próximas citas"
           }
         }
       }
@@ -5349,12 +5509,32 @@
         }
       }
     },
+    "Use default cover": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Usar portada predeterminada"
+          }
+        }
+      }
+    },
     "Use photo": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
             "value": "Usar foto"
+          }
+        }
+      }
+    },
+    "Use saved cover photo": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Usar foto guardada"
           }
         }
       }
@@ -5485,6 +5665,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Camina con correa"
+          }
+        }
+      }
+    },
+    "Waves": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ondas"
           }
         }
       }
@@ -5689,6 +5879,16 @@
         }
       }
     },
+    "Your photo": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tu foto"
+          }
+        }
+      }
+    },
     "Your vet can add the rest of their records after the first visit.": {
       "localizations": {
         "es": {
@@ -5705,6 +5905,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tu veterinario usa estos datos para contactarte sobre tus citas."
+          }
+        }
+      }
+    },
+    "appointments.seeAll": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "See all"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ver todas"
           }
         }
       }
@@ -5803,152 +6019,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "· %@ vendidos"
-          }
-        }
-      }
-    },
-    "Organic": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Orgánico"
-          }
-        }
-      }
-    },
-    "Waves": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ondas"
-          }
-        }
-      }
-    },
-    "Arches": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Arcos"
-          }
-        }
-      }
-    },
-    "Soft": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Suave"
-          }
-        }
-      }
-    },
-    "Your photo": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tu foto"
-          }
-        }
-      }
-    },
-    "Choose a background for your Home cover.": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Elige un fondo para la portada de Inicio."
-          }
-        }
-      }
-    },
-    "Cover designs": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Diseños de portada"
-          }
-        }
-      }
-    },
-    "Use saved cover photo": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Usar foto guardada"
-          }
-        }
-      }
-    },
-    "Use default cover": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Usar portada predeterminada"
-          }
-        }
-      }
-    },
-    "Upcoming appointments": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Próximas citas"
-          }
-        }
-      }
-    },
-    "See all appointments": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ver todas las citas"
-          }
-        }
-      }
-    },
-    "appointments.seeAll": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "See all"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ver todas"
-          }
-        }
-      }
-    },
-    "Check-ups, vaccines & more": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Consultas, vacunas y más"
-          }
-        }
-      }
-    },
-    "Book": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Reservar"
           }
         }
       }
