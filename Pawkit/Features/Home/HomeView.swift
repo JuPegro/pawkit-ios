@@ -81,8 +81,11 @@ struct HomeView: View {
             .font(.title3.weight(.semibold))
             Text("Everything your pets need")
                 .font(.subheadline)
-                .foregroundStyle(.secondary)
+                .opacity(0.9)
         }
+        // En blanco sobre el degradado verde, con una sombra suave para que se lea.
+        .foregroundStyle(.white)
+        .shadow(color: Theme.greenDark.opacity(0.35), radius: 6, y: 1)
     }
 
     // MARK: - Mascotas
