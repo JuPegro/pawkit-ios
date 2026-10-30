@@ -7,8 +7,8 @@ struct SlideToConfirm: View {
     let title: LocalizedStringKey
     let action: () -> Void
 
-    private static let height: CGFloat = 76
-    private static let inset: CGFloat = 6
+    private static let height: CGFloat = 62
+    private static let inset: CGFloat = 5
     private static var knob: CGFloat { height - inset * 2 }
 
     @State private var offset: CGFloat = 0
@@ -33,20 +33,20 @@ struct SlideToConfirm: View {
                     Image(systemName: "chevron.right")
                         .opacity(hint ? 0.35 : 1)
                 }
-                .font(.headline.weight(.bold))
+                .font(.subheadline.weight(.bold))
                 .foregroundStyle(.white)
                 .frame(maxWidth: .infinity)
                 .opacity(1 - progress * 1.5)
 
                 // Meta: la huellita de destino.
-                IconlyImage(.paw, style: .bold, size: 24)
+                IconlyImage(.paw, style: .bold, size: 20)
                     .foregroundStyle(.white)
                     .frame(width: Self.knob, height: Self.knob)
                     .background(.white.opacity(0.22 + progress * 0.3), in: Circle())
                     .frame(maxWidth: .infinity, alignment: .trailing)
                     .padding(.trailing, Self.inset)
 
-                IconlyImage(.paw, style: .bold, size: 24)
+                IconlyImage(.paw, style: .bold, size: 20)
                     .foregroundStyle(.black)
                     .frame(width: Self.knob, height: Self.knob)
                     .background(Theme.highlight, in: Circle())

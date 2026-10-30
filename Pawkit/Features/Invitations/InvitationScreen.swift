@@ -53,8 +53,8 @@ struct InvitationScreen: View {
             Spacer()
             HStack(spacing: 8) {
                 Text(verbatim: Self.petName)
-                    .font(.system(size: 24, weight: .semibold, design: .rounded))
-                IconlyImage(.paw, style: .bold, size: 20)
+                    .font(.system(size: 18, weight: .semibold, design: .rounded))
+                IconlyImage(.paw, style: .bold, size: 16)
             }
             .foregroundStyle(.white)
             Spacer()
@@ -69,7 +69,7 @@ struct InvitationScreen: View {
             .accessibilityLabel(Text("Not now"))
         }
         .padding(.horizontal, 18)
-        .frame(height: 72)
+        .frame(height: 60)
         .background(tint, in: RoundedRectangle(cornerRadius: 32, style: .continuous))
         .opacity(appeared ? 1 : 0)
         .offset(y: appeared ? 0 : -16)
@@ -111,21 +111,21 @@ struct InvitationScreen: View {
     private var content: some View {
         VStack(spacing: 14) {
             Text(verbatim: UserProfile.initials(from: invitation.fromName))
-                .font(.headline.weight(.bold))
+                .font(.subheadline.weight(.bold))
                 .foregroundStyle(.white)
-                .frame(width: 52, height: 52)
+                .frame(width: 40, height: 40)
                 .background(Theme.green.gradient, in: Circle())
                 .overlay(Circle().strokeBorder(.white, lineWidth: 2))
                 .scaleEffect(appeared ? 1 : 0.6)
                 .opacity(appeared ? 1 : 0)
 
-            VStack(spacing: 8) {
+            VStack(spacing: 6) {
                 Text(accepted ? "You're now co-owners" : "\(invitation.fromName) wants to share their pets with you")
-                    .font(.system(size: 30, weight: .semibold))
+                    .font(.system(size: 22, weight: .semibold))
                     .multilineTextAlignment(.center)
                     .contentTransition(.opacity)
                 Text(accepted ? "You can now help care for their pets." : "As their \(Text(invitation.relation.title))")
-                    .font(.subheadline)
+                    .font(.footnote)
                     .foregroundStyle(.white.opacity(0.85))
                     .contentTransition(.opacity)
             }
@@ -136,7 +136,7 @@ struct InvitationScreen: View {
             VStack(spacing: 4) {
                 SlideToConfirm(title: "Slide to accept", action: accept)
                 Button("Decline") { respond(.declined) }
-                    .font(.subheadline.weight(.semibold))
+                    .font(.footnote.weight(.semibold))
                     .foregroundStyle(.white.opacity(0.8))
                     .frame(minHeight: 40)
                     .opacity(accepted ? 0 : 1)
