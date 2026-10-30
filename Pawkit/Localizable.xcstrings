@@ -4059,6 +4059,16 @@
         }
       }
     },
+    "Rabbit, hamster, turtle…": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conejo, hámster, tortuga…"
+          }
+        }
+      }
+    },
     "Rabbits": {
       "localizations": {
         "es": {
@@ -4335,6 +4345,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Buscando…"
+          }
+        }
+      }
+    },
+    "Select": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elegir"
           }
         }
       }
@@ -5115,6 +5135,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Dónde vive %@ ahora"
+          }
+        }
+      }
+    },
+    "Which one": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Cuál?"
           }
         }
       }

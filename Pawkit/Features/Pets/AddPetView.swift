@@ -2,7 +2,7 @@ import PhotosUI
 import SwiftUI
 
 /// Página para agregar una mascota, como Información personal: foto arriba, tarjetas con
-/// etiquetas a la izquierda, chips para especie y sexo, y el botón de guardar fijo abajo. Se abre
+/// etiquetas a la izquierda, chips para especie y sexo, y el botón de guardar al final. Se abre
 /// por navegación.
 struct AddPetView: View {
     @Environment(PetStore.self) private var store
@@ -10,6 +10,7 @@ struct AddPetView: View {
 
     @State private var name = ""
     @State private var species: Species = .dog
+    @State private var otherSpecies = ""
     @State private var breed = ""
     @State private var sex: PetSex?
     @State private var birthDate = Calendar.current.date(byAdding: .year, value: -1, to: .now)!
@@ -22,7 +23,7 @@ struct AddPetView: View {
     @State private var editsBirthDate = false
     @FocusState private var focused: Field?
 
-    private enum Field { case name, breed, weight, microchip }
+    private enum Field { case name, otherSpecies, breed, weight, microchip }
 
     private static let labelWidth: CGFloat = 96
     /// Libras en EE. UU. y otros países con sistema imperial; kilos en el resto.
@@ -39,31 +40,34 @@ struct AddPetView: View {
                 SettingsCard {
                     textRow("Name", text: $name, field: .name, placeholder: "Pet's name")
                     SettingsDivider()
+                    selectRow("Species", value: Text(species.title)) {
+                        Picker(selection: $species.animation(.snappy)) {
+                            ForEach(Species.allCases) { option in
+                                Label { Text(option.title) } icon: { Image(systemName: option.symbol) }
+                                    .tag(option)
+                            }
+                        } label: { EmptyView() }
+                    }
+                    // Con "Otro", se escribe cuál.
+                    if species == .other {
+                        SettingsDivider()
+                        textRow("Which one", text: $otherSpecies, field: .otherSpecies,
+                                placeholder: "Rabbit, hamster, turtle…")
+                            .transition(.opacity.combined(with: .move(edge: .top)))
+                    }
+                    SettingsDivider()
                     textRow("Breed", text: $breed, field: .breed, placeholder: "Optional")
+                    SettingsDivider()
+                    selectRow("Sex", value: sex.map { Text($0.title) }) {
+                        Picker(selection: $sex) {
+                            Text("Not set").tag(PetSex?.none)
+                            ForEach(PetSex.allCases) { Text($0.title).tag(Optional($0)) }
+                        } label: { EmptyView() }
+                    }
                     SettingsDivider()
                     birthDateRow
                     SettingsDivider()
                     weightRow
-                }
-
-                section("Species") {
-                    FlowLayout(spacing: 8) {
-                        ForEach(Species.allCases) { option in
-                            InterestChip(title: option.title, symbol: option.symbol, isOn: species == option) {
-                                species = option
-                            }
-                        }
-                    }
-                }
-
-                section("Sex") {
-                    FlowLayout(spacing: 8) {
-                        ForEach(PetSex.allCases) { option in
-                            InterestChip(title: option.title, isOn: sex == option) {
-                                sex = sex == option ? nil : option
-                            }
-                        }
-                    }
                 }
 
                 VStack(alignment: .leading, spacing: 10) {
@@ -78,13 +82,14 @@ struct AddPetView: View {
                     }
                     SettingsNote("Your vet can add the rest of their records after the first visit.")
                 }
+
+                saveButton
+                    .padding(.top, 8)
             }
             .padding(16)
         }
         .background(Color(.systemGroupedBackground))
         .scrollDismissesKeyboard(.interactively)
-        .safeAreaInset(edge: .bottom, spacing: 0) { saveBar }
-        // Por fuera del botón de guardar: queda por encima de la barra de pestañas.
         .reservesTabBarSpace()
         .navigationTitle("New pet")
         .navigationBarTitleDisplayMode(.inline)
@@ -185,6 +190,34 @@ struct AddPetView: View {
     }
 
     /// Como en Información personal: al tocarla se abre la ruedita de fecha con Listo y Borrar.
+    /// Fila tipo Género del perfil: el valor junto a la etiqueta y un menú para elegir.
+    private func selectRow<Options: View>(_ title: LocalizedStringKey, value: Text?,
+                                          @ViewBuilder options: () -> Options) -> some View {
+        Menu {
+            options()
+        } label: {
+            HStack(spacing: 12) {
+                label(title)
+                Group {
+                    if let value {
+                        value.foregroundStyle(.primary)
+                    } else {
+                        Text("Select").foregroundStyle(.tertiary)
+                    }
+                }
+                .font(.subheadline)
+                Spacer()
+                Image(systemName: "chevron.up.chevron.down")
+                    .font(.caption.weight(.semibold))
+                    .foregroundStyle(.secondary)
+            }
+            .padding(.horizontal, 16)
+            .frame(minHeight: 50)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+    }
+
     private var birthDateRow: some View {
         Button {
             focused = nil
@@ -262,7 +295,8 @@ struct AddPetView: View {
 
     // MARK: - Guardar
 
-    private var saveBar: some View {
+    /// Al final del formulario, no flotando.
+    private var saveButton: some View {
         Button(action: save) {
             Text("Save pet")
                 .font(.headline)
@@ -273,16 +307,13 @@ struct AddPetView: View {
         }
         .buttonStyle(.plain)
         .disabled(trimmedName.isEmpty)
-        .padding(.horizontal, 16)
-        .padding(.top, 10)
-        .padding(.bottom, 6)
-        .background(Color(.systemGroupedBackground).opacity(0.95))
     }
 
     private func save() {
         let number = Double(weight.replacingOccurrences(of: ",", with: "."))
         let kilos = number.map { Self.usesPounds ? $0 * 0.453_592 : $0 }
         store.add(Pet(name: trimmedName, species: species,
+                      otherSpecies: species == .other ? otherSpecies.trimmingCharacters(in: .whitespaces) : "",
                       breed: breed.trimmingCharacters(in: .whitespaces),
                       birthDate: hasBirthDate ? birthDate : .now,
                       sex: sex, weightKg: kilos, isNeutered: isNeutered,

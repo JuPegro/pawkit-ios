@@ -41,6 +41,8 @@ struct Pet: Identifiable, Hashable, Codable {
     let id: UUID
     var name: String
     var species: Species
+    /// Lo que escribió el usuario cuando la especie es "Otro" (p. ej. "Hurón").
+    var otherSpecies = ""
     var breed: String
     var birthDate: Date
     var sex: PetSex?
@@ -51,12 +53,13 @@ struct Pet: Identifiable, Hashable, Codable {
     /// Foto ya reducida (JPEG), para la tarjeta y el avatar de la mascota.
     var photo: Data?
 
-    init(id: UUID = UUID(), name: String, species: Species, breed: String, birthDate: Date,
-         sex: PetSex? = nil, weightKg: Double? = nil, isNeutered: Bool = false, microchip: String = "",
+    init(id: UUID = UUID(), name: String, species: Species, otherSpecies: String = "", breed: String,
+         birthDate: Date, sex: PetSex? = nil, weightKg: Double? = nil, isNeutered: Bool = false, microchip: String = "",
          photo: Data? = nil) {
         self.id = id
         self.name = name
         self.species = species
+        self.otherSpecies = otherSpecies
         self.breed = breed
         self.birthDate = birthDate
         self.sex = sex
