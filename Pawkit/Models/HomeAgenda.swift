@@ -26,9 +26,12 @@ enum HomeAgenda {
         Calendar.current.date(byAdding: .day, value: days, to: .now) ?? .now
     }
 
+    /// Nombres de relleno si el usuario aún no tiene mascotas.
+    static let fallbackNames = ("Luna", "Michi")
+
     private static func names(_ pets: [Pet]) -> (String, String) {
-        let first = pets.first?.name ?? "Luna"
-        let second = pets.dropFirst().first?.name ?? pets.first?.name ?? "Michi"
+        let first = pets.first?.name ?? fallbackNames.0
+        let second = pets.dropFirst().first?.name ?? pets.first?.name ?? fallbackNames.1
         return (first, second)
     }
 
@@ -46,8 +49,8 @@ enum HomeAgenda {
         let (first, second) = names(pets)
         return [
             HealthReminder(title: "Rabies vaccine", petName: first, due: inDays(12), symbol: "syringe"),
-            HealthReminder(title: "Flea & tick treatment", petName: second, due: inDays(18), symbol: "ant"),
-            HealthReminder(title: "Deworming", petName: first, due: inDays(30), symbol: "pills"),
+            HealthReminder(title: "Flea & tick treatment", petName: second, due: inDays(18), symbol: "heart.text.square"),
+            HealthReminder(title: "Deworming", petName: first, due: inDays(30), symbol: "hand.raised"),
         ]
     }
 }

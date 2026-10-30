@@ -1,28 +1,38 @@
 import SwiftUI
 
-/// Inicio: tus mascotas en una franja verde, las próximas citas, reservar, accesos rápidos y los
-/// recordatorios de salud. Por ahora las citas y recordatorios son de ejemplo (`HomeAgenda`).
+/// Inicio, siguiendo el diseño de referencia con los colores de Pawkit: franja con formas
+/// orgánicas y las mascotas encima, próximas citas, reservar, accesos y recordatorios. Las citas
+/// y recordatorios son de ejemplo (`HomeAgenda`) hasta tener datos reales.
 struct HomeView: View {
     @Environment(PetStore.self) private var store
-    /// Ruta de navegación: el avatar empuja el Perfil y, desde él, sus páginas.
     @State private var path = NavigationPath()
+
+    /// Etiqueta de cada mascota: verde claro y menta, alternados.
+    private static let tagStyles: [(fill: Color, text: Color)] = [
+        (Theme.greenLight, Theme.greenDark),
+        (Color(red: 0.86, green: 0.95, blue: 0.93), Color(red: 0.05, green: 0.45, blue: 0.42)),
+    ]
 
     var body: some View {
         NavigationStack(path: $path) {
             ScrollView {
-                VStack(spacing: 18) {
-                    header
+                VStack(alignment: .leading, spacing: 0) {
                     petsBanner
+                        .padding(.bottom, 20)
                     visits
+                        .padding(.bottom, 24)
                     bookCard
+                        .padding(.bottom, 10)
                     quickActions
+                        .padding(.bottom, 32)
                     reminders
                 }
-                .padding(.horizontal, 16)
+                .padding(.horizontal, 20)
+                .padding(.top, 8)
                 .padding(.bottom, 16)
             }
             .scrollIndicators(.hidden)
-            .background { BrandBackdrop().ignoresSafeArea() }
+            .background(Color(.systemGroupedBackground))
             .reservesTabBarSpace()
             .toolbar(.hidden, for: .navigationBar)
             .tabBarRoot(pushed: !path.isEmpty)
@@ -30,250 +40,234 @@ struct HomeView: View {
         }
     }
 
-    // MARK: - Encabezado
-
-    private var header: some View {
-        HStack {
-            Button { path.append(SettingsPage.profile) } label: { UserAvatar(size: 38) }
-                .buttonStyle(.plain)
-            Spacer()
-            PawkitLogo(size: 30, dotColor: .white, showsMark: false,
-                       outline: AnyShapeStyle(LinearGradient(colors: [Theme.green, Theme.greenDark],
-                                                             startPoint: .top, endPoint: .bottom)))
-            Spacer()
-            IconlyImage(.notification, style: .bold, size: 20)
-                .foregroundStyle(.primary)
-                .frame(width: 38, height: 38)
-                .background(Color(.systemBackground))
-                .cardStyle(in: Circle(), border: .white, borderWidth: 1.5)
-                .accessibilityLabel(Text("Notifications"))
-        }
-        .padding(.top, 4)
+    private func tagStyle(for name: String) -> (fill: Color, text: Color) {
+        let index = store.pets.firstIndex { $0.name == name } ?? (name == HomeAgenda.fallbackNames.1 ? 1 : 0)
+        return Self.tagStyles[index % Self.tagStyles.count]
     }
 
     // MARK: - Mascotas
 
-    private static let bannerHeight: CGFloat = 96
-    private static let avatarSize: CGFloat = 76
+    private static let bannerHeight: CGFloat = 92
+    private static let avatarSize: CGFloat = 90
 
-    /// Franja verde con huellas y las mascotas encima, a medio salir de la franja.
+    /// Franja verde con formas orgánicas; las mascotas quedan a medio salir por abajo.
     private var petsBanner: some View {
         ZStack(alignment: .bottom) {
-            RoundedRectangle(cornerRadius: 28, style: .continuous)
-                .fill(LinearGradient(colors: [Theme.green, Theme.greenDark],
-                                     startPoint: .topLeading, endPoint: .bottomTrailing))
-                .overlay {
-                    // Huellas sueltas de fondo.
-                    ZStack {
-                        ForEach(Self.pawSpots.indices, id: \.self) { index in
-                            let spot = Self.pawSpots[index]
-                            IconlyImage(.paw, style: .bold, size: spot.size)
-                                .foregroundStyle(.white.opacity(0.12))
-                                .rotationEffect(.degrees(spot.angle))
-                                .offset(x: spot.x, y: spot.y)
-                        }
-                    }
-                }
-                .clipShape(RoundedRectangle(cornerRadius: 28, style: .continuous))
+            OrganicBanner()
                 .frame(height: Self.bannerHeight)
+                .clipShape(RoundedRectangle(cornerRadius: 30, style: .continuous))
                 .frame(maxHeight: .infinity, alignment: .top)
 
-            HStack(spacing: -10) {
-                ForEach(store.pets.prefix(4)) { pet in
+            HStack(spacing: 20) {
+                if store.pets.isEmpty {
+                    NavigationLink(value: SettingsPage.addPet) {
+                        Image(systemName: "plus")
+                            .font(.title2.weight(.semibold))
+                            .foregroundStyle(Theme.green)
+                            .frame(width: Self.avatarSize, height: Self.avatarSize)
+                            .background(Theme.greenLight, in: Circle())
+                            .overlay(Circle().strokeBorder(.white, lineWidth: 4))
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel(Text("Add pet"))
+                }
+                ForEach(Array(store.pets.prefix(3).enumerated()), id: \.element.id) { index, pet in
                     NavigationLink(value: SettingsPage.petDetail(pet.id)) {
                         PetAvatar(pet: pet, size: Self.avatarSize)
+                            .background(Self.tagStyles[index % 2].text, in: Circle())
                             .overlay(Circle().strokeBorder(.white, lineWidth: 4))
-                            .cardStyle(in: Circle(), border: .clear)
                     }
                     .buttonStyle(.plain)
                     .accessibilityLabel(Text(verbatim: pet.name))
                 }
-                NavigationLink(value: SettingsPage.addPet) {
-                    Image(systemName: "plus")
-                        .font(.title2.weight(.semibold))
-                        .foregroundStyle(Theme.green)
-                        .frame(width: Self.avatarSize, height: Self.avatarSize)
-                        .background(Theme.greenLight, in: Circle())
-                        .overlay(Circle().strokeBorder(.white, lineWidth: 4))
-                        .cardStyle(in: Circle(), border: .clear)
-                }
-                .buttonStyle(.plain)
-                .accessibilityLabel(Text("Add pet"))
             }
+            .frame(maxWidth: .infinity)
         }
-        .frame(height: Self.bannerHeight + Self.avatarSize / 2)
+        .frame(height: Self.bannerHeight + Self.avatarSize * 0.55)
     }
-
-    private struct PawSpot {
-        let x: CGFloat, y: CGFloat, size: CGFloat, angle: Double
-    }
-
-    private static let pawSpots = [
-        PawSpot(x: -140, y: -18, size: 34, angle: -20), PawSpot(x: -70, y: 22, size: 22, angle: 15),
-        PawSpot(x: 10, y: -26, size: 28, angle: 30), PawSpot(x: 90, y: 16, size: 36, angle: -10),
-        PawSpot(x: 150, y: -22, size: 24, angle: 25),
-    ]
 
     // MARK: - Citas
 
     private var visits: some View {
         let items = HomeAgenda.visits(for: store.pets)
-        return VStack(spacing: 0) {
-            ForEach(items.indices, id: \.self) { index in
-                let visit = items[index]
-                if index > 0 { SettingsDivider() }
-                HStack(spacing: 12) {
-                    Image(systemName: visit.symbol)
-                        .font(.system(size: 18, weight: .semibold))
-                        .foregroundStyle(Theme.green)
-                        .frame(width: 44, height: 44)
-                        .background(Theme.greenLight, in: Circle())
-                    VStack(alignment: .leading, spacing: 2) {
+        return VStack(spacing: 22) {
+            ForEach(items) { visit in
+                HStack(spacing: 16) {
+                    visitImage(visit)
+                    VStack(alignment: .leading, spacing: 4) {
                         Text(visit.title)
-                            .font(.subheadline.weight(.semibold))
+                            .font(.body.weight(.semibold))
+                            .lineLimit(1)
                         Text(verbatim: visit.vet)
-                            .font(.footnote)
+                            .font(.subheadline)
                             .foregroundStyle(.secondary)
                     }
                     Spacer(minLength: 8)
-                    VStack(alignment: .trailing, spacing: 4) {
+                    VStack(alignment: .trailing, spacing: 8) {
                         Text(visit.date, format: .dateTime.month(.abbreviated).day())
-                            .font(.footnote)
+                            .font(.subheadline)
                             .foregroundStyle(.secondary)
-                        petTag(visit.petName)
+                        let style = tagStyle(for: visit.petName)
+                        Text(verbatim: visit.petName)
+                            .font(.subheadline.weight(.semibold))
+                            .foregroundStyle(style.text)
+                            .padding(.horizontal, 14)
+                            .padding(.vertical, 5)
+                            .background(style.fill, in: Capsule())
                     }
                 }
-                .padding(.horizontal, 14)
-                .padding(.vertical, 12)
             }
         }
-        .background(Color(.systemBackground))
-        .cardStyle(cornerRadius: 20)
     }
 
-    private func petTag(_ name: String) -> some View {
-        Text(verbatim: name)
-            .font(.caption.weight(.semibold))
-            .foregroundStyle(Theme.greenDark)
-            .padding(.horizontal, 10)
-            .padding(.vertical, 4)
-            .background(Theme.greenLight, in: Capsule())
+    /// La foto de la mascota de la cita; sin foto, el ícono del tipo de visita.
+    @ViewBuilder private func visitImage(_ visit: UpcomingVisit) -> some View {
+        if let pet = store.pets.first(where: { $0.name == visit.petName }), pet.photo != nil {
+            PetAvatar(pet: pet, size: 64)
+                .overlay(Circle().strokeBorder(.white, lineWidth: 2))
+                .cardStyle(in: Circle(), border: .clear)
+        } else {
+            Image(systemName: visit.symbol)
+                .font(.system(size: 22, weight: .medium))
+                .foregroundStyle(Theme.green)
+                .frame(width: 64, height: 64)
+                .background(Theme.greenLight, in: Circle())
+        }
     }
 
     // MARK: - Reservar y accesos
 
     private var bookCard: some View {
         Button {} label: {
-            HStack {
-                VStack(alignment: .leading, spacing: 4) {
-                    Text("Book an appointment")
-                        .font(.headline)
-                    Text("Schedule a new visit for your pet.")
-                        .font(.footnote)
-                        .opacity(0.85)
-                }
-                Spacer(minLength: 8)
-                IconlyImage(.calendar, style: .bold, size: 22)
-                    .frame(width: 46, height: 46)
-                    .background(.white.opacity(0.2), in: Circle())
+            VStack(alignment: .leading, spacing: 4) {
+                Text("Book an appointment")
+                    .font(.title3.weight(.semibold))
+                Text("Schedule a new visit for your pet.")
+                    .font(.subheadline)
+                    .opacity(0.8)
             }
+            // Deja libre la esquina del perro y el gato.
+            .padding(.trailing, 96)
             .foregroundStyle(.white)
-            .padding(16)
-            .background {
-                LinearGradient(colors: [Theme.green, Theme.greenDark], startPoint: .leading, endPoint: .trailing)
-                    .overlay(alignment: .bottomTrailing) {
-                        IconlyImage(.paw, style: .bold, size: 54)
-                            .foregroundStyle(.white.opacity(0.1))
-                            .rotationEffect(.degrees(-18))
-                            .offset(x: -64, y: 8)
-                    }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(.horizontal, 18)
+            .frame(height: 92)
+            .background(alignment: .bottomTrailing) {
+                // Perro y gato asomándose a la derecha, como en la ilustración de referencia.
+                HStack(alignment: .bottom, spacing: -4) {
+                    Image(systemName: "cat.fill")
+                        .font(.system(size: 32))
+                        .foregroundStyle(Theme.greenLight.opacity(0.9))
+                    Image(systemName: "dog.fill")
+                        .font(.system(size: 54))
+                        .foregroundStyle(.white.opacity(0.9))
+                }
+                .offset(x: -8, y: 6)
             }
-            .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
-            .cardStyle(cornerRadius: 20)
+            .background(LinearGradient(colors: [Theme.green, Theme.greenDark], startPoint: .leading, endPoint: .trailing))
+            .clipShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
+            .cardStyle(cornerRadius: 22)
         }
         .buttonStyle(.plain)
     }
 
     private var quickActions: some View {
-        HStack(spacing: 12) {
+        HStack(spacing: 10) {
             NavigationLink(value: store.pets.isEmpty ? SettingsPage.addPet : SettingsPage.myPets) {
-                quickTile("Health records", symbol: "cross.case")
+                quickTile("Health records", symbol: "flask")
             }
             .buttonStyle(.plain)
-            Button {} label: { quickTile("Message a vet", icon: .chat) }
+            Button {} label: { quickTile("Message a vet", symbol: "calendar.badge.clock") }
                 .buttonStyle(.plain)
         }
     }
 
-    private func quickTile(_ title: LocalizedStringKey, symbol: String? = nil, icon: Iconly? = nil) -> some View {
-        VStack(alignment: .leading, spacing: 16) {
-            Group {
-                if let icon {
-                    IconlyImage(icon, size: 24)
-                } else if let symbol {
-                    Image(systemName: symbol).font(.system(size: 20))
-                }
-            }
-            .foregroundStyle(Theme.green)
+    private func quickTile(_ title: LocalizedStringKey, symbol: String) -> some View {
+        VStack(alignment: .leading, spacing: 0) {
+            Image(systemName: symbol)
+                .font(.system(size: 22, weight: .regular))
+                .foregroundStyle(.primary)
+            Spacer(minLength: 16)
             Text(title)
-                .font(.subheadline.weight(.semibold))
+                .font(.body.weight(.semibold))
                 .foregroundStyle(.primary)
         }
+        .padding(18)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(16)
+        .frame(height: 116)
         .background(Color(.systemBackground))
-        .cardStyle(cornerRadius: 20)
-        .contentShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
+        .cardStyle(cornerRadius: 22)
+        .contentShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
     }
 
     // MARK: - Recordatorios
 
     private var reminders: some View {
-        let items = HomeAgenda.reminders(for: store.pets)
-        return VStack(alignment: .leading, spacing: 10) {
+        VStack(alignment: .leading, spacing: 22) {
             HStack {
                 Text("Reminders")
-                    .font(.headline)
+                    .font(.title3.weight(.semibold))
                 Spacer()
                 Button {} label: {
-                    HStack(spacing: 4) {
+                    HStack(spacing: 6) {
                         Text("See all")
-                        Image(systemName: "chevron.right").font(.caption.weight(.bold))
+                        Image(systemName: "chevron.right").font(.subheadline.weight(.semibold))
                     }
                     .font(.subheadline.weight(.medium))
                     .foregroundStyle(.primary)
                 }
                 .buttonStyle(.plain)
             }
-            .padding(.top, 6)
-            VStack(spacing: 0) {
-                ForEach(items.indices, id: \.self) { index in
-                    let reminder = items[index]
-                    if index > 0 { SettingsDivider() }
-                    HStack(spacing: 12) {
-                        Image(systemName: reminder.symbol)
-                            .font(.system(size: 16, weight: .semibold))
-                            .foregroundStyle(.primary)
-                            .frame(width: 44, height: 44)
-                            .background(Color(.secondarySystemFill), in: Circle())
-                        VStack(alignment: .leading, spacing: 2) {
-                            Text(reminder.title)
-                                .font(.subheadline.weight(.semibold))
-                            Text("\(Text(verbatim: reminder.petName)) · Due \(Text(reminder.due, format: .dateTime.month(.abbreviated).day()))")
-                                .font(.footnote)
-                                .foregroundStyle(.secondary)
-                        }
-                        Spacer()
-                        Image(systemName: "chevron.right")
-                            .font(.caption.weight(.bold))
+            ForEach(HomeAgenda.reminders(for: store.pets)) { reminder in
+                HStack(spacing: 16) {
+                    Image(systemName: reminder.symbol)
+                        .font(.system(size: 20, weight: .regular))
+                        .foregroundStyle(.primary)
+                        .frame(width: 64, height: 64)
+                        .background(Color.black.opacity(0.05), in: Circle())
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text(reminder.title)
+                            .font(.body.weight(.semibold))
+                        Text("\(Text(verbatim: reminder.petName)) · Due \(Text(reminder.due, format: .dateTime.month(.abbreviated).day()))")
+                            .font(.subheadline)
+                            .foregroundStyle(.secondary)
                     }
-                    .padding(.horizontal, 14)
-                    .padding(.vertical, 12)
+                    Spacer()
+                    Image(systemName: "chevron.right")
+                        .font(.subheadline.weight(.semibold))
                 }
             }
-            .background(Color(.systemBackground))
-            .cardStyle(cornerRadius: 20)
         }
+    }
+}
+
+/// Franja con manchas orgánicas en dos verdes, como la de la referencia.
+private struct OrganicBanner: View {
+    var body: some View {
+        GeometryReader { proxy in
+            let w = proxy.size.width, h = proxy.size.height
+            ZStack {
+                Theme.greenDark
+                Group {
+                    blob(width: 0.36 * w, height: 0.9 * h, x: 0.08 * w, y: 0.25 * h, angle: -24)
+                    blob(width: 0.22 * w, height: 1.1 * h, x: 0.36 * w, y: 0.7 * h, angle: 35)
+                    blob(width: 0.3 * w, height: 0.7 * h, x: 0.6 * w, y: 0.1 * h, angle: 12)
+                    blob(width: 0.26 * w, height: 1.0 * h, x: 0.9 * w, y: 0.75 * h, angle: -30)
+                    blob(width: 0.14 * w, height: 0.5 * h, x: 0.75 * w, y: 0.55 * h, angle: 60)
+                }
+                // Más claras que el fondo, como las manchas amarillas sobre naranja de la referencia.
+                .foregroundStyle(Color(red: 0.36, green: 0.78, blue: 0.52))
+            }
+        }
+        .allowsHitTesting(false)
+        .accessibilityHidden(true)
+    }
+
+    private func blob(width: CGFloat, height: CGFloat, x: CGFloat, y: CGFloat, angle: Double) -> some View {
+        Capsule()
+            .frame(width: width, height: height)
+            .rotationEffect(.degrees(angle))
+            .position(x: x, y: y)
     }
 }
 
