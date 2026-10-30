@@ -284,7 +284,7 @@ extension AdoptionProfile {
         birthDate: date(2025, 9, 10),
         arrivedOn: date(2026, 9, 2),
         photos: ["bunnies-bed", "bunnies-canela", "bunnies-nube", "bunnies-kid", "bunnies-family"],
-        playVideo: nil,
+        playVideo: "bunnies-cuddle",
         playCaption: MediaCaption(title: "Always together", detail: "Canela leads, Nube follows"),
         lastPhotoCaption: MediaCaption(title: "Family time", detail: "Calm and curious around kids"),
         lastCheckup: date(2026, 10, 8),

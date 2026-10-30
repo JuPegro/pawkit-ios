@@ -37,13 +37,17 @@ struct LoopingVideoView: View {
     var fills = true
 
     var body: some View {
+        // La portada se dibuja sobre un Color.clear para que nunca imponga su propio tamaño
+        // (un video horizontal en un marco alto, o vertical en uno ancho, desbordaría el marco).
         ZStack {
-            if let poster = UIImage(named: "\(resource)-poster.jpg") {
-                Image(uiImage: poster)
-                    .resizable()
-                    .aspectRatio(contentMode: fills ? .fill : .fit)
-            } else {
-                Color.black
+            Color.clear.overlay {
+                if let poster = UIImage(named: "\(resource)-poster.jpg") {
+                    Image(uiImage: poster)
+                        .resizable()
+                        .aspectRatio(contentMode: fills ? .fill : .fit)
+                } else {
+                    Color.black
+                }
             }
 
             if let player = LoopingVideoCache.shared.player(for: resource) {

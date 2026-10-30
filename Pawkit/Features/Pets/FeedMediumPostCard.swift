@@ -7,6 +7,10 @@ struct FeedMediumPostCard: View {
     var onOpen: () -> Void = {}
 
     @State private var isSaved = false
+    @State private var isOnScreen = false
+
+    @Environment(\.isTabActive) private var isTabActive
+    @Environment(\.scenePhase) private var scenePhase
 
     /// Alto (en puntos, desde abajo) que se desenfoca.
     private static let blurHeight: CGFloat = 110
@@ -31,16 +35,19 @@ struct FeedMediumPostCard: View {
                 .onTapGesture(perform: onOpen)
         }
         .cardStyle(cornerRadius: 28)
+        .tracksOnScreen($isOnScreen)
         .accessibilityElement(children: .contain)
         .accessibilityAddTraits(.isButton)
     }
 
+    /// Portada: el video de la publicación (si hay) se reproduce con la tarjeta a la vista;
+    /// si no, la primera foto del perfil.
     @ViewBuilder
     private var cover: some View {
-        if let photo = post.pet?.profile?.photos.first {
+        if let video = post.slides.compactMap(\.video).first {
+            LoopingVideoView(resource: video, isPlaying: isOnScreen && isTabActive && scenePhase == .active)
+        } else if let photo = post.pet?.profile?.photos.first {
             Color.clear.overlay { Image(photo).resizable().scaledToFill() }.clipped()
-        } else if let video = post.slides.compactMap(\.video).first {
-            LoopingVideoView(resource: video, isPlaying: false)
         } else {
             LinearGradient(colors: post.slides.first?.colors ?? [Theme.green],
                            startPoint: .topLeading, endPoint: .bottomTrailing)

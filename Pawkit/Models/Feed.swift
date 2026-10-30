@@ -193,7 +193,7 @@ enum FeedCatalog {
             pet: FeedPet(name: "Canela & Nube", breed: "Bonded rabbit pair", ageInYears: 1, sex: .female, size: .small,
                          location: "Santo Domingo", profile: .bunnies),
             date: ago(hours: 48),
-            slides: [FeedSlide(symbol: "hare.fill", colors: [.brown, .gray])],
+            slides: [FeedSlide(symbol: "hare.fill", colors: [.brown, .gray], video: "bunnies-bed-play")],
             caption: "Canela and Nube are inseparable 🐰 They're adopted together and love quiet, cozy homes."
         )),
     ]
