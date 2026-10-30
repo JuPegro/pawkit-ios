@@ -45,6 +45,13 @@ struct HomeView: View {
                     }
                 }
                 .padding(.bottom, 16)
+                // Fondo de círculos verdes desenfocados que se va con el scroll.
+                .background(alignment: .top) {
+                    HomeBackground()
+                        .frame(height: 560)
+                        .padding(.top, -200)
+                        .allowsHitTesting(false)
+                }
             }
             .background(Color(.systemGroupedBackground))
             .reservesTabBarSpace()
@@ -168,6 +175,45 @@ struct HomeView: View {
             ForEach(services) { ServiceRow(service: $0) }
         }
         .padding(.horizontal, 16)
+    }
+}
+
+/// Círculos verdes grandes y desenfocados (como el fondo del login) que se funden hacia abajo
+/// con el fondo de la pantalla.
+private struct HomeBackground: View {
+    private struct Blob {
+        let color: Color
+        let size: CGFloat
+        let x: CGFloat
+        let y: CGFloat
+    }
+
+    private static let blobs: [Blob] = [
+        Blob(color: Color(red: 0.62, green: 0.86, blue: 0.80), size: 300, x: -0.15, y: 0.25),
+        Blob(color: Color(red: 0.86, green: 0.95, blue: 0.68), size: 260, x: 0.55, y: 0.18),
+        Blob(color: Color(red: 0.55, green: 0.82, blue: 0.62), size: 280, x: 1.05, y: 0.4),
+        Blob(color: Color(red: 0.72, green: 0.90, blue: 0.86), size: 240, x: 0.25, y: 0.55),
+    ]
+
+    var body: some View {
+        GeometryReader { proxy in
+            ZStack {
+                ForEach(Self.blobs.indices, id: \.self) { index in
+                    let blob = Self.blobs[index]
+                    Circle()
+                        .fill(blob.color)
+                        .frame(width: blob.size, height: blob.size)
+                        .position(x: proxy.size.width * blob.x, y: proxy.size.height * blob.y)
+                }
+            }
+            .blur(radius: 60)
+            .opacity(0.9)
+            .mask(LinearGradient(stops: [
+                .init(color: .black, location: 0),
+                .init(color: .black, location: 0.5),
+                .init(color: .clear, location: 1),
+            ], startPoint: .top, endPoint: .bottom))
+        }
     }
 }
 
