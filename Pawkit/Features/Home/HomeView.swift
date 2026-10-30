@@ -5,6 +5,7 @@ import SwiftUI
 struct HomeView: View {
     @State private var searchText = ""
     @State private var category: ServiceCategory?
+    @State private var openedProduct: Product?
 
     private var services: [HomeService] {
         guard let category else { return HomeCatalog.services }
@@ -20,12 +21,15 @@ struct HomeView: View {
                     categoryChips
                     PromoCard()
                     recommended
+                    HomeShopSection { openedProduct = $0 }
+                        .padding(.top, 6)
                 }
                 .padding(.bottom, 16)
             }
             .background(Color(.systemGroupedBackground))
             .reservesTabBarSpace()
             .toolbar(.hidden, for: .navigationBar)
+            .navigationDestination(item: $openedProduct) { ProductDetailView(product: $0) }
         }
     }
 

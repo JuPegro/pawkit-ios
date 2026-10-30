@@ -77,6 +77,46 @@
         }
       }
     },
+    "%lld items": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld item"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld items"
+                }
+              }
+            }
+          }
+        },
+        "es": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld producto"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld productos"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "%lld months": {
       "localizations": {
         "en": {
@@ -197,12 +237,42 @@
         }
       }
     },
+    "1.5 m leash with a padded handle for comfortable walks.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Correa de 1.5 m con mango acolchado para paseos cómodos."
+          }
+        }
+      }
+    },
     "A large cage and daily time out of it": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
             "value": "Una jaula grande y tiempo diario fuera de ella"
+          }
+        }
+      }
+    },
+    "A natural blend of millet and seeds for parrots and parakeets.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mezcla natural de mijo y semillas para loros y pericos."
+          }
+        }
+      }
+    },
+    "A soft, hand-made crochet toy for gentle players.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un juguete suave de crochet hecho a mano para juegos tranquilos."
           }
         }
       }
@@ -217,12 +287,32 @@
         }
       }
     },
+    "About this product": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sobre este producto"
+          }
+        }
+      }
+    },
     "Access to an avian vet": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
             "value": "Acceso a un veterinario de aves"
+          }
+        }
+      }
+    },
+    "Accessories": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Accesorios"
           }
         }
       }
@@ -247,12 +337,42 @@
         }
       }
     },
+    "Add to cart": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Agregar al carrito"
+          }
+        }
+      }
+    },
+    "Add to cart · %@": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Agregar al carrito · %@"
+          }
+        }
+      }
+    },
     "Add your first pet to keep their records in one place.": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
             "value": "Agrega tu primera mascota para tener su historial en un solo lugar."
+          }
+        }
+      }
+    },
+    "Adjustable nylon collar": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Collar de nailon ajustable"
           }
         }
       }
@@ -287,6 +407,16 @@
         }
       }
     },
+    "Adult dog kibble 15 kg": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Croquetas para perro adulto 15 kg"
+          }
+        }
+      }
+    },
     "Affection": {
       "localizations": {
         "es": {
@@ -317,12 +447,32 @@
         }
       }
     },
+    "All": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Todos"
+          }
+        }
+      }
+    },
     "All clear · %@": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
             "value": "Todo en orden · %@"
+          }
+        }
+      }
+    },
+    "All products": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Todos los productos"
           }
         }
       }
@@ -437,6 +587,16 @@
         }
       }
     },
+    "Best sellers": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Más vendidos"
+          }
+        }
+      }
+    },
     "Best with calm, older kids": {
       "localizations": {
         "es": {
@@ -453,6 +613,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ave"
+          }
+        }
+      }
+    },
+    "Birds": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aves"
           }
         }
       }
@@ -493,6 +663,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Pareja de conejos unidos"
+          }
+        }
+      }
+    },
+    "Bone-shaped biscuits": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Galletas en forma de hueso"
           }
         }
       }
@@ -837,6 +1017,16 @@
         }
       }
     },
+    "Complete nutrition with real chicken and rice for adult dogs of all sizes.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nutrición completa con pollo y arroz para perros adultos de todos los tamaños."
+          }
+        }
+      }
+    },
     "Conditions on file": {
       "localizations": {
         "es": {
@@ -877,12 +1067,42 @@
         }
       }
     },
+    "Cozy cat bed": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cama acogedora para gato"
+          }
+        }
+      }
+    },
     "Crate-trained": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
             "value": "Acostumbrado a la jaula"
+          }
+        }
+      }
+    },
+    "Crochet kitty set": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Set de gatitos de crochet"
+          }
+        }
+      }
+    },
+    "Crunchy oven-baked treats that help keep teeth clean.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Premios crujientes horneados que ayudan a mantener los dientes limpios."
           }
         }
       }
@@ -1227,12 +1447,32 @@
         }
       }
     },
+    "Food": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comida"
+          }
+        }
+      }
+    },
     "For You": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
             "value": "Para ti"
+          }
+        }
+      }
+    },
+    "Free shipping": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Envío gratis"
           }
         }
       }
@@ -1263,6 +1503,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Dulce y paciente"
+          }
+        }
+      }
+    },
+    "Gentle oat formula for sensitive skin and a shiny coat.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fórmula suave de avena para piel sensible y pelaje brillante."
           }
         }
       }
@@ -1337,6 +1587,16 @@
         }
       }
     },
+    "Gourmet wet food, 12 pack": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comida húmeda gourmet, 12 unidades"
+          }
+        }
+      }
+    },
     "Green and yellow": {
       "localizations": {
         "es": {
@@ -1373,6 +1633,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Se deja cargar"
+          }
+        }
+      }
+    },
+    "Hand-knit plush buddy": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Peluche tejido a mano"
           }
         }
       }
@@ -1433,6 +1703,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Gusano del corazón"
+          }
+        }
+      }
+    },
+    "Heavy-duty rope toy": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cuerda resistente"
           }
         }
       }
@@ -1647,6 +1927,16 @@
         }
       }
     },
+    "Lightweight collar with a quick-release buckle and ID ring.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Collar liviano con broche rápido y argolla para placa."
+          }
+        }
+      }
+    },
     "Litter-trained": {
       "localizations": {
         "es": {
@@ -1807,6 +2097,16 @@
         }
       }
     },
+    "Memory-foam bed with raised edges and a washable cover.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cama de espuma viscoelástica con bordes elevados y funda lavable."
+          }
+        }
+      }
+    },
     "Menu": {
       "localizations": {
         "es": {
@@ -1853,6 +2153,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sarro leve"
+          }
+        }
+      }
+    },
+    "Millet seed mix 2 kg": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mezcla de mijo y semillas 2 kg"
           }
         }
       }
@@ -1943,6 +2253,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nombre"
+          }
+        }
+      }
+    },
+    "Natural oat shampoo": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Champú natural de avena"
+          }
+        }
+      }
+    },
+    "Natural wood toy that rolls and rattles to spark the hunting instinct.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Juguete de madera natural que rueda y suena para despertar el instinto cazador."
           }
         }
       }
@@ -2117,6 +2447,16 @@
         }
       }
     },
+    "On orders over $35": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En pedidos de más de $35"
+          }
+        }
+      }
+    },
     "On your first vet visit": {
       "localizations": {
         "es": {
@@ -2177,6 +2517,16 @@
         }
       }
     },
+    "Orthopedic dog bed": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cama ortopédica para perro"
+          }
+        }
+      }
+    },
     "Other": {
       "localizations": {
         "es": {
@@ -2203,6 +2553,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Resumen"
+          }
+        }
+      }
+    },
+    "Padded walking leash": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Correa acolchada"
           }
         }
       }
@@ -2303,6 +2663,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Hora de jugar"
+          }
+        }
+      }
+    },
+    "Plush, round bed that keeps cats warm and relaxed.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cama redonda y mullida que mantiene a los gatos calentitos y relajados."
           }
         }
       }
@@ -2527,6 +2897,26 @@
         }
       }
     },
+    "Shop for your pet": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Compra para tu mascota"
+          }
+        }
+      }
+    },
+    "Shop now": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comprar"
+          }
+        }
+      }
+    },
     "Short, smooth coat": {
       "localizations": {
         "es": {
@@ -2563,6 +2953,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sentado · quieto · pata"
+          }
+        }
+      }
+    },
+    "Six hand-knit mice and kitties stuffed with catnip.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seis ratoncitos y gatitos tejidos a mano rellenos de hierba gatera."
           }
         }
       }
@@ -2717,12 +3117,32 @@
         }
       }
     },
+    "Tender salmon and tuna pâté with no artificial colors.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paté suave de salmón y atún sin colorantes artificiales."
+          }
+        }
+      }
+    },
     "The fee includes": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
             "value": "La cuota incluye"
+          }
+        }
+      }
+    },
+    "Thick cotton rope for tug of war and safe chewing.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cuerda gruesa de algodón para jalar y morder con seguridad."
           }
         }
       }
@@ -2743,6 +3163,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Total"
+          }
+        }
+      }
+    },
+    "Toys": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Juguetes"
           }
         }
       }
@@ -2927,6 +3357,26 @@
         }
       }
     },
+    "Wooden cat wand": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Juguete de madera para gatos"
+          }
+        }
+      }
+    },
+    "You may also like": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "También te puede gustar"
+          }
+        }
+      }
+    },
     "You'll need": {
       "localizations": {
         "es": {
@@ -2983,6 +3433,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "más"
+          }
+        }
+      }
+    },
+    "· %@ sold": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "· %@ vendidos"
           }
         }
       }
