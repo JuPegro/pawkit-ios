@@ -29,7 +29,7 @@ enum AccountSession {
     static let accountKeys = [
         UserProfile.nameKey, UserProfile.firstNameKey, UserProfile.lastNameKey, UserProfile.phoneKey,
         UserProfile.genderKey, UserProfile.birthdayKey, UserProfile.photoKey,
-        AdoptionInterests.key, CoOwnerList.key, "homeCoverPhoto",
+        AdoptionInterests.key, CoOwnerList.key, "homeCoverPhoto", "homeCoverDesign",
         "notificationsEnabled", "notifyAppointments", "notifyVaccines", "notifyAdoptions",
         "notifyOrders", "notifyOffers",
     ]

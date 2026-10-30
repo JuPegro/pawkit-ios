@@ -5806,6 +5806,106 @@
           }
         }
       }
+    },
+    "Original pattern": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Patrón original"
+          }
+        }
+      }
+    },
+    "Organic": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Orgánico"
+          }
+        }
+      }
+    },
+    "Waves": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ondas"
+          }
+        }
+      }
+    },
+    "Arches": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arcos"
+          }
+        }
+      }
+    },
+    "Soft": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suave"
+          }
+        }
+      }
+    },
+    "Your photo": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tu foto"
+          }
+        }
+      }
+    },
+    "Choose a background for your Home cover.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elige un fondo para la portada de Inicio."
+          }
+        }
+      }
+    },
+    "Cover designs": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diseños de portada"
+          }
+        }
+      }
+    },
+    "Use original pattern": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Usar patrón original"
+          }
+        }
+      }
+    },
+    "Use saved cover photo": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Usar foto guardada"
+          }
+        }
+      }
     }
   },
   "version": "1.0"

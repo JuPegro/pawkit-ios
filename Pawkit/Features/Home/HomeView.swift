@@ -12,8 +12,18 @@ struct HomeView: View {
     private static let headerFadeHeight: CGFloat = 14
     /// Foto de portada del Inicio (de cada cuenta); sin foto, el patrón verde.
     @AppStorage("homeCoverPhoto") private var coverPhoto: Data?
+    @AppStorage(HomeCoverOption.storageKey) private var coverDesign = ""
     @State private var picksCover = false
+    #if DEBUG
+    @State private var showsCoverDesigns = ProcessInfo.processInfo.arguments.contains("--preview-home-covers")
+    #else
+    @State private var showsCoverDesigns = false
+    #endif
     @State private var coverItem: PhotosPickerItem?
+
+    private var selectedCover: HomeCoverOption {
+        HomeCoverOption.resolve(savedValue: coverDesign, hasPhoto: coverPhoto != nil)
+    }
 
     /// Etiqueta de cada mascota: verde claro y menta, alternados.
     private static let tagStyles: [(fill: Color, text: Color)] = [
@@ -167,6 +177,9 @@ struct HomeView: View {
         }
         .photosPicker(isPresented: $picksCover, selection: $coverItem, matching: .images)
         .onChange(of: coverItem) { loadCover() }
+        .sheet(isPresented: $showsCoverDesigns) {
+            HomeCoverPicker(selected: selectedCover, onSelect: selectCover)
+        }
     }
 
     private func name(_ text: Text) -> some View {
@@ -178,7 +191,9 @@ struct HomeView: View {
     }
 
     @ViewBuilder private var cover: some View {
-        if let coverPhoto, let image = UIImage(data: coverPhoto) {
+        if let asset = selectedCover.assetName {
+            Color.clear.overlay { Image(decorative: asset).resizable().scaledToFill().allowsHitTesting(false) }
+        } else if selectedCover == .photo, let coverPhoto, let image = UIImage(data: coverPhoto) {
             Color.clear.overlay { Image(uiImage: image).resizable().scaledToFill().allowsHitTesting(false) }
         } else {
             OrganicBanner()
@@ -188,10 +203,20 @@ struct HomeView: View {
     /// Cámara en vidrio para cambiar la portada; con foto, también se puede volver al patrón.
     private var coverButton: some View {
         Menu {
+            Button("Cover designs", systemImage: "paintpalette") { showsCoverDesigns = true }
             Button("Choose cover photo", systemImage: "photo.on.rectangle") { picksCover = true }
-            if coverPhoto != nil {
+            if selectedCover != .original {
+                Button("Use original pattern", systemImage: "arrow.counterclockwise") { selectCover(.original) }
+            }
+            if coverPhoto != nil && selectedCover != .photo {
+                Button("Use saved cover photo", systemImage: "photo") { selectCover(.photo) }
+            }
+            if coverPhoto != nil && selectedCover == .photo {
                 Button("Remove cover photo", systemImage: "trash", role: .destructive) {
-                    withAnimation(.snappy) { coverPhoto = nil }
+                    withAnimation(.snappy) {
+                        coverPhoto = nil
+                        coverDesign = HomeCoverOption.original.rawValue
+                    }
                 }
             }
         } label: {
@@ -209,10 +234,20 @@ struct HomeView: View {
         guard let coverItem else { return }
         Task {
             guard let data = try? await coverItem.loadTransferable(type: Data.self),
-                  let jpeg = UIImage(data: data)?.downscaledJPEG(maxSide: 900) else { return }
-            withAnimation(.snappy) { coverPhoto = jpeg }
+                  let jpeg = UIImage(data: data)?.downscaledJPEG(maxSide: 900),
+                  self.coverItem == coverItem else { return }
+            withAnimation(.snappy) {
+                coverPhoto = jpeg
+                coverDesign = HomeCoverOption.photo.rawValue
+            }
             self.coverItem = nil
         }
+    }
+
+    private func selectCover(_ option: HomeCoverOption) {
+        // Invalidate an older photo import without deleting the user's saved photo.
+        coverItem = nil
+        withAnimation(.snappy) { coverDesign = option.rawValue }
     }
 
     // MARK: - Citas
