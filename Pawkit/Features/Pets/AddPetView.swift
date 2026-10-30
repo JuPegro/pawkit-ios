@@ -23,6 +23,7 @@ struct AddPetView: View {
                 TextField("Breed", text: $breed)
                 DatePicker("Birth date", selection: $birthDate, in: ...Date.now, displayedComponents: .date)
             }
+            .scrollIndicators(.hidden)
             .navigationTitle("New pet")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {

@@ -26,6 +26,8 @@ struct PawkitApp: App {
                     SplashView { showsSplash = false }
                 }
             }
+            // Sin barras de scroll en toda la app (listas, scrolls y carruseles).
+            .scrollIndicators(.hidden)
         }
     }
 }
