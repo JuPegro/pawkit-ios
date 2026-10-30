@@ -122,8 +122,8 @@ struct HomeView: View {
 
     // MARK: - Mascotas
 
-    private static let bannerHeight: CGFloat = 120
-    private static let avatarSize: CGFloat = 96
+    private static let bannerHeight: CGFloat = 140
+    private static let avatarSize: CGFloat = 100
 
     /// Portada: el patrón verde (o la foto que elija el usuario) con la cámara para cambiarla, y
     /// las mascotas a medio salir por abajo con su nombre.
