@@ -16,7 +16,6 @@ enum PetsSegment: CaseIterable {
 struct PetsView: View {
     @State private var segment: PetsSegment = .forYou
     @State private var searchText = ""
-    @State private var isAddingPet = false
     /// Ruta de navegación: el avatar empuja el Perfil y, desde él, sus páginas.
     @State private var path = NavigationPath()
     @State private var openedPost: FeedPost.ID?
@@ -53,7 +52,7 @@ struct PetsView: View {
                     case .following:
                         feed(FeedCatalog.items.filter(\.isFollowed))
                     case .myPets:
-                        MyPetsSection { isAddingPet = true }
+                        MyPetsSection { path.append(SettingsPage.addPet) }
                             .padding(.bottom, 16)
                     }
                 }
@@ -103,9 +102,6 @@ struct PetsView: View {
                                   coverVideo: post.slides.compactMap(\.video).first,
                                   postVideos: post.slides.compactMap(\.video))
                 }
-            }
-            .sheet(isPresented: $isAddingPet) {
-                AddPetView()
             }
         }
     }

@@ -1,8 +1,9 @@
 import PhotosUI
 import SwiftUI
 
-/// Formulario para agregar una mascota, con la misma UI del perfil: foto arriba, tarjetas con
-/// etiquetas a la izquierda, chips para especie y sexo, y el botón de guardar fijo abajo.
+/// Página para agregar una mascota, como Información personal: foto arriba, tarjetas con
+/// etiquetas a la izquierda, chips para especie y sexo, y el botón de guardar fijo abajo. Se abre
+/// por navegación (sin modales).
 struct AddPetView: View {
     @Environment(PetStore.self) private var store
     @Environment(\.dismiss) private var dismiss
@@ -30,70 +31,65 @@ struct AddPetView: View {
     private var trimmedName: String { name.trimmingCharacters(in: .whitespaces) }
 
     var body: some View {
-        NavigationStack {
-            ScrollView {
-                VStack(spacing: 18) {
-                    photoPicker
-                        .padding(.top, 4)
+        ScrollView {
+            VStack(spacing: 18) {
+                photoPicker
+                    .padding(.top, 4)
 
+                SettingsCard {
+                    textRow("Name", text: $name, field: .name, placeholder: "Pet's name")
+                    SettingsDivider()
+                    textRow("Breed", text: $breed, field: .breed, placeholder: "Optional")
+                    SettingsDivider()
+                    birthDateRow
+                    SettingsDivider()
+                    weightRow
+                }
+
+                section("Species") {
+                    FlowLayout(spacing: 8) {
+                        ForEach(Species.allCases) { option in
+                            InterestChip(title: option.title, symbol: option.symbol, isOn: species == option) {
+                                species = option
+                            }
+                        }
+                    }
+                }
+
+                section("Sex") {
+                    FlowLayout(spacing: 8) {
+                        ForEach(PetSex.allCases) { option in
+                            InterestChip(title: option.title, isOn: sex == option) {
+                                sex = sex == option ? nil : option
+                            }
+                        }
+                    }
+                }
+
+                VStack(alignment: .leading, spacing: 10) {
+                    Text("Health")
+                        .font(.headline)
                     SettingsCard {
-                        textRow("Name", text: $name, field: .name, placeholder: "Pet's name")
+                        SettingsToggle(label: SettingsLabel(title: "Spayed or neutered", symbol: "cross.case.fill"),
+                                       isOn: $isNeutered)
                         SettingsDivider()
-                        textRow("Breed", text: $breed, field: .breed, placeholder: "Optional")
-                        SettingsDivider()
-                        birthDateRow
-                        SettingsDivider()
-                        weightRow
+                        textRow("Microchip", text: $microchip, field: .microchip, placeholder: "Optional",
+                                keyboard: .numbersAndPunctuation)
                     }
-
-                    section("Species") {
-                        FlowLayout(spacing: 8) {
-                            ForEach(Species.allCases) { option in
-                                InterestChip(title: option.title, symbol: option.symbol, isOn: species == option) {
-                                    species = option
-                                }
-                            }
-                        }
-                    }
-
-                    section("Sex") {
-                        FlowLayout(spacing: 8) {
-                            ForEach(PetSex.allCases) { option in
-                                InterestChip(title: option.title, isOn: sex == option) {
-                                    sex = sex == option ? nil : option
-                                }
-                            }
-                        }
-                    }
-
-                    VStack(alignment: .leading, spacing: 10) {
-                        Text("Health")
-                            .font(.headline)
-                        SettingsCard {
-                            SettingsToggle(label: SettingsLabel(title: "Spayed or neutered", symbol: "cross.case.fill"),
-                                           isOn: $isNeutered)
-                            SettingsDivider()
-                            textRow("Microchip", text: $microchip, field: .microchip, placeholder: "Optional",
-                                    keyboard: .numbersAndPunctuation)
-                        }
-                        SettingsNote("Your vet can add the rest of their records after the first visit.")
-                    }
-                }
-                .padding(16)
-            }
-            .background(Color(.systemGroupedBackground))
-            .scrollDismissesKeyboard(.interactively)
-            .safeAreaInset(edge: .bottom, spacing: 0) { saveBar }
-            .navigationTitle("New pet")
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                ToolbarItem(placement: .cancellationAction) {
-                    Button("Cancel") { dismiss() }
+                    SettingsNote("Your vet can add the rest of their records after the first visit.")
                 }
             }
-            .sheet(isPresented: $editsBirthDate) { birthDateSheet }
-            .onChange(of: photoItem) { loadPhoto() }
+            .padding(16)
         }
+        .background(Color(.systemGroupedBackground))
+        .scrollDismissesKeyboard(.interactively)
+        .safeAreaInset(edge: .bottom, spacing: 0) { saveBar }
+        // Por fuera del botón de guardar: queda por encima de la barra de pestañas.
+        .reservesTabBarSpace()
+        .navigationTitle("New pet")
+        .navigationBarTitleDisplayMode(.inline)
+        .toolbar(.visible, for: .navigationBar)
+        .onChange(of: photoItem) { loadPhoto() }
     }
 
     // MARK: - Foto
@@ -187,29 +183,50 @@ struct AddPetView: View {
         .onTapGesture { focused = field }
     }
 
+    /// Al tocarla se despliega la ruedita de fecha dentro de la tarjeta.
     private var birthDateRow: some View {
-        Button {
-            focused = nil
-            editsBirthDate = true
-        } label: {
-            HStack(spacing: 12) {
-                label("Birth date")
-                Group {
+        VStack(spacing: 0) {
+            Button {
+                focused = nil
+                withAnimation(.snappy) {
+                    editsBirthDate.toggle()
+                    hasBirthDate = true
+                }
+            } label: {
+                HStack(spacing: 12) {
+                    label("Birth date")
+                    Group {
+                        if hasBirthDate {
+                            Text("\(birthDate, format: .dateTime.day().month(.abbreviated).year()) · \(ageText)")
+                                .foregroundStyle(.primary)
+                        } else {
+                            Text("Add date").foregroundStyle(.tertiary)
+                        }
+                    }
+                    .font(.subheadline)
+                    Spacer()
                     if hasBirthDate {
-                        Text("\(birthDate, format: .dateTime.day().month(.abbreviated).year()) · \(ageText)")
-                            .foregroundStyle(.primary)
-                    } else {
-                        Text("Add date").foregroundStyle(.tertiary)
+                        Image(systemName: "chevron.down")
+                            .font(.caption.weight(.semibold))
+                            .foregroundStyle(.secondary)
+                            .rotationEffect(.degrees(editsBirthDate ? 180 : 0))
                     }
                 }
-                .font(.subheadline)
-                Spacer()
+                .padding(.horizontal, 16)
+                .frame(minHeight: 50)
+                .contentShape(Rectangle())
             }
-            .padding(.horizontal, 16)
-            .frame(minHeight: 50)
-            .contentShape(Rectangle())
+            .buttonStyle(.plain)
+
+            if editsBirthDate {
+                DatePicker("Birth date", selection: $birthDate, in: ...Date.now, displayedComponents: .date)
+                    .datePickerStyle(.wheel)
+                    .labelsHidden()
+                    .frame(maxWidth: .infinity)
+                    .transition(.opacity.combined(with: .move(edge: .top)))
+            }
         }
-        .buttonStyle(.plain)
+        .clipped()
     }
 
     private var ageText: Text {
@@ -232,34 +249,6 @@ struct AddPetView: View {
         .frame(minHeight: 50)
         .contentShape(Rectangle())
         .onTapGesture { focused = .weight }
-    }
-
-    private var birthDateSheet: some View {
-        NavigationStack {
-            DatePicker("Birth date", selection: $birthDate, in: ...Date.now, displayedComponents: .date)
-                .datePickerStyle(.wheel)
-                .labelsHidden()
-                .padding(.horizontal)
-                .navigationTitle("Birth date")
-                .navigationBarTitleDisplayMode(.inline)
-                .toolbar {
-                    if hasBirthDate {
-                        ToolbarItem(placement: .cancellationAction) {
-                            Button("Clear") {
-                                hasBirthDate = false
-                                editsBirthDate = false
-                            }
-                        }
-                    }
-                    ToolbarItem(placement: .confirmationAction) {
-                        Button("Done") {
-                            hasBirthDate = true
-                            editsBirthDate = false
-                        }
-                    }
-                }
-        }
-        .presentationDetents([.height(300)])
     }
 
     // MARK: - Guardar

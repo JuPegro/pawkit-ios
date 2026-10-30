@@ -65,7 +65,7 @@ struct AnatomyView: View {
                 AnatomyHistoryView(patient: patient, region: region,
                     records: assessments.history(patientID: patient.id, region: region))
             }
-            .sheet(isPresented: $showsAddPet) { AddPetView() }
+            .sheet(isPresented: $showsAddPet) { NavigationStack { AddPetView() } }
         }
         .tint(Theme.green)
         .preferredColorScheme(.light)

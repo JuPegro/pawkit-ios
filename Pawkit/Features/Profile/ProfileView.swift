@@ -12,7 +12,6 @@ struct ProfileView: View {
     @AppStorage(UserProfile.phoneKey) private var phone = ""
     @AppStorage(CoOwnerList.key) private var coOwners = CoOwnerList()
 
-    @State private var isAddingPet = false
     @State private var confirmsSignOut = false
     @State private var openedProduct: Product?
 
@@ -49,7 +48,6 @@ struct ProfileView: View {
         .toolbarBackground(.hidden, for: .navigationBar)
         .navigationBarTitleDisplayMode(.inline)
         .navigationDestination(item: $openedProduct) { ProductDetailView(product: $0) }
-        .sheet(isPresented: $isAddingPet) { AddPetView() }
     }
 
     private func card<Content: View>(@ViewBuilder content: () -> Content) -> some View {
@@ -184,9 +182,8 @@ struct ProfileView: View {
     }
 
     private var petsTile: some View {
-        Button {
-            if pets.pets.isEmpty { isAddingPet = true }
-        } label: {
+        // Sin mascotas, la tarjeta abre el formulario para agregar la primera.
+        NavigationLink(value: SettingsPage.addPet) {
             tile("My Pets", detail: pets.pets.isEmpty ? Text("Add your first pet") : Text("\(pets.pets.count) pets")) {
                 ZStack(alignment: .leading) {
                     if pets.pets.isEmpty {
@@ -206,6 +203,7 @@ struct ProfileView: View {
             }
         }
         .buttonStyle(.plain)
+        .disabled(!pets.pets.isEmpty)
     }
 
     /// Personas con las que comparte sus mascotas; se gestionan en Información personal.
