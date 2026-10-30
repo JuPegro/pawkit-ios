@@ -57,3 +57,15 @@ struct UserDirectoryTests {
         #expect(list.items.first?.accountID == nil)
     }
 }
+
+struct CoOwnerInviteTests {
+    @Test func pendingInvitesCanBeAccepted() {
+        var list = CoOwnerList()
+        list.save(CoOwner(name: "Ana", relation: .partner, accountID: "u-ana", invite: .pending))
+        list.save(CoOwner(name: "Leo", relation: .child))
+        list.save(CoOwner(name: "Sofía", relation: .friend, accountID: "u-sofia"))
+        #expect(list.items.last?.inviteStatus == .pending)
+        list.acceptPendingInvites()
+        #expect(list.items.map(\.inviteStatus) == [.accepted, nil, .accepted])
+    }
+}

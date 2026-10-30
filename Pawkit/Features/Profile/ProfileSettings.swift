@@ -410,6 +410,8 @@ struct SupportView: View {
 struct DevelopmentModeView: View {
     @AppStorage("devBodyAnalysis") private var bodyAnalysis = false
     @State private var resetDone = false
+    @State private var acceptedInvites = false
+    @AppStorage(CoOwnerList.key) private var coOwners = CoOwnerList()
 
     var body: some View {
         SettingsScreen(title: "Development mode") {
@@ -429,6 +431,17 @@ struct DevelopmentModeView: View {
                 }
                 .buttonStyle(.plain)
             }
+            SettingsCard {
+                Button {
+                    coOwners.acceptPendingInvites()
+                    withAnimation(.snappy) { acceptedInvites = true }
+                } label: {
+                    SettingsRow(label: SettingsLabel(title: "Accept pending invitations", symbol: "person.2.fill"),
+                                value: acceptedInvites ? Text("Done") : nil, showsChevron: false)
+                }
+                .buttonStyle(.plain)
+            }
+            SettingsNote("Simulates co-owners accepting, until accounts have a server.")
             SettingsCard {
                 SettingsRow(label: SettingsLabel(title: "Bundle ID", symbol: "shippingbox.fill"),
                             value: Text(verbatim: Bundle.main.bundleIdentifier ?? "–"), showsChevron: false)

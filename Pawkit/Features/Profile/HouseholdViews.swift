@@ -137,16 +137,22 @@ struct CoOwnersSection: View {
                                 HStack(spacing: 4) {
                                     Text(verbatim: owner.name)
                                         .font(.subheadline.weight(.semibold))
-                                    if owner.accountID != nil {
+                                    if owner.inviteStatus == .accepted {
                                         Image(systemName: "checkmark.seal.fill")
                                             .font(.caption)
                                             .foregroundStyle(Theme.green)
                                             .accessibilityLabel(Text("On Pawkit"))
                                     }
                                 }
-                                Text(owner.relation.title)
-                                    .font(.caption)
-                                    .foregroundStyle(.secondary)
+                                if owner.inviteStatus == .pending {
+                                    Text("\(Text(owner.relation.title)) · \(Text("Invitation pending"))")
+                                        .font(.caption)
+                                        .foregroundStyle(.orange)
+                                } else {
+                                    Text(owner.relation.title)
+                                        .font(.caption)
+                                        .foregroundStyle(.secondary)
+                                }
                             }
                             Spacer()
                             Image(systemName: "chevron.right")
@@ -316,6 +322,9 @@ struct AddCoOwnerFlow: View {
                         Label("On Pawkit", systemImage: "checkmark.seal.fill")
                             .font(.caption)
                             .foregroundStyle(Theme.green)
+                        Text("They'll need to accept your invitation.")
+                            .font(.caption2)
+                            .foregroundStyle(.secondary)
                     }
                 }
                 .padding(12)
@@ -331,7 +340,23 @@ struct AddCoOwnerFlow: View {
 
     // MARK: - Botones
 
-    private var buttons: some View {
+    @ViewBuilder private var buttons: some View {
+        // Con cuenta encontrada se confirma deslizando: un toque no basta para invitar a alguien
+        // por error. La otra persona tiene que aceptar después.
+        if step == .contact, case .found(let user) = lookup {
+            VStack(spacing: 10) {
+                SlideToConfirm(title: "Slide to invite") { save(account: user) }
+                Button("Back", action: back)
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(.secondary)
+                    .frame(maxWidth: .infinity, minHeight: 36)
+            }
+        } else {
+            actionButtons
+        }
+    }
+
+    private var actionButtons: some View {
         HStack(spacing: 12) {
             Button(action: step == .name ? close : back) {
                 Text(step == .name ? "Cancel" : "Back")
@@ -361,7 +386,7 @@ struct AddCoOwnerFlow: View {
         case .name: "Next"
         case .contact:
             switch lookup {
-            case .found: "Add"
+            case .found: "Invite"
             case .notFound: "Save anyway"
             case .idle, .searching: trimmedContact.isEmpty ? "Skip" : "Find"
             }
@@ -425,6 +450,7 @@ struct AddCoOwnerFlow: View {
             owner.phone = trimmedContact
         }
         owner.accountID = account?.id
+        owner.invite = account == nil ? nil : .pending
         owners.save(owner)
         close()
     }

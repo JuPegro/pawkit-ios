@@ -403,6 +403,16 @@
         }
       }
     },
+    "Accept pending invitations": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aceptar invitaciones pendientes"
+          }
+        }
+      }
+    },
     "Access to an avian vet": {
       "localizations": {
         "es": {
@@ -2609,6 +2619,26 @@
         }
       }
     },
+    "Invitation pending": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Invitación pendiente"
+          }
+        }
+      }
+    },
+    "Invite": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Invitar"
+          }
+        }
+      }
+    },
     "Kidney values": {
       "localizations": {
         "es": {
@@ -4379,6 +4409,16 @@
         }
       }
     },
+    "Simulates co-owners accepting, until accounts have a server.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Simula que los co-dueños aceptan, hasta que las cuentas tengan servidor."
+          }
+        }
+      }
+    },
     "Sit": {
       "localizations": {
         "es": {
@@ -4435,6 +4475,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Omitir"
+          }
+        }
+      }
+    },
+    "Slide to invite": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desliza para invitar"
           }
         }
       }
@@ -4655,6 +4705,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "No se pudieron leer las evaluaciones guardadas. Los datos existentes no se han reemplazado."
+          }
+        }
+      }
+    },
+    "They'll need to accept your invitation.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tendrá que aceptar tu invitación."
           }
         }
       }

@@ -109,6 +109,18 @@ struct CoOwner: Codable, Identifiable, Hashable {
     var phone = ""
     /// Cuenta de Pawkit encontrada con su teléfono o correo; nil si aún no está registrado.
     var accountID: String?
+    /// Con cuenta, queda pendiente hasta que la otra persona acepta la invitación.
+    var invite: Invite?
+
+    enum Invite: String, Codable {
+        case pending, accepted
+    }
+
+    /// Estado efectivo: los guardados con cuenta antes de que existieran las invitaciones
+    /// cuentan como pendientes.
+    var inviteStatus: Invite? {
+        invite ?? (accountID == nil ? nil : .pending)
+    }
 
     /// Colores de los avatares, derivados del id para que no cambien entre aperturas
     /// (`hashValue` cambia en cada arranque).
@@ -142,6 +154,13 @@ struct CoOwnerList: Equatable, RawRepresentable {
 
     mutating func remove(_ owner: CoOwner) {
         items.removeAll { $0.id == owner.id }
+    }
+
+    /// Mientras no hay servidor: marca como aceptadas las invitaciones pendientes.
+    mutating func acceptPendingInvites() {
+        for index in items.indices where items[index].inviteStatus == .pending {
+            items[index].invite = .accepted
+        }
     }
 
     init?(rawValue: String) {
