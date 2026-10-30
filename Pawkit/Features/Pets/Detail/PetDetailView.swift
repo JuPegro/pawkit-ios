@@ -163,7 +163,8 @@ struct PetDetailView: View {
                     LoopingVideoView(resource: coverVideo,
                                      isPlaying: heroOnScreen && isTabActive && scenePhase == .active)
                 } else if let photo = profile.photos.first {
-                    Image(photo).resizable().scaledToFill()
+                    // La foto rellena sin imponer su ancho (una foto horizontal ensancharía la página).
+                    Color.clear.overlay { Image(photo).resizable().scaledToFill() }
                 }
             }
             .frame(height: Self.heroHeight)
@@ -183,7 +184,11 @@ struct PetDetailView: View {
                 Text(verbatim: pet.name)
                     .font(.system(size: 64, weight: .black, design: .rounded))
                     .tracking(-2)
-                Text("\(Text(pet.breed)) · \(Text("\(pet.ageInYears) years")) · \(Text(pet.sex.title))")
+                    // Nombres largos (p. ej. una pareja) se achican en vez de salirse de la pantalla.
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.5)
+                    .padding(.horizontal, 16)
+                Text("\(Text(pet.breed)) · \(pet.age) · \(Text(pet.sex.title))")
                     .font(.headline)
                 HStack(spacing: 6) {
                     IconlyImage(.location, style: .bold, size: 14)

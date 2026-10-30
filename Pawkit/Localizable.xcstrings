@@ -77,6 +77,46 @@
         }
       }
     },
+    "%lld months": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld month"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld months"
+                }
+              }
+            }
+          }
+        },
+        "es": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld mes"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld meses"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "%lld more": {
       "localizations": {
         "es": {
@@ -227,6 +267,16 @@
         }
       }
     },
+    "Adopt both together": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adoptar a las dos juntas"
+          }
+        }
+      }
+    },
     "Adopt, care for and shop for your pet, all in one place.": {
       "localizations": {
         "es": {
@@ -283,6 +333,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Todo en orden · %@"
+          }
+        }
+      }
+    },
+    "Always together": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Siempre juntas"
           }
         }
       }
@@ -357,12 +417,32 @@
         }
       }
     },
+    "Beagle": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Beagle"
+          }
+        }
+      }
+    },
     "Best as an only pet": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
             "value": "Mejor como única mascota"
+          }
+        }
+      }
+    },
+    "Best with calm, older kids": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mejor con niños grandes y tranquilos"
           }
         }
       }
@@ -403,6 +483,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Hemograma"
+          }
+        }
+      }
+    },
+    "Bonded rabbit pair": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pareja de conejos unidos"
           }
         }
       }
@@ -487,6 +577,16 @@
         }
       }
     },
+    "Calm and curious around kids": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tranquilas y curiosas con niños"
+          }
+        }
+      }
+    },
     "Calm with gentle kids": {
       "localizations": {
         "es": {
@@ -503,6 +603,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Cancelar"
+          }
+        }
+      }
+    },
+    "Canela and Nube are inseparable 🐰 They're adopted together and love quiet, cozy homes.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Canela y Nube son inseparables 🐰 Se adoptan juntas y aman los hogares tranquilos y acogedores."
+          }
+        }
+      }
+    },
+    "Canela leads, Nube follows": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Canela guía, Nube la sigue"
           }
         }
       }
@@ -587,12 +707,42 @@
         }
       }
     },
+    "Chases when excited": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Persigue cuando se emociona"
+          }
+        }
+      }
+    },
+    "Cinnamon and white": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Canela y blanco"
+          }
+        }
+      }
+    },
     "Claim all: %@": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
             "value": "Reclamar todos: %@"
+          }
+        }
+      }
+    },
+    "Clean": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Limpios"
           }
         }
       }
@@ -633,6 +783,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Color"
+          }
+        }
+      }
+    },
+    "Comes for treats": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Viene por premios"
           }
         }
       }
@@ -703,6 +863,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Acostumbrado a la jaula"
+          }
+        }
+      }
+    },
+    "Curiosity": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Curiosidad"
           }
         }
       }
@@ -807,6 +977,16 @@
         }
       }
     },
+    "Dogs stress them out": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Los perros las estresan"
+          }
+        }
+      }
+    },
     "Due %@": {
       "localizations": {
         "es": {
@@ -833,6 +1013,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Pelota de goma resistente"
+          }
+        }
+      }
+    },
+    "Ear mites": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ácaros en oídos"
+          }
+        }
+      }
+    },
+    "Ears": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oídos"
           }
         }
       }
@@ -877,6 +1077,16 @@
         }
       }
     },
+    "Every walk is a new adventure": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cada paseo es una aventura nueva"
+          }
+        }
+      }
+    },
     "Explore": {
       "localizations": {
         "es": {
@@ -903,6 +1113,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "FVRCP (panleucopenia felina)"
+          }
+        }
+      }
+    },
+    "Family time": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tiempo en familia"
           }
         }
       }
@@ -1097,6 +1317,16 @@
         }
       }
     },
+    "Healthy": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sanos"
+          }
+        }
+      }
+    },
     "Healthy %@–%@ kg": {
       "localizations": {
         "es": {
@@ -1177,12 +1407,42 @@
         }
       }
     },
+    "Ideal with a safe play area": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ideal con un área de juego segura"
+          }
+        }
+      }
+    },
     "Independence": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
             "value": "Independencia"
+          }
+        }
+      }
+    },
+    "Indoor space safe from cables": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Espacio interior sin cables al alcance"
+          }
+        }
+      }
+    },
+    "Intestinal parasites": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Parásitos intestinales"
           }
         }
       }
@@ -1203,6 +1463,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Niños"
+          }
+        }
+      }
+    },
+    "Knows her name": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conoce su nombre"
           }
         }
       }
@@ -1247,6 +1517,16 @@
         }
       }
     },
+    "Learning to walk on leash": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aprendiendo a caminar con correa"
+          }
+        }
+      }
+    },
     "Leptospirosis": {
       "localizations": {
         "es": {
@@ -1277,6 +1557,16 @@
         }
       }
     },
+    "Lola is a curious little beagle who loves sunny walks 🌿 Vaccinated and ready for her first home.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lola es una beagle curiosa a la que le encantan los paseos al sol 🌿 Vacunada y lista para su primer hogar."
+          }
+        }
+      }
+    },
     "Long, double coat": {
       "localizations": {
         "es": {
@@ -1297,12 +1587,32 @@
         }
       }
     },
+    "Loves a nap in the grass": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ama la siesta en la grama"
+          }
+        }
+      }
+    },
     "Loves fetch": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
             "value": "Ama buscar la pelota"
+          }
+        }
+      }
+    },
+    "Loves other puppies": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ama a otros cachorros"
           }
         }
       }
@@ -1487,6 +1797,16 @@
         }
       }
     },
+    "Myxomatosis": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mixomatosis"
+          }
+        }
+      }
+    },
     "Name": {
       "localizations": {
         "es": {
@@ -1517,6 +1837,16 @@
         }
       }
     },
+    "Needs daily walks and play": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Necesita paseos y juego diario"
+          }
+        }
+      }
+    },
     "Negative": {
       "localizations": {
         "es": {
@@ -1543,6 +1873,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Esterilización"
+          }
+        }
+      }
+    },
+    "Neutering voucher": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bono de esterilización"
           }
         }
       }
@@ -1607,6 +1947,16 @@
         }
       }
     },
+    "Nose on duty": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nariz en acción"
+          }
+        }
+      }
+    },
     "OFF": {
       "localizations": {
         "es": {
@@ -1623,6 +1973,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "En pedidos desde RD$500"
+          }
+        }
+      }
+    },
+    "Only very calm cats": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Solo gatos muy tranquilos"
           }
         }
       }
@@ -1727,6 +2087,16 @@
         }
       }
     },
+    "Playful and gentle": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Juguetona y dulce"
+          }
+        }
+      }
+    },
     "Playfulness": {
       "localizations": {
         "es": {
@@ -1803,6 +2173,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "RD$100 de regalo"
+          }
+        }
+      }
+    },
+    "RHDV2 (hemorrhagic disease)": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "RHDV2 (enfermedad hemorrágica)"
           }
         }
       }
@@ -1937,12 +2317,32 @@
         }
       }
     },
+    "Short, smooth coat": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Corto y liso"
+          }
+        }
+      }
+    },
     "Sign out": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
             "value": "Cerrar sesión"
+          }
+        }
+      }
+    },
+    "Sit": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sentada"
           }
         }
       }
@@ -1987,6 +2387,16 @@
         }
       }
     },
+    "Soft, short coat": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Corto y suave"
+          }
+        }
+      }
+    },
     "Species": {
       "localizations": {
         "es": {
@@ -2017,12 +2427,52 @@
         }
       }
     },
+    "Starter hay kit": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kit inicial de heno"
+          }
+        }
+      }
+    },
+    "Sunny breaks": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Descansos al sol"
+          }
+        }
+      }
+    },
+    "Teeth": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dientes"
+          }
+        }
+      }
+    },
     "The fee includes": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
             "value": "La cuota incluye"
+          }
+        }
+      }
+    },
+    "Time for training and walks": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tiempo para entrenarla y pasearla"
           }
         }
       }
@@ -2077,6 +2527,16 @@
         }
       }
     },
+    "Tricolor": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tricolor"
+          }
+        }
+      }
+    },
     "UP TO": {
       "localizations": {
         "es": {
@@ -2093,6 +2553,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Usar"
+          }
+        }
+      }
+    },
+    "Used to being held": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Acostumbradas a que las carguen"
           }
         }
       }

@@ -140,7 +140,7 @@ struct FeedPostCard: View {
     /// Recuadro con borde blanco: edad, sexo y tamaño.
     private func profile(of pet: FeedPet) -> some View {
         HStack(spacing: 0) {
-            stat("Age", value: Text("\(pet.ageInYears) years"))
+            stat("Age", value: pet.age)
             statDivider
             stat("Sex", value: Text(pet.sex.title))
             statDivider

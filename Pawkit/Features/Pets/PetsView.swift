@@ -162,6 +162,14 @@ struct PetsView: View {
     }
 
     @ViewBuilder
+    private func mediumCard(_ item: FeedItem) -> some View {
+        switch item {
+        case .post(let post): FeedMediumPostCard(post: post) { openedPost = post.id }
+        case .shop(let shop): FeedShopCard(shop: shop)
+        }
+    }
+
+    @ViewBuilder
     private func feed(_ items: [FeedItem]) -> some View {
         if items.isEmpty {
             ContentUnavailableView(
@@ -183,8 +191,8 @@ struct PetsView: View {
                             FeedShopCard(shop: shop)
                         case .pair(let first, let second):
                             VStack(spacing: Self.cardSpacing) {
-                                FeedShopCard(shop: first)
-                                FeedShopCard(shop: second)
+                                mediumCard(first)
+                                mediumCard(second)
                             }
                         }
                     }

@@ -14,3 +14,5 @@ build/
 # Fotos y videos de prueba: solo locales, no van al repo
 Pawkit/Assets.xcassets/Photos/milo-*.imageset/
 Pawkit/Resources/Videos/milo-*
+Pawkit/Assets.xcassets/Photos/lola-*.imageset/
+Pawkit/Assets.xcassets/Photos/bunnies-*.imageset/

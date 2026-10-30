@@ -46,14 +46,28 @@ struct FeedPet {
     let name: String
     let breed: LocalizedStringResource
     let ageInYears: Int
+    /// Para mascotas de menos de un año: la edad se muestra en meses.
+    var ageInMonths: Int?
     let sex: Sex
     let size: Size
     let location: String
     var profile: AdoptionProfile?
+
+    var age: Text {
+        if let ageInMonths, ageInYears == 0 {
+            Text("\(ageInMonths) months")
+        } else {
+            Text("\(ageInYears) years")
+        }
+    }
 }
 
 struct FeedPost: Identifiable {
+    enum Layout { case full, medium }
+
     let id = UUID()
+    /// `medium`: tarjeta de media altura que va en pareja con otra mediana.
+    var layout: Layout = .full
     let author: FeedAuthor
     var pet: FeedPet?
     let date: Date
@@ -91,12 +105,20 @@ enum FeedItem: Identifiable {
         case .shop(let shop): shop.isFollowed
         }
     }
+
+    /// Tarjetas que ocupan media pantalla y van de dos en dos.
+    var isMedium: Bool {
+        switch self {
+        case .post(let post): post.layout == .medium
+        case .shop: true
+        }
+    }
 }
 
 /// Lo que ocupa una pantalla del feed: una tarjeta grande o dos medianas.
 enum FeedPage: Identifiable {
     case single(FeedItem)
-    case pair(FeedShop, FeedShop)
+    case pair(FeedItem, FeedItem)
 
     var id: UUID {
         switch self {
@@ -105,15 +127,13 @@ enum FeedPage: Identifiable {
         }
     }
 
-    /// Agrupa tiendas consecutivas de dos en dos; el resto va de a una por página.
+    /// Agrupa tarjetas medianas consecutivas de dos en dos; el resto va de a una por página.
     static func paginate(_ items: [FeedItem]) -> [FeedPage] {
         var pages: [FeedPage] = []
         var index = items.startIndex
         while index < items.endIndex {
-            if case .shop(let first) = items[index],
-               index + 1 < items.endIndex,
-               case .shop(let second) = items[index + 1] {
-                pages.append(.pair(first, second))
+            if items[index].isMedium, index + 1 < items.endIndex, items[index + 1].isMedium {
+                pages.append(.pair(items[index], items[index + 1]))
                 index += 2
             } else {
                 pages.append(.single(items[index]))
@@ -157,6 +177,24 @@ enum FeedCatalog {
                 FeedSlide(symbol: "cat.fill", colors: [.gray, .brown], video: "milo-lap"),
             ],
             caption: "Milo is a gentle giant who melts with every head scratch 🐾 Calm, vaccinated and ready for a cozy home."
+        )),
+        .post(FeedPost(
+            layout: .medium,
+            author: FeedAuthor(name: "Hogar Animal RD", initials: "HA", color: .orange, isFollowed: true),
+            pet: FeedPet(name: "Lola", breed: "Beagle", ageInYears: 0, ageInMonths: 5, sex: .female, size: .small,
+                         location: "Santiago", profile: .lola),
+            date: ago(hours: 30),
+            slides: [FeedSlide(symbol: "dog.fill", colors: [.orange, .brown])],
+            caption: "Lola is a curious little beagle who loves sunny walks 🌿 Vaccinated and ready for her first home."
+        )),
+        .post(FeedPost(
+            layout: .medium,
+            author: FeedAuthor(name: "Hogar Animal RD", initials: "HA", color: .orange),
+            pet: FeedPet(name: "Canela & Nube", breed: "Bonded rabbit pair", ageInYears: 1, sex: .female, size: .small,
+                         location: "Santo Domingo", profile: .bunnies),
+            date: ago(hours: 48),
+            slides: [FeedSlide(symbol: "hare.fill", colors: [.brown, .gray])],
+            caption: "Canela and Nube are inseparable 🐰 They're adopted together and love quiet, cozy homes."
         )),
     ]
 }

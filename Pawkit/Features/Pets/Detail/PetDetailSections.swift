@@ -32,7 +32,7 @@ struct OverviewSection: View {
                 VStack(alignment: .leading, spacing: 16) {
                     FlowLayout(spacing: 8) {
                         chip(Text(pet.sex.title))
-                        chip(Text("\(pet.ageInYears) years"))
+                        chip(pet.age)
                         if profile.isNeutered {
                             chip(Text("Neutered"), checked: true)
                         }
