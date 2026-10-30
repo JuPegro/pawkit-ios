@@ -36,17 +36,19 @@ extension EnvironmentValues {
 extension View {
     /// Reserva el espacio de la barra flotante. Se aplica dentro del NavigationStack,
     /// sobre el ScrollView o List, porque el NavigationStack no propaga insets externos.
-    func reservesTabBarSpace() -> some View {
-        modifier(TabBarSpace())
+    /// `adjust` agranda (negativo) o achica el área visible respecto a la barra.
+    func reservesTabBarSpace(adjust: CGFloat = 0) -> some View {
+        modifier(TabBarSpace(adjust: adjust))
     }
 }
 
 private struct TabBarSpace: ViewModifier {
+    var adjust: CGFloat = 0
     @Environment(\.tabBarReservedSpace) private var space
 
     func body(content: Content) -> some View {
         content.safeAreaInset(edge: .bottom, spacing: 0) {
-            Color.clear.frame(height: space)
+            Color.clear.frame(height: max(0, space + adjust))
         }
     }
 }

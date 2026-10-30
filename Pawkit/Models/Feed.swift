@@ -75,6 +75,8 @@ struct FeedPost: Identifiable {
     let date: Date
     let slides: [FeedSlide]
     let caption: LocalizedStringResource
+    /// Variante de la tarjeta grande: productos para recibir a la mascota en lugar del texto.
+    var kit: [Product] = []
 }
 
 struct FeedShop: Identifiable {
@@ -206,7 +208,8 @@ enum FeedCatalog {
             slides: ["kiwi-02", "kiwi-04", "kiwi-08", "kiwi-05", "kiwi-01"].map {
                 FeedSlide(symbol: "bird.fill", colors: [.green, .yellow], photo: $0)
             },
-            caption: "Kiwi is a chatty Amazon parrot who whistles every morning 🦜 He knows a few words and loves company."
+            caption: "Kiwi is a chatty Amazon parrot who whistles every morning 🦜 He knows a few words and loves company.",
+            kit: ShopCatalog.parrotKit
         )),
     ]
 }

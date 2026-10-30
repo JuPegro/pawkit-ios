@@ -2,6 +2,7 @@ import SwiftUI
 
 /// Publicación de adopción a pantalla completa: la imagen ocupa toda la tarjeta y la parte de abajo
 /// se desenfoca de forma progresiva con un degradado oscuro encima, donde va la información.
+/// Variante con kit: en lugar del texto y los datos, una tira de productos para recibir a la mascota.
 struct FeedPostCard: View {
     let post: FeedPost
     /// Al tocar la imagen se abre el perfil completo.
@@ -11,6 +12,10 @@ struct FeedPostCard: View {
     @State private var captionExpanded = false
     @State private var isSaved = false
     @State private var isOnScreen = false
+    @State private var savedProducts: Set<Product.ID> = []
+    @State private var addedCount = 0
+
+    @Environment(CartStore.self) private var cart
 
     @Environment(\.isTabActive) private var isTabActive
     @Environment(\.scenePhase) private var scenePhase
@@ -23,20 +28,25 @@ struct FeedPostCard: View {
     /// Alto (en puntos, desde abajo) que se desenfoca: lo justo para el contenido inferior.
     private static let blurHeight: CGFloat = 190
 
+    private var hasKit: Bool { !post.kit.isEmpty }
+
     var body: some View {
         GeometryReader { proxy in
-            let blurStart = max(0.4, 1 - Self.blurHeight / max(proxy.size.height, 1))
+            // Con kit la imagen queda nítida y solo se oscurece abajo, como una vitrina.
+            let blurStart = hasKit ? 1 : max(0.4, 1 - Self.blurHeight / max(proxy.size.height, 1))
             carousel(blurStart: blurStart)
                 .overlay {
                     // Degradado oscuro sobre la parte desenfocada para el contraste del texto blanco.
                     LinearGradient(stops: [
-                        .init(color: .black.opacity(0), location: blurStart - 0.08),
-                        .init(color: .black.opacity(0.55), location: 1),
+                        .init(color: .black.opacity(0), location: hasKit ? 0.45 : blurStart - 0.08),
+                        .init(color: .black.opacity(hasKit ? 0.65 : 0.55), location: 1),
                     ], startPoint: .top, endPoint: .bottom)
                     .allowsHitTesting(false)
                 }
                 .overlay(alignment: .top) { header }
-                .overlay(alignment: .bottom) { footer }
+                .overlay(alignment: .bottom) {
+                    if hasKit { kitFooter } else { footer }
+                }
         }
         .cardStyle(cornerRadius: 28)
         .tracksOnScreen($isOnScreen)
@@ -92,6 +102,93 @@ struct FeedPostCard: View {
             }
         }
         .foregroundStyle(.white)
+    }
+
+    /// Pie de la variante con kit: tira de productos y título con flecha al perfil.
+    private var kitFooter: some View {
+        VStack(alignment: .leading, spacing: 14) {
+            ScrollView(.horizontal, showsIndicators: false) {
+                HStack(spacing: 10) {
+                    ForEach(post.kit) { product in kitTile(product) }
+                }
+            }
+            .contentMargins(.horizontal, 16, for: .scrollContent)
+
+            HStack {
+                Text("\(post.pet?.name ?? "")'s starter kit")
+                    .font(.system(size: 28, weight: .bold, design: .rounded))
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.7)
+                Spacer(minLength: 12)
+                Button(action: onOpen) {
+                    IconlyImage(.arrowRight, size: 22)
+                        .frame(width: 48, height: 48)
+                        .background(.white.opacity(0.25), in: Circle())
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel(Text("Open profile"))
+            }
+            .foregroundStyle(.white)
+            .padding(.horizontal, 20)
+        }
+        .padding(.bottom, 20)
+        .sensoryFeedback(.increase, trigger: addedCount)
+    }
+
+    private func kitTile(_ product: Product) -> some View {
+        let isSaved = savedProducts.contains(product.id)
+        return Button {
+            cart.add(product)
+            addedCount += 1
+        } label: {
+            RoundedRectangle(cornerRadius: 24, style: .continuous)
+                .fill(.white)
+                .frame(width: 160, height: 160)
+                .overlay {
+                    Image(systemName: product.symbol)
+                        .font(.system(size: 50))
+                        .foregroundStyle(product.tint)
+                        .offset(y: 6)
+                }
+                .overlay(alignment: .topLeading) {
+                    HStack(spacing: 4) {
+                        Text(verbatim: product.price.pesos)
+                        if let original = product.originalPrice {
+                            Text(verbatim: original.pesos)
+                                .strikethrough()
+                                .opacity(0.7)
+                        }
+                    }
+                    .font(.caption.weight(.semibold))
+                    .lineLimit(1)
+                    .fixedSize()
+                    .foregroundStyle(.white)
+                    .padding(.horizontal, 8)
+                    .padding(.vertical, 4)
+                    .background(.black.opacity(0.3), in: Capsule())
+                    .padding(8)
+                }
+        }
+        .buttonStyle(.plain)
+        .overlay(alignment: .bottomTrailing) {
+            Button {
+                withAnimation(.snappy) {
+                    if isSaved { savedProducts.remove(product.id) } else { savedProducts.insert(product.id) }
+                }
+            } label: {
+                IconlyImage(.heart, style: isSaved ? .bold : .light, size: 18)
+                    .foregroundStyle(isSaved ? .pink : .white)
+                    .frame(width: 36, height: 36)
+                    .background(.black.opacity(0.25), in: Circle())
+            }
+            .buttonStyle(.plain)
+            .padding(10)
+            .accessibilityLabel(Text(isSaved ? "Saved" : "Save"))
+            .sensoryFeedback(.selection, trigger: isSaved)
+        }
+        .accessibilityElement(children: .combine)
+        .accessibilityLabel(Text("\(product.name), \(product.price.pesos)"))
+        .accessibilityHint(Text("Adds to cart"))
     }
 
     private var footer: some View {

@@ -25,8 +25,9 @@ struct PetsView: View {
     private static let cardSpacing: CGFloat = 28
     /// La tarjeta empieza justo donde termina el degradado del encabezado, sin quedar debajo.
     private static var feedTopMargin: CGFloat { headerFadeHeight }
-    /// Las publicaciones bajan un poco más que el resto, quedando justo encima de la barra.
-    private static let postExtraHeight: CGFloat = 12
+    /// El feed llega un poco más abajo que el espacio reservado para la barra, para que las
+    /// tarjetas queden justo encima de ella.
+    private static let extraDepth: CGFloat = 12
 
     /// Degradado con curva ease-out: se desvanece sin dejar un borde marcado.
     private static func easedFade(_ color: Color) -> LinearGradient {
@@ -51,10 +52,12 @@ struct PetsView: View {
                         feed(FeedCatalog.items.filter(\.isFollowed))
                     case .myPets:
                         MyPetsSection { isAddingPet = true }
+                            .padding(.bottom, 16)
                     }
                 }
+                // Sin margen inferior en el feed: el final del contenido coincide con la última
+                // página, así el scroll no pasa de ella.
                 .padding(.horizontal, 16)
-                .padding(.bottom, 16)
             }
             // Margen como contentMargins (no padding) para que el snapping lo respete: la tarjeta
             // activa queda justo debajo del degradado.
@@ -82,7 +85,7 @@ struct PetsView: View {
                     .allowsHitTesting(false)
                 }
             }
-            .reservesTabBarSpace()
+            .reservesTabBarSpace(adjust: -Self.extraDepth)
             .toolbar(.hidden, for: .navigationBar)
             .task {
                 for slide in FeedCatalog.items.flatMap(\.slides) {
@@ -197,11 +200,7 @@ struct PetsView: View {
                         }
                     }
                     .containerRelativeFrame(.vertical) { length, _ in
-                        if case .single(.post) = page {
-                            length - Self.feedTopMargin + Self.postExtraHeight
-                        } else {
-                            length - Self.feedTopMargin
-                        }
+                        length - Self.feedTopMargin
                     }
                 }
             }

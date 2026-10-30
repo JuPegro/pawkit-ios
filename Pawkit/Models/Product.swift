@@ -70,4 +70,16 @@ enum ShopCatalog {
         Product(name: String(localized: "Brush & nail kit"), price: 690, originalPrice: 950,
                 rating: 4.6, sold: 540, symbol: "scissors", tint: .pink),
     ]
+
+    /// Lo básico para recibir una cotorra en casa.
+    static let parrotKit = [
+        Product(name: String(localized: "Large parrot cage"), price: 8_900, originalPrice: 10_500,
+                rating: 4.7, sold: 120, symbol: "bird.fill", tint: .green),
+        Product(name: String(localized: "Seed & pellet mix 2 kg"), price: 950,
+                rating: 4.8, sold: 640, symbol: "leaf.fill", tint: .orange),
+        Product(name: String(localized: "Natural wood perch"), price: 650,
+                rating: 4.6, sold: 210, symbol: "tree.fill", tint: .brown),
+        Product(name: String(localized: "Foraging toy"), price: 480, originalPrice: 600,
+                rating: 4.5, sold: 330, symbol: "puzzlepiece.fill", tint: .teal),
+    ]
 }
