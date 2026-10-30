@@ -587,12 +587,12 @@
         }
       }
     },
-    "By continuing you agree to our Terms and Privacy Policy.": {
+    "By continuing you agree to our [Terms](%@) and [Privacy Policy](%@).": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Al continuar aceptas nuestros Términos y la Política de privacidad."
+            "value": "Al continuar aceptas nuestros [Términos](%1$@) y la [Política de privacidad](%2$@)."
           }
         }
       }

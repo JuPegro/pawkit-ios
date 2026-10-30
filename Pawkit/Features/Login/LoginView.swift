@@ -1,5 +1,11 @@
 import SwiftUI
 
+/// Páginas legales. Pendiente: reemplazar por las URLs reales de Pawkit.
+enum LegalLinks {
+    static let terms = URL(string: "https://pawkit.app/terms")!
+    static let privacy = URL(string: "https://pawkit.app/privacy")!
+}
+
 /// Proveedores de inicio de sesión de Pawkit: solo Apple y Google.
 enum SignInProvider: String {
     case apple, google
@@ -21,7 +27,7 @@ struct LoginView: View {
                 PawkitLogo(size: 46, dotColor: .white, showsMark: false,
                            outline: AnyShapeStyle(LinearGradient(colors: [Theme.green, Theme.greenDark],
                                                                  startPoint: .top, endPoint: .bottom)))
-                    .padding(.top, 16)
+                    .padding(.top, 86)
 
                 Spacer(minLength: 40)
 
@@ -46,16 +52,27 @@ struct LoginView: View {
                 Spacer(minLength: 24)
                     .frame(maxHeight: 90)
 
-                Text("By continuing you agree to our Terms and Privacy Policy.")
-                    .font(.caption)
+                Text(legalNotice)
+                    .font(.caption2)
                     .foregroundStyle(.secondary)
+                    .tint(.secondary)
                     .multilineTextAlignment(.center)
                     .padding(.top, 20)
-                    .padding(.bottom, 8)
+                    .padding(.bottom, 20)
             }
             .padding(.horizontal, 24)
         }
         .sensoryFeedback(.success, trigger: pending)
+    }
+
+    /// Aviso legal con "Terms" y "Privacy Policy" como enlaces subrayados.
+    private var legalNotice: AttributedString {
+        var text = AttributedString(localized: "By continuing you agree to our [Terms](\(LegalLinks.terms)) and [Privacy Policy](\(LegalLinks.privacy)).")
+        for run in text.runs where run.link != nil {
+            text[run.range].underlineStyle = .single
+            text[run.range].inlinePresentationIntent = .stronglyEmphasized
+        }
+        return text
     }
 
     @ViewBuilder
