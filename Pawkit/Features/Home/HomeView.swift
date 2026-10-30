@@ -444,8 +444,8 @@ struct HomeView: View {
 }
 
 /// Círculos verdes grandes y desenfocados (como el fondo del login) que se funden hacia abajo
-/// con el fondo de la pantalla.
-private struct HomeBackground: View {
+/// con el fondo de la pantalla. También se usa en Perfil.
+struct HomeBackground: View {
     private struct Blob {
         let color: Color
         let size: CGFloat

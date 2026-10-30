@@ -21,3 +21,12 @@ struct PetTests {
         #expect(store.pets.isEmpty)
     }
 }
+
+struct UserProfileTests {
+    @Test func initialsUseFirstAndLastName() {
+        #expect(UserProfile.initials(from: "Juan Pérez") == "JP")
+        #expect(UserProfile.initials(from: "  ana maría  gómez ") == "AG")
+        #expect(UserProfile.initials(from: "Luna") == "L")
+        #expect(UserProfile.initials(from: "   ") == "")
+    }
+}

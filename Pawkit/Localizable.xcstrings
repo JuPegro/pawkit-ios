@@ -343,6 +343,16 @@
         }
       }
     },
+    "Account": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cuenta"
+          }
+        }
+      }
+    },
     "Add a plan or next review": {
       "localizations": {
         "es": {
@@ -399,6 +409,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Agrega tu primera mascota para tener su historial en un solo lugar."
+          }
+        }
+      }
+    },
+    "Add your name": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Agrega tu nombre"
           }
         }
       }
@@ -1463,12 +1483,32 @@
         }
       }
     },
+    "Edit profile": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Editar perfil"
+          }
+        }
+      }
+    },
     "Ehrlichia (tick fever)": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
             "value": "Ehrlichia (fiebre por garrapata)"
+          }
+        }
+      }
+    },
+    "Email": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Correo electrónico"
           }
         }
       }
@@ -1713,6 +1753,16 @@
         }
       }
     },
+    "Full name": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nombre completo"
+          }
+        }
+      }
+    },
     "Gallery": {
       "localizations": {
         "es": {
@@ -1953,6 +2003,16 @@
         }
       }
     },
+    "Help & support": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ayuda y soporte"
+          }
+        }
+      }
+    },
     "Here with Sofía, a shelter volunteer": {
       "localizations": {
         "es": {
@@ -2043,6 +2103,16 @@
         }
       }
     },
+    "In cart": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En el carrito"
+          }
+        }
+      }
+    },
     "Independence": {
       "localizations": {
         "es": {
@@ -2129,6 +2199,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Resultados de laboratorio"
+          }
+        }
+      }
+    },
+    "Language": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Idioma"
           }
         }
       }
@@ -2953,12 +3033,25 @@
         }
       }
     },
+    "Pawkit %@": {
+      "shouldTranslate": false
+    },
     "Perfect for indoor life": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
             "value": "Ideal para vivir en interiores"
+          }
+        }
+      }
+    },
+    "Personal information": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Información personal"
           }
         }
       }
@@ -2989,6 +3082,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Mascotas"
+          }
+        }
+      }
+    },
+    "Phone": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Teléfono"
           }
         }
       }
@@ -3109,6 +3212,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Alimento premium para perro adulto 15 kg"
+          }
+        }
+      }
+    },
+    "Privacy Policy": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Política de privacidad"
           }
         }
       }
@@ -3423,6 +3536,36 @@
         }
       }
     },
+    "Sign out of Pawkit?": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Cerrar sesión en Pawkit?"
+          }
+        }
+      }
+    },
+    "Signed in with Apple": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sesión iniciada con Apple"
+          }
+        }
+      }
+    },
+    "Signed in with Google": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sesión iniciada con Google"
+          }
+        }
+      }
+    },
     "Sit": {
       "localizations": {
         "es": {
@@ -3573,6 +3716,16 @@
         }
       }
     },
+    "Support": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Soporte"
+          }
+        }
+      }
+    },
     "Tail": {
       "localizations": {
         "es": {
@@ -3629,6 +3782,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Paté suave de salmón y atún sin colorantes artificiales."
+          }
+        }
+      }
+    },
+    "Terms of Service": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Términos del servicio"
           }
         }
       }
@@ -3969,16 +4132,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tu carrito está vacío"
-          }
-        }
-      }
-    },
-    "Your profile is coming soon.": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tu perfil llegará pronto."
           }
         }
       }
