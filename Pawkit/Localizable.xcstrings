@@ -5896,6 +5896,42 @@
           }
         }
       }
+    },
+    "Upcoming appointments": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Próximas citas"
+          }
+        }
+      }
+    },
+    "See all appointments": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ver todas las citas"
+          }
+        }
+      }
+    },
+    "appointments.seeAll": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "See all"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ver todas"
+          }
+        }
+      }
     }
   },
   "version": "1.0"

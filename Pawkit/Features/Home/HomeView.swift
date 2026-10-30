@@ -7,6 +7,7 @@ import SwiftUI
 struct HomeView: View {
     @Environment(PetStore.self) private var store
     @State private var path = NavigationPath()
+    @State private var showsAppointments = false
     @AppStorage(UserProfile.nameKey) private var fullName = ""
 
     private static let headerFadeHeight: CGFloat = 14
@@ -76,12 +77,10 @@ struct HomeView: View {
             .toolbar(.hidden, for: .navigationBar)
             .tabBarRoot(pushed: !path.isEmpty)
             .navigationDestination(for: SettingsPage.self) { $0.destination }
+            .sheet(isPresented: $showsAppointments) {
+                UpcomingAppointmentsView(visits: HomeAgenda.visits(for: store.pets), pets: store.pets)
+            }
         }
-    }
-
-    private func tagStyle(for name: String) -> (fill: Color, text: Color) {
-        let index = store.pets.firstIndex { $0.name == name } ?? (name == HomeAgenda.fallbackNames.1 ? 1 : 0)
-        return Self.tagStyles[index % Self.tagStyles.count]
     }
 
     // MARK: - Encabezado
@@ -254,49 +253,8 @@ struct HomeView: View {
     // MARK: - Citas
 
     private var visits: some View {
-        let items = HomeAgenda.visits(for: store.pets)
-        return VStack(spacing: 22) {
-            ForEach(items) { visit in
-                HStack(spacing: 16) {
-                    visitImage(visit)
-                    VStack(alignment: .leading, spacing: 4) {
-                        Text(visit.title)
-                            .font(.body.weight(.semibold))
-                            .lineLimit(1)
-                        Text(verbatim: visit.vet)
-                            .font(.subheadline)
-                            .foregroundStyle(.secondary)
-                    }
-                    Spacer(minLength: 8)
-                    VStack(alignment: .trailing, spacing: 8) {
-                        Text(visit.date, format: .dateTime.month(.abbreviated).day())
-                            .font(.subheadline)
-                            .foregroundStyle(.secondary)
-                        let style = tagStyle(for: visit.petName)
-                        Text(verbatim: visit.petName)
-                            .font(.subheadline.weight(.semibold))
-                            .foregroundStyle(style.text)
-                            .padding(.horizontal, 14)
-                            .padding(.vertical, 5)
-                            .background(style.fill, in: Capsule())
-                    }
-                }
-            }
-        }
-    }
-
-    /// La foto de la mascota de la cita; sin foto, el ícono del tipo de visita.
-    @ViewBuilder private func visitImage(_ visit: UpcomingVisit) -> some View {
-        if let pet = store.pets.first(where: { $0.name == visit.petName }), pet.photo != nil {
-            PetAvatar(pet: pet, size: 64)
-                .overlay(Circle().strokeBorder(.white, lineWidth: 2))
-                .cardStyle(in: Circle(), border: .clear)
-        } else {
-            Image(systemName: visit.symbol)
-                .font(.system(size: 22, weight: .medium))
-                .foregroundStyle(Theme.green)
-                .frame(width: 64, height: 64)
-                .background(Theme.greenLight, in: Circle())
+        UpcomingAppointmentsSection(visits: HomeAgenda.visits(for: store.pets), pets: store.pets) {
+            showsAppointments = true
         }
     }
 
