@@ -73,6 +73,7 @@ struct HomeView: View {
                         .zIndex(10)
                 }
             }
+            .tabBarRoot(pushed: !path.isEmpty || openedProduct != nil)
             .navigationDestination(item: $openedProduct) { ProductDetailView(product: $0) }
             .navigationDestination(for: SettingsPage.self) { $0.destination }
             .fullScreenCover(isPresented: $showsAnatomy) {

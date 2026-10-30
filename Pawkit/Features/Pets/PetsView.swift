@@ -94,6 +94,7 @@ struct PetsView: View {
                     if let video = slide.video { LoopingVideoCache.shared.preload(video) }
                 }
             }
+            .tabBarRoot(pushed: !path.isEmpty || openedPost != nil)
             .navigationDestination(for: SettingsPage.self) { $0.destination }
             .navigationDestination(item: $openedPost) { id in
                 if case .post(let post)? = FeedCatalog.items.first(where: { $0.id == id }),

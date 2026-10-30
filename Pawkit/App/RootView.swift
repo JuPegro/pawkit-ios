@@ -3,12 +3,14 @@ import SwiftUI
 struct RootView: View {
     @Environment(CartStore.self) private var cart
     @State private var selection: AppTab = .home
+    @State private var visibility = TabBarVisibility()
 
     var body: some View {
         GeometryReader { proxy in
             // Con indicador de inicio la barra baja dentro de su zona, dejando aire sobre él;
             // sin indicador se separa un poco del borde.
             let drop: CGFloat = proxy.safeAreaInsets.bottom > 0 ? proxy.safeAreaInsets.bottom - 26 : -10
+            let showsBar = visibility.showsBar(for: selection)
 
             // Todas las pestañas quedan vivas para conservar su estado al cambiar.
             ZStack(alignment: .bottom) {
@@ -26,8 +28,12 @@ struct RootView: View {
                         .zIndex(isSelected ? 1 : 0)
                         .accessibilityHidden(!isSelected)
                         .environment(\.isTabActive, isSelected)
+                        .environment(\.tabID, tab)
+                        // Sin barra (páginas interiores) no se reserva su espacio.
+                        .environment(\.tabBarReservedSpace,
+                                     visibility.showsBar(for: tab) ? PawkitTabBar.height - drop + 8 : 0)
                 }
-                .environment(\.tabBarReservedSpace, PawkitTabBar.height - drop + 8)
+                .environment(\.tabBarVisibility, visibility)
 
                 // Difumina lo que pasa por debajo de la barra, hasta el borde de la pantalla.
                 // Ya es transparente a media barra para que el vidrio deje ver el contenido.
@@ -36,9 +42,13 @@ struct RootView: View {
                     .offset(y: proxy.safeAreaInsets.bottom)
                     // Por encima de la pestaña activa (zIndex 1).
                     .zIndex(2)
+                    .opacity(showsBar ? 1 : 0)
 
+                // Solo en las pantallas principales: baja y se esconde en las páginas interiores.
                 PawkitTabBar(selection: $selection, cartCount: cart.itemCount)
-                    .offset(y: drop)
+                    .offset(y: showsBar ? drop : drop + PawkitTabBar.height + proxy.safeAreaInsets.bottom + 20)
+                    .opacity(showsBar ? 1 : 0)
+                    .allowsHitTesting(showsBar)
                     .zIndex(3)
             }
         }

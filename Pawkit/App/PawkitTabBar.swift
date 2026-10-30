@@ -24,19 +24,58 @@ enum AppTab: Hashable, CaseIterable {
     }
 }
 
+/// Si la pantalla principal de cada pestaña está a la vista. La barra solo se muestra en las
+/// pantallas principales: al entrar a una página interior se esconde.
+@Observable
+final class TabBarVisibility {
+    var rootsOnScreen: [AppTab: Bool] = [:]
+
+    func showsBar(for tab: AppTab) -> Bool { rootsOnScreen[tab] ?? true }
+}
+
 extension EnvironmentValues {
     /// Alto que el contenido debe dejar libre abajo para no quedar tapado por la barra.
     @Entry var tabBarReservedSpace: CGFloat = PawkitTabBar.height
+    @Entry var tabBarVisibility: TabBarVisibility?
+    /// Pestaña a la que pertenece la vista.
+    @Entry var tabID: AppTab?
     /// Si la pestaña que contiene la vista es la que está en pantalla.
     @Entry var isTabActive: Bool = true
 }
 
 extension View {
+    /// Marca la pantalla principal de una pestaña: mientras está a la vista se muestra la barra;
+    /// al empujar otra página encima (deja de estar a la vista) la barra se esconde.
+    /// `pushed` (si la pestaña sabe que hay una página encima) esconde la barra al instante, sin
+    /// esperar a que termine la animación de entrada.
+    func tabBarRoot(pushed: Bool = false) -> some View {
+        modifier(TabBarRoot(pushed: pushed))
+    }
+
     /// Reserva el espacio de la barra flotante. Se aplica dentro del NavigationStack,
     /// sobre el ScrollView o List, porque el NavigationStack no propaga insets externos.
     /// `adjust` agranda (negativo) o achica el área visible respecto a la barra.
     func reservesTabBarSpace(adjust: CGFloat = 0) -> some View {
         modifier(TabBarSpace(adjust: adjust))
+    }
+}
+
+private struct TabBarRoot: ViewModifier {
+    var pushed: Bool
+
+    @Environment(\.tabBarVisibility) private var visibility
+    @Environment(\.tabID) private var tab
+
+    func body(content: Content) -> some View {
+        content
+            .onAppear { set(!pushed) }
+            .onDisappear { set(false) }
+            .onChange(of: pushed) { set(!pushed) }
+    }
+
+    private func set(_ onScreen: Bool) {
+        guard let tab else { return }
+        withAnimation(.snappy) { visibility?.rootsOnScreen[tab] = onScreen }
     }
 }
 

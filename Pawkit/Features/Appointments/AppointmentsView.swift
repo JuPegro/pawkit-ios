@@ -10,6 +10,7 @@ struct AppointmentsView: View {
             )
             .reservesTabBarSpace()
             .navigationTitle("Appointments")
+            .tabBarRoot()
         }
     }
 }

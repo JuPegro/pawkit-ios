@@ -43,6 +43,7 @@ struct CartView: View {
             }
             .reservesTabBarSpace()
             .navigationTitle("Cart")
+            .tabBarRoot()
         }
     }
 }
