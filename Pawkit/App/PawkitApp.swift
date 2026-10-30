@@ -8,6 +8,8 @@ struct PawkitApp: App {
     @State private var showsSplash = true
     /// Proveedor con el que se inició sesión; vacío si no hay sesión.
     @AppStorage("signInProvider") private var signInProvider = ""
+    /// Idioma elegido en Perfil › Idioma; vacío = el del teléfono.
+    @AppStorage(AppLanguage.key) private var language = ""
 
     var body: some Scene {
         WindowGroup {
@@ -30,6 +32,7 @@ struct PawkitApp: App {
             }
             // Sin barras de scroll en toda la app (listas, scrolls y carruseles).
             .scrollIndicators(.hidden)
+            .environment(\.locale, AppLanguage.locale(for: language))
         }
     }
 }

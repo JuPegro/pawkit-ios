@@ -26,3 +26,17 @@ struct LocalizationTests {
         #expect(String.localizedStringWithFormat(esFormat, 3) == "3 años")
     }
 }
+
+struct AppLanguageTests {
+    @Test func offersTheTranslatedLanguages() {
+        #expect(AppLanguage.available.contains("en"))
+        #expect(AppLanguage.available.contains("es"))
+        #expect(!AppLanguage.available.contains("Base"))
+        #expect(AppLanguage.nativeName("es") == "Español")
+    }
+
+    @Test func emptyChoiceFollowsThePhone() {
+        #expect(AppLanguage.locale(for: "") == .autoupdatingCurrent)
+        #expect(AppLanguage.locale(for: "es").identifier == "es")
+    }
+}

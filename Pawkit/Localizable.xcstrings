@@ -3376,6 +3376,16 @@
         }
       }
     },
+    "Phone language": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Idioma del teléfono"
+          }
+        }
+      }
+    },
     "Photo": {
       "localizations": {
         "es": {
@@ -3686,6 +3696,16 @@
         }
       }
     },
+    "Same as your iPhone": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El mismo de tu iPhone"
+          }
+        }
+      }
+    },
     "Save": {
       "localizations": {
         "es": {
@@ -3972,6 +3992,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Corto y suave"
+          }
+        }
+      }
+    },
+    "Some texts update the next time you open Pawkit.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Algunos textos se actualizan la próxima vez que abras Pawkit."
           }
         }
       }

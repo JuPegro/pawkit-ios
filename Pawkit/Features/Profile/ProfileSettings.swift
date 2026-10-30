@@ -2,7 +2,7 @@ import SwiftUI
 
 /// Páginas de ajustes que se abren desde el Perfil.
 enum SettingsPage: Hashable {
-    case security, notifications, connections, privacy, support
+    case security, notifications, connections, privacy, language, support
     #if DEBUG
     case development
     #endif
@@ -15,6 +15,7 @@ extension SettingsPage {
         case .notifications: NotificationSettingsView()
         case .connections: ConnectionsView()
         case .privacy: DataPrivacyView()
+        case .language: LanguageSettingsView()
         case .support: SupportView()
         #if DEBUG
         case .development: DevelopmentModeView()
@@ -294,6 +295,83 @@ struct DataPrivacyView: View {
         } message: {
             Text("This can't be undone.")
         }
+    }
+}
+
+// MARK: - Idioma
+
+/// Idioma de la app: por defecto el del teléfono; el usuario puede elegir otro de los traducidos.
+enum AppLanguage {
+    /// Código elegido ("en", "es"…); vacío = el del teléfono.
+    static let key = "appLanguage"
+
+    /// Idiomas a los que está traducida la app, según el paquete.
+    static var available: [String] {
+        Bundle.main.localizations.filter { $0 != "Base" }.sorted()
+    }
+
+    /// Locale que se inyecta en la app para el idioma elegido.
+    static func locale(for code: String) -> Locale {
+        code.isEmpty ? .autoupdatingCurrent : Locale(identifier: code)
+    }
+
+    /// Guarda la elección también en `AppleLanguages`, para que los textos que se resuelven fuera
+    /// de SwiftUI (`String(localized:)`) usen el mismo idioma desde el próximo arranque.
+    static func apply(_ code: String) {
+        if code.isEmpty {
+            UserDefaults.standard.removeObject(forKey: "AppleLanguages")
+        } else {
+            UserDefaults.standard.set([code], forKey: "AppleLanguages")
+        }
+    }
+
+    /// Nombre del idioma en su propio idioma, p. ej. "Español".
+    static func nativeName(_ code: String) -> String {
+        Locale(identifier: code).localizedString(forLanguageCode: code)?.localizedCapitalized ?? code
+    }
+}
+
+struct LanguageSettingsView: View {
+    @AppStorage(AppLanguage.key) private var language = ""
+    @Environment(\.locale) private var locale
+
+    var body: some View {
+        SettingsScreen(title: "Language") {
+            SettingsCard {
+                option("", title: Text("Phone language"), subtitle: Text("Same as your iPhone"))
+                ForEach(AppLanguage.available, id: \.self) { code in
+                    SettingsDivider()
+                    option(code, title: Text(verbatim: AppLanguage.nativeName(code)),
+                           subtitle: Text(verbatim: locale.localizedString(forLanguageCode: code)?.localizedCapitalized ?? code))
+                }
+            }
+            SettingsNote("Some texts update the next time you open Pawkit.")
+        }
+    }
+
+    private func option(_ code: String, title: Text, subtitle: Text) -> some View {
+        Button {
+            withAnimation(.snappy) { language = code }
+            AppLanguage.apply(code)
+        } label: {
+            HStack {
+                VStack(alignment: .leading, spacing: 1) {
+                    title.font(.subheadline)
+                    subtitle.font(.caption).foregroundStyle(.secondary)
+                }
+                Spacer()
+                if language == code {
+                    Image(systemName: "checkmark")
+                        .font(.subheadline.weight(.bold))
+                        .foregroundStyle(Theme.green)
+                }
+            }
+            .padding(.horizontal, 16)
+            .frame(minHeight: 54)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityAddTraits(language == code ? .isSelected : [])
     }
 }
 

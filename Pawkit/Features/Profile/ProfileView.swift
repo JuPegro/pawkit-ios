@@ -5,7 +5,6 @@ import SwiftUI
 struct ProfileView: View {
     @Environment(PetStore.self) private var pets
     @Environment(RecentlyViewedStore.self) private var recentlyViewed
-    @Environment(\.openURL) private var openURL
 
     @AppStorage("signInProvider") private var signInProvider = ""
     @AppStorage(UserProfile.nameKey) private var name = ""
@@ -301,13 +300,7 @@ struct ProfileView: View {
                 SettingsDivider()
                 settingsLink(.privacy, "Data & privacy", symbol: "lock.fill")
                 SettingsDivider()
-                Button {
-                    if let url = URL(string: UIApplication.openSettingsURLString) { openURL(url) }
-                } label: {
-                    SettingsRow(label: SettingsLabel(title: "Language", symbol: "globe.americas.fill"),
-                                value: Text(verbatim: currentLanguage))
-                }
-                .buttonStyle(.plain)
+                settingsLink(.language, "Language", symbol: "globe.americas.fill")
                 #if DEBUG
                 SettingsDivider()
                 settingsLink(.development, "Development mode", symbol: "chevron.left.forwardslash.chevron.right")
@@ -353,11 +346,6 @@ struct ProfileView: View {
     }
 
     // MARK: - Datos
-
-    private var currentLanguage: String {
-        let code = Locale.current.language.languageCode?.identifier ?? "en"
-        return Locale.current.localizedString(forLanguageCode: code)?.localizedCapitalized ?? code
-    }
 
     private var appVersion: String {
         Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "1.0"
