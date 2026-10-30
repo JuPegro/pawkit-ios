@@ -6,21 +6,21 @@ struct BookAppointmentCard: View {
 
     var body: some View {
         Button(action: action) {
-            Group {
-                if dynamicType.isAccessibilitySize {
-                    VStack(alignment: .leading, spacing: 14) {
-                        description
-                        bookingLabel
-                    }
-                } else {
-                    HStack(spacing: 14) {
-                        description
-                        bookingLabel
-                    }
+            HStack(spacing: 4) {
+                description
+                    .padding(.vertical, 18)
+                    .padding(.leading, 18)
+                if !dynamicType.isAccessibilitySize {
+                    Image(decorative: "booking-pets")
+                        .renderingMode(.original)
+                        .resizable()
+                        .scaledToFit()
+                        .frame(width: 116, height: 108, alignment: .bottom)
+                        .padding(.trailing, 6)
                 }
             }
-            .padding(18)
-            .frame(maxWidth: .infinity, minHeight: 100, alignment: .leading)
+            .padding(.trailing, dynamicType.isAccessibilitySize ? 18 : 0)
+            .frame(maxWidth: .infinity, minHeight: 108, alignment: .leading)
             .background(Color(.systemBackground))
             .cardStyle(cornerRadius: 22)
             .contentShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
@@ -35,7 +35,7 @@ struct BookAppointmentCard: View {
                 .font(.subheadline.weight(.semibold))
                 .foregroundStyle(.primary)
                 .fixedSize(horizontal: false, vertical: true)
-            Text("Check-ups, vaccines & more")
+            Text("Schedule a new visit for your pet.")
                 .font(.caption)
                 .foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
@@ -43,16 +43,6 @@ struct BookAppointmentCard: View {
         .frame(maxWidth: .infinity, alignment: .leading)
     }
 
-    private var bookingLabel: some View {
-        Text("Book")
-            .font(.caption.weight(.semibold))
-            .foregroundStyle(.white)
-            .padding(.horizontal, 18)
-            .frame(minHeight: 40)
-            .background(Theme.green, in: Capsule())
-            .fixedSize(horizontal: true, vertical: false)
-            .accessibilityHidden(true)
-    }
 }
 
 private struct AppointmentCardButtonStyle: ButtonStyle {
