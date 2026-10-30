@@ -29,4 +29,10 @@ struct UserProfileTests {
         #expect(UserProfile.initials(from: "Luna") == "L")
         #expect(UserProfile.initials(from: "   ") == "")
     }
+
+    @Test func avatarAlwaysShowsLetters() {
+        #expect(UserProfile.avatarInitials(name: "Ana Gómez", email: "x@y.com") == "AG")
+        #expect(UserProfile.avatarInitials(name: "", email: "luna@example.com") == "L")
+        #expect(UserProfile.avatarInitials(name: " ", email: "") == "JP")
+    }
 }

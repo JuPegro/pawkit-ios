@@ -50,7 +50,6 @@ struct RootView: View {
         case .home: HomeView()
         case .pets: PetsView()
         case .appointments: AppointmentsView()
-        case .profile: ProfileView()
         case .cart: CartView()
         }
     }

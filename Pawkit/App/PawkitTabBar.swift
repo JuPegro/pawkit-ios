@@ -1,16 +1,15 @@
 import SwiftUI
 
 enum AppTab: Hashable, CaseIterable {
-    case home, pets, appointments, profile, cart
+    case home, pets, appointments, cart
 
-    static let barTabs: [AppTab] = [.home, .pets, .appointments, .profile]
+    static let barTabs: [AppTab] = [.home, .pets, .appointments]
 
     var title: LocalizedStringResource {
         switch self {
         case .home: "Home"
         case .pets: "Pets"
         case .appointments: "Appointments"
-        case .profile: "Profile"
         case .cart: "Cart"
         }
     }
@@ -20,7 +19,6 @@ enum AppTab: Hashable, CaseIterable {
         case .home: .home
         case .pets: .paw
         case .appointments: .calendar
-        case .profile: .user
         case .cart: .buy
         }
     }
@@ -108,11 +106,12 @@ struct PawkitTabBar: View {
                         .frame(width: Self.itemSize, height: Self.itemSize)
                         .background {
                             if selection == tab {
-                                Circle()
-                                    .fill(.white)
-                                    // Sin borde gris: sobre el vidrio solo lleva la sombra suave.
-                                    .cardStyle(in: Circle(), border: .clear)
-                                    .matchedGeometryEffect(id: "indicator", in: indicator)
+                                // Burbuja de vidrio en su propio grupo, para que no se funda con
+                                // el vidrio de la cápsula.
+                                GlassGroup(spacing: 0) {
+                                    Color.clear.glassBackground(in: Circle())
+                                }
+                                .matchedGeometryEffect(id: "indicator", in: indicator)
                             }
                         }
                         .contentShape(Circle())

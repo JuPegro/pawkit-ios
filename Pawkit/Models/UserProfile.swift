@@ -12,4 +12,13 @@ enum UserProfile {
         let letters = [words.first, words.count > 1 ? words.last : nil].compactMap { $0?.first }
         return String(letters).uppercased()
     }
+
+    /// Iniciales a mostrar: del nombre, si no la primera letra del correo y, mientras no haya
+    /// datos de la cuenta real, "JP" de relleno.
+    static func avatarInitials(name: String, email: String) -> String {
+        let fromName = initials(from: name)
+        if !fromName.isEmpty { return fromName }
+        if let letter = email.first(where: \.isLetter) { return String(letter).uppercased() }
+        return "JP"
+    }
 }

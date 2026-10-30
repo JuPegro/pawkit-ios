@@ -17,6 +17,7 @@ struct PetsView: View {
     @State private var segment: PetsSegment = .forYou
     @State private var searchText = ""
     @State private var isAddingPet = false
+    @State private var showsProfile = false
     @State private var openedPost: FeedPost.ID?
     @Namespace private var segmentIndicator
 
@@ -93,6 +94,7 @@ struct PetsView: View {
                     if let video = slide.video { LoopingVideoCache.shared.preload(video) }
                 }
             }
+            .navigationDestination(isPresented: $showsProfile) { ProfileView() }
             .navigationDestination(item: $openedPost) { id in
                 if case .post(let post)? = FeedCatalog.items.first(where: { $0.id == id }),
                    let pet = post.pet, let profile = pet.profile {
@@ -109,7 +111,8 @@ struct PetsView: View {
 
     private var header: some View {
         HStack(spacing: 8) {
-            UserAvatar()
+            Button { showsProfile = true } label: { UserAvatar() }
+                .buttonStyle(.plain)
 
             HStack(spacing: 8) {
                 IconlyImage(.search, size: 18)

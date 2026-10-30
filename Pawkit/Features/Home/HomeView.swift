@@ -17,6 +17,7 @@ struct HomeView: View {
     #else
     @State private var showsAnatomy = false
     #endif
+    @State private var showsProfile = false
 
     private var query: String { searchText.trimmingCharacters(in: .whitespaces) }
 
@@ -72,6 +73,7 @@ struct HomeView: View {
                 }
             }
             .navigationDestination(item: $openedProduct) { ProductDetailView(product: $0) }
+            .navigationDestination(isPresented: $showsProfile) { ProfileView() }
             .fullScreenCover(isPresented: $showsAnatomy) {
                 AnatomyView()
             }
@@ -111,9 +113,11 @@ struct HomeView: View {
 
     private var header: some View {
         HStack {
-            // Avatar del usuario (como en Mascotas). Body Analysis vuelve a este menú cuando se active.
+            // Avatar del usuario (como en Mascotas): abre el Perfil. Con Body Analysis activo es
+            // un menú con las dos opciones.
             if showsBodyAnalysis {
                 Menu {
+                    Button("Profile", systemImage: "person") { showsProfile = true }
                     Button {
                         showsAnatomy = true
                     } label: {
@@ -123,7 +127,8 @@ struct HomeView: View {
                     UserAvatar(size: 38)
                 }
             } else {
-                UserAvatar(size: 38)
+                Button { showsProfile = true } label: { UserAvatar(size: 38) }
+                    .buttonStyle(.plain)
             }
             Spacer()
             PawkitLogo(size: 30, dotColor: .white, showsMark: false,

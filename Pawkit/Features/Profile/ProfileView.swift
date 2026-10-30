@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Pestaña Perfil: cuenta, aviso para agregar teléfono, mascotas y seguidos, vistos
+/// Perfil (se abre tocando el avatar del encabezado): cuenta, aviso para agregar teléfono, mascotas y seguidos, vistos
 /// recientemente, ajustes y cerrar sesión. Tarjetas blancas limpias sobre el fondo verde.
 struct ProfileView: View {
     @Environment(PetStore.self) private var pets
@@ -36,41 +36,41 @@ struct ProfileView: View {
     }()
 
     var body: some View {
-        NavigationStack {
-            ScrollView {
-                VStack(alignment: .leading, spacing: 14) {
-                    accountCard
-                    if phone.isEmpty { phoneCard }
-                    HStack(spacing: 14) {
-                        petsTile
-                        followingTile
-                    }
-                    if !recentlyViewed.products.isEmpty { recentlyViewedSection }
-                    settingsSection
-                    footer
+        ScrollView {
+            VStack(alignment: .leading, spacing: 14) {
+                accountCard
+                if phone.isEmpty { phoneCard }
+                HStack(spacing: 14) {
+                    petsTile
+                    followingTile
                 }
-                .padding(.horizontal, 16)
-                .padding(.top, 12)
-                // Espacio extra para que el pie suba bien por encima de la barra de pestañas.
-                .padding(.bottom, 40)
+                if !recentlyViewed.products.isEmpty { recentlyViewedSection }
+                settingsSection
+                footer
             }
-            .background(alignment: .top) {
-                HomeBackground()
-                    .frame(height: 900)
-                    .padding(.top, -260)
-                    .allowsHitTesting(false)
-            }
-            .background(Color(.systemGroupedBackground))
-            .reservesTabBarSpace()
-            .toolbar(.hidden, for: .navigationBar)
-            .navigationDestination(item: $openedProduct) { ProductDetailView(product: $0) }
-            .navigationDestination(for: SettingsPage.self) { $0.destination }
-            .sheet(isPresented: $isEditing) { PersonalInfoView() }
-            .sheet(isPresented: $isAddingPet) { AddPetView() }
-            .confirmationDialog("Sign out of Pawkit?", isPresented: $confirmsSignOut, titleVisibility: .visible) {
-                Button("Sign out", role: .destructive) {
-                    withAnimation(.easeInOut(duration: 0.35)) { signInProvider = "" }
-                }
+            .padding(.horizontal, 16)
+            .padding(.top, 12)
+            // Espacio extra para que el pie suba bien por encima de la barra de pestañas.
+            .padding(.bottom, 40)
+        }
+        .background(alignment: .top) {
+            HomeBackground()
+                .frame(height: 900)
+                .padding(.top, -260)
+                .allowsHitTesting(false)
+        }
+        .background(Color(.systemGroupedBackground))
+        .reservesTabBarSpace()
+        // Solo el botón de volver flotando sobre el fondo, sin título ni barra.
+        .toolbarBackground(.hidden, for: .navigationBar)
+        .navigationBarTitleDisplayMode(.inline)
+        .navigationDestination(item: $openedProduct) { ProductDetailView(product: $0) }
+        .navigationDestination(for: SettingsPage.self) { $0.destination }
+        .sheet(isPresented: $isEditing) { PersonalInfoView() }
+        .sheet(isPresented: $isAddingPet) { AddPetView() }
+        .confirmationDialog("Sign out of Pawkit?", isPresented: $confirmsSignOut, titleVisibility: .visible) {
+            Button("Sign out", role: .destructive) {
+                withAnimation(.easeInOut(duration: 0.35)) { signInProvider = "" }
             }
         }
     }
@@ -344,7 +344,7 @@ struct ProfileView: View {
             .underline()
             HStack(spacing: 4) {
                 Text("By")
-                Text(verbatim: "Jupegro")
+                Text(verbatim: "JuPegro")
                     .font(.footnote.weight(.heavy).italic())
                     .foregroundStyle(.primary)
             }
@@ -421,7 +421,7 @@ struct PersonalInfoView: View {
 }
 
 #Preview {
-    ProfileView()
+    NavigationStack { ProfileView() }
         .environment(PetStore.preview)
         .environment(CartStore())
         .environment(RecentlyViewedStore())
