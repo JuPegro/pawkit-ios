@@ -199,13 +199,7 @@ struct ProfileView: View {
                         }
                     } else {
                         ForEach(Array(pets.pets.prefix(3).enumerated()), id: \.element.id) { index, pet in
-                            bubble(index) {
-                                Image(systemName: pet.species.symbol)
-                                    .font(.subheadline)
-                                    .foregroundStyle(Theme.green)
-                                    .frame(maxWidth: .infinity, maxHeight: .infinity)
-                                    .background(Theme.greenLight)
-                            }
+                            bubble(index) { PetAvatar(pet: pet, size: 38) }
                         }
                     }
                 }

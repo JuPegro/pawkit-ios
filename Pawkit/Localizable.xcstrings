@@ -503,6 +503,16 @@
         }
       }
     },
+    "Add date": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Agregar fecha"
+          }
+        }
+      }
+    },
     "Add gender": {
       "localizations": {
         "es": {
@@ -539,6 +549,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Agregar teléfono"
+          }
+        }
+      }
+    },
+    "Add photo": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Agregar foto"
           }
         }
       }
@@ -1302,6 +1322,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Los gatos lo ven como presa"
+          }
+        }
+      }
+    },
+    "Change photo": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cambiar foto"
           }
         }
       }
@@ -3769,6 +3799,16 @@
         }
       }
     },
+    "Pet's name": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nombre de tu mascota"
+          }
+        }
+      }
+    },
     "Pets": {
       "localizations": {
         "es": {
@@ -4209,6 +4249,16 @@
         }
       }
     },
+    "Save pet": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guardar mascota"
+          }
+        }
+      }
+    },
     "Saved": {
       "localizations": {
         "es": {
@@ -4565,6 +4615,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Algunos textos se actualizan la próxima vez que abras Pawkit."
+          }
+        }
+      }
+    },
+    "Spayed or neutered": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esterilizado"
           }
         }
       }
@@ -5175,6 +5235,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Aquí verás tus próximas citas en la veterinaria."
+          }
+        }
+      }
+    },
+    "Your vet can add the rest of their records after the first visit.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tu veterinario puede completar su historial después de la primera visita."
           }
         }
       }

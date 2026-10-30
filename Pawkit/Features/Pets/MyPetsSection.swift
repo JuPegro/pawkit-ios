@@ -47,11 +47,7 @@ private struct PetRow: View {
 
     var body: some View {
         HStack(spacing: 12) {
-            Image(systemName: pet.species.symbol)
-                .font(.title2)
-                .foregroundStyle(Theme.green)
-                .frame(width: 44, height: 44)
-                .background(Theme.greenLight, in: Circle())
+            PetAvatar(pet: pet)
             VStack(alignment: .leading) {
                 Text(pet.name).font(.headline)
                 Text("\(pet.breed) · \(Text("\(pet.age()) years"))")

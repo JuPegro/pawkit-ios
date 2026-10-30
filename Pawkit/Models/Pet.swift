@@ -24,19 +24,46 @@ enum Species: String, CaseIterable, Identifiable, Codable {
     }
 }
 
+enum PetSex: String, CaseIterable, Identifiable, Codable {
+    case female, male
+
+    var id: String { rawValue }
+
+    var title: LocalizedStringResource {
+        switch self {
+        case .female: "Female"
+        case .male: "Male"
+        }
+    }
+}
+
 struct Pet: Identifiable, Hashable, Codable {
     let id: UUID
     var name: String
     var species: Species
     var breed: String
     var birthDate: Date
+    var sex: PetSex?
+    /// Siempre en kilos; la vista lo muestra en libras si el teléfono usa el sistema imperial.
+    var weightKg: Double?
+    var isNeutered = false
+    var microchip = ""
+    /// Foto ya reducida (JPEG), para la tarjeta y el avatar de la mascota.
+    var photo: Data?
 
-    init(id: UUID = UUID(), name: String, species: Species, breed: String, birthDate: Date) {
+    init(id: UUID = UUID(), name: String, species: Species, breed: String, birthDate: Date,
+         sex: PetSex? = nil, weightKg: Double? = nil, isNeutered: Bool = false, microchip: String = "",
+         photo: Data? = nil) {
         self.id = id
         self.name = name
         self.species = species
         self.breed = breed
         self.birthDate = birthDate
+        self.sex = sex
+        self.weightKg = weightKg
+        self.isNeutered = isNeutered
+        self.microchip = microchip
+        self.photo = photo
     }
 
     func age(at date: Date = .now, calendar: Calendar = .current) -> Int {

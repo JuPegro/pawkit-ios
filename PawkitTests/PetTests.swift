@@ -12,6 +12,14 @@ struct PetTests {
         #expect(pet.age(at: reference, calendar: calendar) == 5)
     }
 
+    @Test func newDetailsAreOptionalAndEncode() throws {
+        let pet = Pet(name: "Luna", species: .dog, breed: "", birthDate: .now,
+                      sex: .female, weightKg: 12.5, isNeutered: true, microchip: "985 1234")
+        let restored = try JSONDecoder().decode(Pet.self, from: JSONEncoder().encode(pet))
+        #expect(restored == pet)
+        #expect(Pet(name: "Kiwi", species: .bird, breed: "", birthDate: .now).sex == nil)
+    }
+
     @Test func storeAddsAndRemovesPets() {
         let store = PetStore()
         store.add(Pet(name: "Michi", species: .cat, breed: "Siamés", birthDate: .now))
