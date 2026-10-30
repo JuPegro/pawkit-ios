@@ -111,21 +111,22 @@ struct HomeView: View {
 
     private var header: some View {
         HStack {
-            Menu {
-                Button {
-                    showsAnatomy = true
+            if Self.showsBodyAnalysis {
+                Menu {
+                    Button {
+                        showsAnatomy = true
+                    } label: {
+                        Label("Body Analysis", systemImage: "dog")
+                    }
                 } label: {
-                    Label("Body Analysis", systemImage: "dog")
+                    menuIcon
                 }
-            } label: {
-                Image(systemName: "line.3.horizontal")
-                    .font(.system(size: 17, weight: .semibold))
-                    .foregroundStyle(.primary)
-                    .frame(width: 38, height: 38)
-                    .background(Color(.systemBackground))
-                    .cardStyle(in: Circle(), border: .white, borderWidth: 1.5)
+                .accessibilityLabel("Menu")
+            } else {
+                Button {} label: { menuIcon }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel("Menu")
             }
-            .accessibilityLabel("Menu")
             Spacer()
             PawkitLogo(size: 30, dotColor: .white, showsMark: false,
                        outline: AnyShapeStyle(LinearGradient(colors: [Theme.green, Theme.greenDark],
@@ -142,6 +143,18 @@ struct HomeView: View {
         }
         .padding(.horizontal, 16)
         .padding(.top, 4)
+    }
+
+    /// Body Analysis está oculto por ahora; en Debug se abre con `--preview-anatomy`.
+    private static let showsBodyAnalysis = false
+
+    private var menuIcon: some View {
+        Image(systemName: "line.3.horizontal")
+            .font(.system(size: 17, weight: .semibold))
+            .foregroundStyle(.primary)
+            .frame(width: 38, height: 38)
+            .background(Color(.systemBackground))
+            .cardStyle(in: Circle(), border: .white, borderWidth: 1.5)
     }
 
     private func circleButton(systemImage: String? = nil, icon: Iconly? = nil,
