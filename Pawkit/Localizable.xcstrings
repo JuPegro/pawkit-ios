@@ -1,6 +1,12 @@
 {
   "sourceLanguage": "en",
   "strings": {
+    "": {
+      "shouldTranslate": false
+    },
+    " ": {
+      "shouldTranslate": false
+    },
     "%@ %@ since last month": {
       "localizations": {
         "es": {
@@ -247,6 +253,16 @@
         }
       }
     },
+    "A finding description is required for follow-up or finding status.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Describe el hallazgo para registrar un hallazgo o seguimiento."
+          }
+        }
+      }
+    },
     "A large cage and daily time out of it": {
       "localizations": {
         "es": {
@@ -287,6 +303,16 @@
         }
       }
     },
+    "Abdomen": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abdomen"
+          }
+        }
+      }
+    },
     "About this product": {
       "localizations": {
         "es": {
@@ -313,6 +339,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Accesorios"
+          }
+        }
+      }
+    },
+    "Add a plan or next review": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Añade el plan o la próxima revisión"
           }
         }
       }
@@ -497,6 +533,36 @@
         }
       }
     },
+    "Assess region": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Evaluar región"
+          }
+        }
+      }
+    },
+    "Assessment history": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Historial de evaluaciones"
+          }
+        }
+      }
+    },
+    "Assessment status": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Estado de la evaluación"
+          }
+        }
+      }
+    },
     "At a glance": {
       "localizations": {
         "es": {
@@ -513,6 +579,36 @@
           "stringUnit": {
             "state": "translated",
             "value": "En el refugio desde"
+          }
+        }
+      }
+    },
+    "Back": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Atrás"
+          }
+        }
+      }
+    },
+    "Back region": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Espalda"
+          }
+        }
+      }
+    },
+    "Back view": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Espalda"
           }
         }
       }
@@ -587,6 +683,16 @@
         }
       }
     },
+    "Bilateral": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bilateral"
+          }
+        }
+      }
+    },
     "Bird": {
       "localizations": {
         "es": {
@@ -633,6 +739,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Amazona de frente azul"
+          }
+        }
+      }
+    },
+    "Body Analysis": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Análisis corporal"
           }
         }
       }
@@ -907,6 +1023,16 @@
         }
       }
     },
+    "Choose patient": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elegir paciente"
+          }
+        }
+      }
+    },
     "Cinnamon and white": {
       "localizations": {
         "es": {
@@ -927,12 +1053,42 @@
         }
       }
     },
+    "Clear all": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Borrar todo"
+          }
+        }
+      }
+    },
+    "Clinical impression / diagnosis": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impresión clínica / diagnóstico"
+          }
+        }
+      }
+    },
     "Close": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
             "value": "Cerrar"
+          }
+        }
+      }
+    },
+    "Close search": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cerrar búsqueda"
           }
         }
       }
@@ -1047,6 +1203,16 @@
         }
       }
     },
+    "Could not save assessment": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se pudo guardar la evaluación"
+          }
+        }
+      }
+    },
     "Cozy cat bed": {
       "localizations": {
         "es": {
@@ -1147,6 +1313,26 @@
         }
       }
     },
+    "Describe the finding before saving this status.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Describe el hallazgo antes de guardar este estado."
+          }
+        }
+      }
+    },
+    "Describe the observed finding": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Describe el hallazgo observado"
+          }
+        }
+      }
+    },
     "Dewormed %@": {
       "localizations": {
         "es": {
@@ -1207,6 +1393,16 @@
         }
       }
     },
+    "Done": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Listo"
+          }
+        }
+      }
+    },
     "Due %@": {
       "localizations": {
         "es": {
@@ -1257,6 +1453,16 @@
         }
       }
     },
+    "Edit assessment": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Editar evaluación"
+          }
+        }
+      }
+    },
     "Ehrlichia (tick fever)": {
       "localizations": {
         "es": {
@@ -1283,6 +1489,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Energía"
+          }
+        }
+      }
+    },
+    "Enter a clinical impression manually": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Introduce la impresión clínica manualmente"
           }
         }
       }
@@ -1397,6 +1613,16 @@
         }
       }
     },
+    "Finding recorded": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hallazgo registrado"
+          }
+        }
+      }
+    },
     "First check-up": {
       "localizations": {
         "es": {
@@ -1413,6 +1639,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Champú antipulgas 500 ml"
+          }
+        }
+      }
+    },
+    "Follow-up": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seguimiento"
           }
         }
       }
@@ -1447,12 +1683,32 @@
         }
       }
     },
+    "Forelimbs": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Patas delanteras"
+          }
+        }
+      }
+    },
     "Friendly dog walking": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
             "value": "Paseos para tu perro"
+          }
+        }
+      }
+    },
+    "Front": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Frente"
           }
         }
       }
@@ -1627,6 +1883,16 @@
         }
       }
     },
+    "Head": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cabeza"
+          }
+        }
+      }
+    },
     "Head scratches are his love language": {
       "localizations": {
         "es": {
@@ -1693,6 +1959,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Aquí con Sofía, voluntaria del refugio"
+          }
+        }
+      }
+    },
+    "Hindlimbs": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Patas traseras"
           }
         }
       }
@@ -1877,12 +2153,32 @@
         }
       }
     },
+    "Laterality": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lateralidad"
+          }
+        }
+      }
+    },
     "Learning to walk on leash": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
             "value": "Aprendiendo a caminar con correa"
+          }
+        }
+      }
+    },
+    "Left": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lateral"
           }
         }
       }
@@ -2107,6 +2403,16 @@
         }
       }
     },
+    "Midline": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Línea media"
+          }
+        }
+      }
+    },
     "Mild allergy": {
       "localizations": {
         "es": {
@@ -2247,6 +2553,16 @@
         }
       }
     },
+    "Neck": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cuello"
+          }
+        }
+      }
+    },
     "Needs a slow introduction": {
       "localizations": {
         "es": {
@@ -2347,6 +2663,26 @@
         }
       }
     },
+    "No assessment recorded for this region.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No hay una evaluación registrada para esta región."
+          }
+        }
+      }
+    },
+    "No findings": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sin hallazgos"
+          }
+        }
+      }
+    },
     "No pets": {
       "localizations": {
         "es": {
@@ -2363,6 +2699,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Aún no hay publicaciones"
+          }
+        }
+      }
+    },
+    "No recent searches": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sin búsquedas recientes"
           }
         }
       }
@@ -2407,12 +2753,62 @@
         }
       }
     },
+    "Not assessed": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sin evaluar"
+          }
+        }
+      }
+    },
+    "Not linked to a pet": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sin vincular a una mascota"
+          }
+        }
+      }
+    },
+    "Notes saved on this device": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notas guardadas en este dispositivo"
+          }
+        }
+      }
+    },
     "Notifications": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
             "value": "Notificaciones"
+          }
+        }
+      }
+    },
+    "OK": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aceptar"
+          }
+        }
+      }
+    },
+    "Observed finding": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hallazgo observado"
           }
         }
       }
@@ -2537,6 +2933,36 @@
         }
       }
     },
+    "Patient": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paciente"
+          }
+        }
+      }
+    },
+    "Patient's left": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Izquierda del paciente"
+          }
+        }
+      }
+    },
+    "Patient's right": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Derecha del paciente"
+          }
+        }
+      }
+    },
     "Perfect for indoor life": {
       "localizations": {
         "es": {
@@ -2583,6 +3009,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Foto"
+          }
+        }
+      }
+    },
+    "Plan / follow-up": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plan / seguimiento"
           }
         }
       }
@@ -2657,6 +3093,26 @@
         }
       }
     },
+    "Practice record": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Registro de práctica"
+          }
+        }
+      }
+    },
+    "Practice record · not linked to a pet.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Registro de práctica · sin vincular a una mascota."
+          }
+        }
+      }
+    },
     "Premium adult dog food 15 kg": {
       "localizations": {
         "es": {
@@ -2673,6 +3129,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Productos"
+          }
+        }
+      }
+    },
+    "Professional / author (optional)": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Profesional / autor (opcional)"
           }
         }
       }
@@ -2737,6 +3203,16 @@
         }
       }
     },
+    "Recent searches": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Búsquedas recientes"
+          }
+        }
+      }
+    },
     "Recommended for you": {
       "localizations": {
         "es": {
@@ -2747,12 +3223,42 @@
         }
       }
     },
+    "Recorded by": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Registrado por"
+          }
+        }
+      }
+    },
+    "Recorded clinical impression": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impresión clínica registrada"
+          }
+        }
+      }
+    },
     "Red gold": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
             "value": "Dorado rojizo"
+          }
+        }
+      }
+    },
+    "Remove %@": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quitar %@"
           }
         }
       }
@@ -2783,6 +3289,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Guardado"
+          }
+        }
+      }
+    },
+    "Saved assessments are unavailable. New saves are disabled to protect existing data.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se pueden leer las evaluaciones guardadas. Se desactivó el guardado para proteger los datos existentes."
           }
         }
       }
@@ -2833,6 +3349,36 @@
           "stringUnit": {
             "state": "translated",
             "value": "Buscar servicios y productos"
+          }
+        }
+      }
+    },
+    "Select this body region": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seleccionar esta región del cuerpo"
+          }
+        }
+      }
+    },
+    "Selected region": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Región seleccionada"
+          }
+        }
+      }
+    },
+    "Services": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Servicios"
           }
         }
       }
@@ -3037,6 +3583,16 @@
         }
       }
     },
+    "Tail": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cola"
+          }
+        }
+      }
+    },
     "Takes treats gently": {
       "localizations": {
         "es": {
@@ -3053,6 +3609,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Habla"
+          }
+        }
+      }
+    },
+    "Tap the body to select a region. Records are entered manually.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toca el cuerpo para seleccionar una región. Los registros se introducen manualmente."
           }
         }
       }
@@ -3087,12 +3653,42 @@
         }
       }
     },
+    "The saved assessments could not be read. Existing data has not been replaced.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se pudieron leer las evaluaciones guardadas. Los datos existentes no se han reemplazado."
+          }
+        }
+      }
+    },
     "Thick cotton rope for tug of war and safe chewing.": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
             "value": "Cuerda gruesa de algodón para jalar y morder con seguridad."
+          }
+        }
+      }
+    },
+    "This record is entered manually. The illustration does not generate diagnoses. Each save preserves a new revision on this device.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Este registro se introduce manualmente. La ilustración no genera diagnósticos. Cada guardado conserva una nueva revisión en este dispositivo."
+          }
+        }
+      }
+    },
+    "Thorax": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tórax"
           }
         }
       }
@@ -3163,6 +3759,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Recortados"
+          }
+        }
+      }
+    },
+    "Unspecified side": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sin especificar lado"
           }
         }
       }
@@ -3303,6 +3909,36 @@
           "stringUnit": {
             "state": "translated",
             "value": "Silba canciones"
+          }
+        }
+      }
+    },
+    "White anatomical Golden Retriever, seated back view": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Golden Retriever anatómico blanco, sentado de espaldas"
+          }
+        }
+      }
+    },
+    "White anatomical Golden Retriever, seated front view": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Golden Retriever anatómico blanco, sentado de frente"
+          }
+        }
+      }
+    },
+    "White anatomical Golden Retriever, standing left view": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Golden Retriever anatómico blanco, de pie visto desde la izquierda"
           }
         }
       }

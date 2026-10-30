@@ -6,6 +6,17 @@ struct HomeView: View {
     @State private var searchText = ""
     @State private var category: ServiceCategory?
     @State private var openedProduct: Product?
+    @State private var isSearchActive = false
+    @FocusState private var isSearchFocused: Bool
+    /// Solo búsquedas reales del usuario.
+    @State private var recentSearches: [String] =
+        UserDefaults.standard.stringArray(forKey: "pawkit_recent_searches") ?? []
+
+    #if DEBUG
+    @State private var showsAnatomy = ProcessInfo.processInfo.arguments.contains("--preview-anatomy")
+    #else
+    @State private var showsAnatomy = false
+    #endif
 
     private var query: String { searchText.trimmingCharacters(in: .whitespaces) }
 
@@ -28,43 +39,93 @@ struct HomeView: View {
 
     private var isFiltering: Bool { category != nil || !query.isEmpty }
 
+    private func commitSearch(_ term: String) {
+        let cleaned = term.trimmingCharacters(in: .whitespaces)
+        guard !cleaned.isEmpty else { return }
+        searchText = cleaned
+        withAnimation(.snappy) {
+            recentSearches.removeAll { $0.caseInsensitiveCompare(cleaned) == .orderedSame }
+            recentSearches.insert(cleaned, at: 0)
+            if recentSearches.count > 10 {
+                recentSearches = Array(recentSearches.prefix(10))
+            }
+            UserDefaults.standard.set(recentSearches, forKey: "pawkit_recent_searches")
+        }
+    }
+
+    private func deleteRecentSearch(_ term: String) {
+        withAnimation(.snappy) {
+            recentSearches.removeAll { $0 == term }
+            UserDefaults.standard.set(recentSearches, forKey: "pawkit_recent_searches")
+        }
+    }
+
     var body: some View {
         NavigationStack {
-            ScrollView {
-                VStack(spacing: 22) {
-                    header
-                    searchBar
-                    categoryChips
-                    if !isFiltering { PromoCard() }
-                    if !services.isEmpty { recommended }
-                    if !products.isEmpty {
-                        HomeShopSection(products: products, showsBestSellers: !isFiltering) { openedProduct = $0 }
-                    }
-                    if services.isEmpty && products.isEmpty {
-                        ContentUnavailableView.search(text: query)
-                    }
-                }
-                .padding(.bottom, 16)
-                // Fondo de círculos verdes desenfocados que se va con el scroll.
-                .background(alignment: .top) {
-                    HomeBackground()
-                        .frame(height: 900)
-                        .padding(.top, -260)
-                        .allowsHitTesting(false)
+            ZStack {
+                mainContent
+
+                if isSearchActive {
+                    searchOverlay
+                        .transition(.opacity)
+                        .zIndex(10)
                 }
             }
-            .background(Color(.systemGroupedBackground))
-            .reservesTabBarSpace()
-            .toolbar(.hidden, for: .navigationBar)
             .navigationDestination(item: $openedProduct) { ProductDetailView(product: $0) }
+            .fullScreenCover(isPresented: $showsAnatomy) {
+                AnatomyView()
+            }
         }
+    }
+
+    private var mainContent: some View {
+        ScrollView {
+            VStack(spacing: 22) {
+                header
+                searchBar
+                categoryChips
+                if !isFiltering { PromoCard() }
+                if !services.isEmpty { recommended }
+                if !products.isEmpty {
+                    HomeShopSection(products: products, showsBestSellers: !isFiltering) { openedProduct = $0 }
+                }
+                if services.isEmpty && products.isEmpty {
+                    ContentUnavailableView.search(text: query)
+                }
+            }
+            .padding(.bottom, 16)
+            // Fondo de círculos verdes desenfocados que se va con el scroll.
+            .background(alignment: .top) {
+                HomeBackground()
+                    .frame(height: 900)
+                    .padding(.top, -260)
+                    .allowsHitTesting(false)
+            }
+        }
+        .background(Color(.systemGroupedBackground))
+        .reservesTabBarSpace()
+        .toolbar(.hidden, for: .navigationBar)
     }
 
     // MARK: - Encabezado
 
     private var header: some View {
         HStack {
-            circleButton(systemImage: "line.3.horizontal", label: "Menu")
+            Menu {
+                Button {
+                    showsAnatomy = true
+                } label: {
+                    Label("Body Analysis", systemImage: "dog")
+                }
+            } label: {
+                Image(systemName: "line.3.horizontal")
+                    .font(.system(size: 17, weight: .semibold))
+                    .foregroundStyle(.primary)
+                    .frame(width: 38, height: 38)
+                    .background(Color(.systemBackground))
+                    .cardStyle(in: Circle(), border: .white, borderWidth: 1.5)
+            }
+            .accessibilityLabel("Menu")
             Spacer()
             PawkitLogo(size: 30, dotColor: .white, showsMark: false,
                        outline: AnyShapeStyle(LinearGradient(colors: [Theme.green, Theme.greenDark],
@@ -74,9 +135,9 @@ struct HomeView: View {
                 circleButton(icon: .notification, label: "Notifications")
                 Circle()
                     .fill(Theme.green)
-                    .frame(width: 10, height: 10)
-                    .overlay(Circle().stroke(.white, lineWidth: 2))
-                    .offset(x: -12, y: 12)
+                    .frame(width: 8, height: 8)
+                    .overlay(Circle().stroke(.white, lineWidth: 1.5))
+                    .offset(x: -2, y: 2)
             }
         }
         .padding(.horizontal, 16)
@@ -88,15 +149,15 @@ struct HomeView: View {
         Button {} label: {
             Group {
                 if let icon {
-                    IconlyImage(icon, style: .bold, size: 22)
+                    IconlyImage(icon, style: .bold, size: 20)
                 } else if let systemImage {
-                    Image(systemName: systemImage).font(.title3.weight(.semibold))
+                    Image(systemName: systemImage).font(.system(size: 17, weight: .semibold))
                 }
             }
             .foregroundStyle(.primary)
-            .frame(width: 52, height: 52)
+            .frame(width: 38, height: 38)
             .background(Color(.systemBackground))
-            .cardStyle(in: Circle())
+            .cardStyle(in: Circle(), border: .white, borderWidth: 1.5)
         }
         .buttonStyle(.plain)
         .accessibilityLabel(Text(label))
@@ -105,53 +166,255 @@ struct HomeView: View {
     // MARK: - Buscador
 
     private var searchBar: some View {
-        HStack(spacing: 12) {
-            IconlyImage(.search, style: .bold, size: 18)
-                .foregroundStyle(.primary)
-                .frame(width: 40, height: 40)
-                .background(Color(.secondarySystemFill), in: Circle())
-            TextField("Search services and products", text: $searchText)
-                .submitLabel(.search)
-            Image(systemName: "qrcode.viewfinder")
-                .font(.title3)
-                .foregroundStyle(.secondary)
-                .accessibilityLabel(Text("Scan"))
+        // Botón (no un gesto de toque) para que el scroll no se quede con el toque.
+        Button {
+            // El foco lo pide el campo de la búsqueda cuando ya está en pantalla.
+            withAnimation(.snappy) { isSearchActive = true }
+        } label: {
+            HStack(spacing: 10) {
+                IconlyImage(.search, size: 18)
+                    .foregroundStyle(.secondary)
+                Group {
+                    if searchText.isEmpty {
+                        Text("Search services and products")
+                    } else {
+                        Text(verbatim: searchText)
+                    }
+                }
+                    .font(.subheadline)
+                    .foregroundStyle(searchText.isEmpty ? .secondary : .primary)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                Image(systemName: "qrcode.viewfinder")
+                    .font(.system(size: 18))
+                    .foregroundStyle(.secondary)
+                    .accessibilityLabel(Text("Scan"))
+            }
+            .padding(.horizontal, 16)
+            .frame(height: 52)
+            .background(Color(.systemBackground))
+            .cardStyle(in: Capsule(), border: .white, borderWidth: 1.5)
+            .contentShape(Capsule())
         }
-        .padding(.leading, 6)
-        .padding(.trailing, 16)
-        .frame(height: 52)
-        .background(Color(.systemBackground))
-        .cardStyle(in: Capsule())
+        .buttonStyle(.plain)
         .padding(.horizontal, 16)
+    }
+
+    // MARK: - Pantalla de Búsqueda (Overlay)
+
+    private var searchOverlay: some View {
+        VStack(spacing: 0) {
+            // Header: Barra de búsqueda y botón redondo X
+            HStack(spacing: 10) {
+                HStack(spacing: 10) {
+                    IconlyImage(.search, size: 18)
+                        .foregroundStyle(.secondary)
+                    TextField("Search", text: $searchText)
+                        .font(.subheadline)
+                        .focused($isSearchFocused)
+                        .submitLabel(.search)
+                        .autocorrectionDisabled()
+                        .onSubmit {
+                            commitSearch(searchText)
+                        }
+                    if !searchText.isEmpty {
+                        Button {
+                            searchText = ""
+                        } label: {
+                            Image(systemName: "xmark.circle.fill")
+                                .font(.system(size: 16))
+                                .foregroundStyle(Color(.secondaryLabel))
+                        }
+                        .buttonStyle(.plain)
+                    }
+                }
+                .padding(.horizontal, 14)
+                .frame(height: 42)
+                .background(Color(.secondarySystemBackground))
+                .cardStyle(in: Capsule(), border: Color(.separator).opacity(0.15), borderWidth: 1)
+                // Toda la cápsula enfoca el campo, no solo el texto.
+                .contentShape(Capsule())
+                .onTapGesture { isSearchFocused = true }
+
+                Button {
+                    withAnimation(.snappy) {
+                        isSearchActive = false
+                        isSearchFocused = false
+                        searchText = ""
+                    }
+                } label: {
+                    Image(systemName: "xmark")
+                        .font(.system(size: 14, weight: .bold))
+                        .foregroundStyle(.primary)
+                        .frame(width: 38, height: 38)
+                        .background(Color(.systemBackground))
+                        .cardStyle(in: Circle(), border: .white, borderWidth: 1.5)
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel(Text("Close search"))
+            }
+            .padding(.horizontal, 16)
+            .padding(.top, 4)
+            .padding(.bottom, 12)
+
+            // Contenido
+            ScrollView {
+                if query.isEmpty {
+                    recentSearchesSection
+                } else {
+                    searchResultsSection
+                }
+            }
+            .scrollDismissesKeyboard(.interactively)
+        }
+        .background(Color(.systemBackground))
+        .reservesTabBarSpace()
+        .toolbar(.hidden, for: .navigationBar)
+        // Pedir el foco cuando la transición de entrada terminó; si iOS lo rechaza (la vista aún
+        // no estaba lista), se reintenta unas veces.
+        .task {
+            for _ in 0..<5 {
+                try? await Task.sleep(for: .milliseconds(150))
+                isSearchFocused = true
+                try? await Task.sleep(for: .milliseconds(50))
+                if isSearchFocused { break }
+            }
+        }
+    }
+
+    private var recentSearchesSection: some View {
+        VStack(alignment: .leading, spacing: 14) {
+            if !recentSearches.isEmpty {
+                HStack {
+                    Text("Recent searches")
+                        .font(.subheadline.weight(.semibold))
+                        .foregroundStyle(.secondary)
+                    Spacer()
+                    Button("Clear all") {
+                        withAnimation(.snappy) {
+                            recentSearches.removeAll()
+                            UserDefaults.standard.removeObject(forKey: "pawkit_recent_searches")
+                        }
+                    }
+                    .font(.footnote.weight(.medium))
+                    .foregroundStyle(.secondary)
+                }
+                .padding(.horizontal, 20)
+                .padding(.top, 8)
+
+                VStack(spacing: 6) {
+                    ForEach(recentSearches, id: \.self) { term in
+                        HStack(spacing: 14) {
+                            IconlyImage(.search, size: 16)
+                                .foregroundStyle(.secondary)
+                                .frame(width: 38, height: 38)
+                                .background(Color(.secondarySystemFill), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+
+                            Text(term)
+                                .font(.subheadline.weight(.medium))
+                                .foregroundStyle(.primary)
+
+                            Spacer()
+
+                            Button {
+                                deleteRecentSearch(term)
+                            } label: {
+                                Image(systemName: "xmark.circle.fill")
+                                    .font(.system(size: 18))
+                                    .foregroundStyle(Color(.tertiaryLabel))
+                            }
+                            .buttonStyle(.plain)
+                            .accessibilityLabel(Text("Remove \(term)"))
+                        }
+                        .padding(.horizontal, 20)
+                        .padding(.vertical, 6)
+                        .contentShape(Rectangle())
+                        .onTapGesture {
+                            commitSearch(term)
+                        }
+                    }
+                }
+            } else {
+                VStack(spacing: 12) {
+                    IconlyImage(.search, size: 36)
+                        .foregroundStyle(.tertiary)
+                    Text("No recent searches")
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
+                }
+                .frame(maxWidth: .infinity)
+                .padding(.top, 40)
+            }
+        }
+    }
+
+    private var searchResultsSection: some View {
+        VStack(alignment: .leading, spacing: 20) {
+            if !services.isEmpty {
+                VStack(alignment: .leading, spacing: 12) {
+                    Text("Services")
+                        .font(.title3.weight(.semibold))
+                        .padding(.horizontal, 16)
+
+                    VStack(spacing: 12) {
+                        ForEach(services) { service in
+                            ServiceRow(service: service)
+                        }
+                    }
+                    .padding(.horizontal, 16)
+                }
+            }
+
+            if !products.isEmpty {
+                VStack(alignment: .leading, spacing: 12) {
+                    Text("Products")
+                        .font(.title3.weight(.semibold))
+                        .padding(.horizontal, 16)
+
+                    LazyVGrid(columns: [GridItem(.flexible(), spacing: 12), GridItem(.flexible(), spacing: 12)], spacing: 14) {
+                        ForEach(products) { product in
+                            ProductCard(product: product) { openedProduct = product }
+                        }
+                    }
+                    .padding(.horizontal, 16)
+                }
+            }
+
+            if services.isEmpty && products.isEmpty {
+                ContentUnavailableView.search(text: query)
+                    .padding(.top, 40)
+            }
+        }
+        .padding(.vertical, 12)
     }
 
     // MARK: - Chips
 
     private var categoryChips: some View {
         ScrollView(.horizontal, showsIndicators: false) {
-            HStack(spacing: 10) {
+            HStack(spacing: 8) {
                 ForEach(ServiceCategory.allCases) { item in
                     let isSelected = item == category
-                    Button {
-                        withAnimation(.snappy) { category = isSelected ? nil : item }
-                    } label: {
-                        HStack(spacing: 10) {
-                            IconlyImage(item.icon, style: .bold, size: 18)
-                                .foregroundStyle(isSelected ? Theme.green : .primary)
-                                .frame(width: 38, height: 38)
-                                .background(isSelected ? Color.white : Color(.secondarySystemFill), in: Circle())
-                            Text(item.title)
-                                .font(.subheadline.weight(.semibold))
-                                .foregroundStyle(isSelected ? .white : .primary)
-                        }
-                        .padding(.leading, 5)
-                        .padding(.trailing, 16)
-                        .frame(height: 48)
-                        .background(isSelected ? Theme.green : Color(.systemBackground))
-                        .cardStyle(in: Capsule())
+                    HStack(spacing: 8) {
+                        IconlyImage(item.icon, style: .bold, size: 13)
+                            .foregroundStyle(isSelected ? Theme.green : .primary)
+                            .frame(width: 26, height: 26)
+                            .background(isSelected ? Color.white : Color(.secondarySystemFill), in: Circle())
+                        Text(item.title)
+                            .font(.footnote.weight(.semibold))
+                            .foregroundStyle(isSelected ? .white : .primary)
                     }
-                    .buttonStyle(.plain)
-                    .accessibilityAddTraits(isSelected ? .isSelected : [])
+                    .padding(.leading, 5)
+                    .padding(.trailing, 12)
+                    .frame(height: 36)
+                    .background(isSelected ? Theme.green : Color(.systemBackground))
+                    .cardStyle(in: Capsule(), border: isSelected ? Theme.green : .white, borderWidth: 1.5)
+                    .contentShape(Capsule())
+                    .onTapGesture {
+                        withAnimation(.snappy) { category = isSelected ? nil : item }
+                    }
+                    .accessibilityElement(children: .combine)
+                    .accessibilityLabel(Text(item.title))
+                    .accessibilityAddTraits(isSelected ? [.isButton, .isSelected] : [.isButton])
                 }
             }
             .padding(.vertical, 4)
@@ -226,7 +489,8 @@ private struct PromoCard: View {
         Color.clear
             .frame(height: 220)
             .overlay {
-                Image("milo-treat").resizable().scaledToFill()
+                // Sin toque: la foto rellena más allá de la tarjeta y su área tapaba el buscador.
+                Image("milo-treat").resizable().scaledToFill().allowsHitTesting(false)
             }
             .overlay {
                 LinearGradient(colors: [.black.opacity(0.1), .black.opacity(0.65)],
@@ -281,7 +545,7 @@ private struct ServiceRow: View {
         HStack(spacing: 14) {
             Color.clear
                 .frame(width: 92, height: 92)
-                .overlay { Image(service.photo).resizable().scaledToFill() }
+                .overlay { Image(service.photo).resizable().scaledToFill().allowsHitTesting(false) }
                 .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
 
             VStack(alignment: .leading, spacing: 4) {
