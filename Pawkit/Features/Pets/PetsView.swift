@@ -25,9 +25,9 @@ struct PetsView: View {
     private static let cardSpacing: CGFloat = 28
     /// La tarjeta empieza justo donde termina el degradado del encabezado, sin quedar debajo.
     private static var feedTopMargin: CGFloat { headerFadeHeight }
-    /// El feed llega un poco más abajo que el espacio reservado para la barra, para que las
-    /// tarjetas queden justo encima de ella.
-    private static let extraDepth: CGFloat = 12
+    /// El feed llega un poco más abajo que el espacio reservado para la barra: las tarjetas
+    /// quedan a unos 20 pt de ella.
+    private static let extraDepth: CGFloat = 4
 
     /// Degradado con curva ease-out: se desvanece sin dejar un borde marcado.
     private static func easedFade(_ color: Color) -> LinearGradient {
