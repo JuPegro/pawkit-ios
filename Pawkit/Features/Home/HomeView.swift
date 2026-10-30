@@ -261,37 +261,7 @@ struct HomeView: View {
     // MARK: - Reservar y accesos
 
     private var bookCard: some View {
-        Button {} label: {
-            VStack(alignment: .leading, spacing: 4) {
-                Text("Book an appointment")
-                    .font(.title3.weight(.semibold))
-                Text("Schedule a new visit for your pet.")
-                    .font(.subheadline)
-                    .opacity(0.8)
-            }
-            // Deja libre la esquina del perro y el gato.
-            .padding(.trailing, 96)
-            .foregroundStyle(.white)
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .padding(.horizontal, 18)
-            .frame(height: 92)
-            .background(alignment: .bottomTrailing) {
-                // Perro y gato asomándose a la derecha, como en la ilustración de referencia.
-                HStack(alignment: .bottom, spacing: -4) {
-                    Image(systemName: "cat.fill")
-                        .font(.system(size: 32))
-                        .foregroundStyle(Theme.greenLight.opacity(0.9))
-                    Image(systemName: "dog.fill")
-                        .font(.system(size: 54))
-                        .foregroundStyle(.white.opacity(0.9))
-                }
-                .offset(x: -8, y: 6)
-            }
-            .background(LinearGradient(colors: [Theme.green, Theme.greenDark], startPoint: .leading, endPoint: .trailing))
-            .clipShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
-            .cardStyle(cornerRadius: 22)
-        }
-        .buttonStyle(.plain)
+        BookAppointmentCard(action: {})
     }
 
     private var quickActions: some View {

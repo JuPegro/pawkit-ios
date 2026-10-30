@@ -5932,6 +5932,16 @@
           }
         }
       }
+    },
+    "Check-ups, vaccines & more": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Consultas, vacunas y más"
+          }
+        }
+      }
     }
   },
   "version": "1.0"
