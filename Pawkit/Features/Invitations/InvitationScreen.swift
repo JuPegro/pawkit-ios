@@ -13,18 +13,29 @@ struct InvitationScreen: View {
 
     @State private var appeared = false
     @State private var accepted = false
+    /// Color de la cápsula de arriba, sacado de la parte alta de la foto para que combinen.
+    @State private var tint = Theme.green
 
+    /// Foto y nombre del perro que se muestran. Por ahora es Max (la foto del repo); con mascotas
+    /// con foto propia vendrá de las de quien invita.
     private static let photo = "max-portrait"
+    private static let petName = "Max"
+    private static let cardInset: CGFloat = 10
 
     var body: some View {
         VStack(spacing: 8) {
             header
             card
         }
-        .padding(.horizontal, 10)
-        .padding(.bottom, 6)
+        .padding(.horizontal, Self.cardInset)
+        .padding(.bottom, Self.cardInset)
+        // La tarjeta llega hasta el borde de abajo de la pantalla (con el mismo margen que a los lados).
+        .ignoresSafeArea(edges: .bottom)
         .background(Color(.systemGroupedBackground).ignoresSafeArea())
         .task {
+            if let color = UIImage(named: Self.photo)?.averageColor(in: 0...0.25) {
+                tint = Color(uiColor: color)
+            }
             // Un instante para que la pantalla ya esté a la vista al sonar.
             try? await Task.sleep(for: .milliseconds(150))
             withAnimation(reduceMotion ? .easeOut(duration: 0.3) : .spring(duration: 0.8, bounce: 0.2)) {
@@ -41,7 +52,7 @@ struct InvitationScreen: View {
             Color.clear.frame(width: 36, height: 36)
             Spacer()
             HStack(spacing: 8) {
-                Text(verbatim: "Pawkit")
+                Text(verbatim: Self.petName)
                     .font(.system(size: 24, weight: .semibold, design: .rounded))
                 IconlyImage(.paw, style: .bold, size: 20)
             }
@@ -59,8 +70,7 @@ struct InvitationScreen: View {
         }
         .padding(.horizontal, 18)
         .frame(height: 72)
-        .background(LinearGradient(colors: [Theme.green, Theme.greenDark], startPoint: .leading, endPoint: .trailing),
-                    in: RoundedRectangle(cornerRadius: 32, style: .continuous))
+        .background(tint, in: RoundedRectangle(cornerRadius: 32, style: .continuous))
         .opacity(appeared ? 1 : 0)
         .offset(y: appeared ? 0 : -16)
     }
@@ -81,9 +91,14 @@ struct InvitationScreen: View {
                     .allowsHitTesting(false)
             }
             .overlay(alignment: .bottom) { content }
-            .clipShape(RoundedRectangle(cornerRadius: 36, style: .continuous))
-            .contentShape(RoundedRectangle(cornerRadius: 36, style: .continuous))
+            .clipShape(Self.cardShape)
+            .contentShape(Self.cardShape)
     }
+
+    /// Abajo sigue la curva de la pantalla del teléfono, separada por el mismo margen de los lados.
+    private static let cardShape = UnevenRoundedRectangle(topLeadingRadius: 36, bottomLeadingRadius: 46,
+                                                          bottomTrailingRadius: 46, topTrailingRadius: 36,
+                                                          style: .continuous)
 
     @ViewBuilder private var photo: some View {
         if UIImage(named: Self.photo) != nil {
@@ -131,7 +146,8 @@ struct InvitationScreen: View {
             .offset(y: appeared ? 0 : 60)
         }
         .padding(.horizontal, 22)
-        .padding(.bottom, 14)
+        // La tarjeta llega al borde: el contenido queda por encima del indicador de inicio.
+        .padding(.bottom, 30)
     }
 
     // MARK: - Acciones
