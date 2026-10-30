@@ -10,6 +10,7 @@ struct ProfileView: View {
     @AppStorage(UserProfile.nameKey) private var name = ""
     @AppStorage(UserProfile.emailKey) private var email = ""
     @AppStorage(UserProfile.phoneKey) private var phone = ""
+    @AppStorage(CoOwnerList.key) private var coOwners = CoOwnerList()
 
     @State private var isAddingPet = false
     @State private var confirmsSignOut = false
@@ -17,22 +18,6 @@ struct ProfileView: View {
 
     private static let cardRadius: CGFloat = 20
 
-    /// Cuentas y tiendas que sigue el usuario en el feed, sin repetir.
-    private static let following: [FeedAuthor] = {
-        var seen = Set<String>()
-        return FeedCatalog.items.compactMap { item -> FeedAuthor? in
-            switch item {
-            case .post(let post) where post.author.isFollowed:
-                return post.author
-            case .shop(let shop) where shop.isFollowed:
-                return FeedAuthor(name: shop.name, initials: UserProfile.initials(from: shop.name),
-                                  color: Theme.green, isFollowed: true)
-            default:
-                return nil
-            }
-        }
-        .filter { seen.insert($0.name).inserted }
-    }()
 
     var body: some View {
         ScrollView {
@@ -41,7 +26,7 @@ struct ProfileView: View {
                 if phone.isEmpty { phoneCard }
                 HStack(spacing: 14) {
                     petsTile
-                    followingTile
+                    coOwnersTile
                 }
                 if !recentlyViewed.products.isEmpty { recentlyViewedSection }
                 settingsSection
@@ -229,20 +214,34 @@ struct ProfileView: View {
         .buttonStyle(.plain)
     }
 
-    private var followingTile: some View {
-        tile("Following", detail: Text("\(Self.following.count) accounts")) {
-            ZStack(alignment: .leading) {
-                ForEach(Array(Self.following.prefix(3).enumerated()), id: \.offset) { index, author in
-                    bubble(index) {
-                        Text(verbatim: author.initials)
-                            .font(.caption.weight(.bold))
-                            .foregroundStyle(.white)
-                            .frame(maxWidth: .infinity, maxHeight: .infinity)
-                            .background(author.color.gradient)
+    /// Personas con las que comparte sus mascotas; se gestionan en Información personal.
+    private var coOwnersTile: some View {
+        NavigationLink(value: SettingsPage.personalInfo) {
+            tile("Co-owners", detail: coOwners.items.isEmpty ? Text("Add someone") : Text("\(coOwners.items.count) co-owners")) {
+                ZStack(alignment: .leading) {
+                    if coOwners.items.isEmpty {
+                        bubble(0) {
+                            Image(systemName: "plus")
+                                .font(.subheadline.weight(.semibold))
+                                .foregroundStyle(Theme.green)
+                                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                                .background(Theme.greenLight)
+                        }
+                    } else {
+                        ForEach(Array(coOwners.items.prefix(3).enumerated()), id: \.element.id) { index, owner in
+                            bubble(index) {
+                                Text(verbatim: owner.initials)
+                                    .font(.caption.weight(.bold))
+                                    .foregroundStyle(.white)
+                                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                                    .background(owner.color.gradient)
+                            }
+                        }
                     }
                 }
             }
         }
+        .buttonStyle(.plain)
     }
 
     // MARK: - Vistos recientemente

@@ -53,7 +53,7 @@
     "%@ · %@ · %@": {
       "shouldTranslate": false
     },
-    "%lld accounts": {
+    "%lld co-owners": {
       "localizations": {
         "en": {
           "variations": {
@@ -61,13 +61,13 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%lld account"
+                  "value": "%lld co-owner"
                 }
               },
               "other": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%lld accounts"
+                  "value": "%lld co-owners"
                 }
               }
             }
@@ -79,13 +79,13 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%lld cuenta"
+                  "value": "%lld co-dueño"
                 }
               },
               "other": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%lld cuentas"
+                  "value": "%lld co-dueños"
                 }
               }
             }
