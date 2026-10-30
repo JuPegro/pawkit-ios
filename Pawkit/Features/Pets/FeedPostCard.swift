@@ -2,7 +2,7 @@ import SwiftUI
 
 /// Publicación de adopción a pantalla completa: la imagen ocupa toda la tarjeta y la parte de abajo
 /// se desenfoca de forma progresiva con un degradado oscuro encima, donde va la información.
-/// Variante con kit: en lugar del texto y los datos, una tira de productos para recibir a la mascota.
+/// Variante con tira: en lugar del texto y los datos, miniaturas de sus fotos y videos.
 struct FeedPostCard: View {
     let post: FeedPost
     /// Al tocar la imagen se abre el perfil completo.
@@ -12,10 +12,7 @@ struct FeedPostCard: View {
     @State private var captionExpanded = false
     @State private var isSaved = false
     @State private var isOnScreen = false
-    @State private var savedProducts: Set<Product.ID> = []
-    @State private var addedCount = 0
-
-    @Environment(CartStore.self) private var cart
+    @State private var viewerStart: MediaViewer.Start?
 
     @Environment(\.isTabActive) private var isTabActive
     @Environment(\.scenePhase) private var scenePhase
@@ -28,11 +25,22 @@ struct FeedPostCard: View {
     /// Alto (en puntos, desde abajo) que se desenfoca: lo justo para el contenido inferior.
     private static let blurHeight: CGFloat = 190
 
-    private var hasKit: Bool { !post.kit.isEmpty }
+    private var hasKit: Bool { post.showsMediaStrip && !stripMedia.isEmpty }
+
+    /// Fotos y videos de la mascota para la tira (los mismos del visor del perfil).
+    private var stripMedia: [GalleryMedia] {
+        guard let profile = post.pet?.profile else { return [] }
+        var items = profile.photos.map(GalleryMedia.photo)
+        if let video = profile.playVideo { items.insert(.video(video), at: min(3, items.count)) }
+        for video in post.slides.compactMap(\.video) where !items.contains(.video(video)) {
+            items.append(.video(video))
+        }
+        return items
+    }
 
     var body: some View {
         GeometryReader { proxy in
-            // Con kit la imagen queda nítida y solo se oscurece abajo, como una vitrina.
+            // Con tira la imagen queda nítida y solo se oscurece abajo, como una vitrina.
             let blurStart = hasKit ? 1 : max(0.4, 1 - Self.blurHeight / max(proxy.size.height, 1))
             carousel(blurStart: blurStart)
                 .overlay {
@@ -104,18 +112,20 @@ struct FeedPostCard: View {
         .foregroundStyle(.white)
     }
 
-    /// Pie de la variante con kit: tira de productos y título con flecha al perfil.
+    /// Pie de la variante con tira: miniaturas de la galería y título con flecha al perfil.
     private var kitFooter: some View {
         VStack(alignment: .leading, spacing: 14) {
             ScrollView(.horizontal, showsIndicators: false) {
                 HStack(spacing: 10) {
-                    ForEach(post.kit) { product in kitTile(product) }
+                    ForEach(Array(stripMedia.enumerated()), id: \.offset) { index, item in
+                        stripTile(item) { viewerStart = MediaViewer.Start(index: index) }
+                    }
                 }
             }
             .contentMargins(.horizontal, 16, for: .scrollContent)
 
             HStack {
-                Text("\(post.pet?.name ?? "")'s starter kit")
+                Text("Meet \(post.pet?.name ?? "")")
                     .font(.system(size: 28, weight: .bold, design: .rounded))
                     .lineLimit(1)
                     .minimumScaleFactor(0.7)
@@ -132,63 +142,36 @@ struct FeedPostCard: View {
             .padding(.horizontal, 20)
         }
         .padding(.bottom, 20)
-        .sensoryFeedback(.increase, trigger: addedCount)
+        .fullScreenCover(item: $viewerStart) { start in
+            MediaViewer(media: stripMedia, index: start.index)
+        }
     }
 
-    private func kitTile(_ product: Product) -> some View {
-        let isSaved = savedProducts.contains(product.id)
-        return Button {
-            cart.add(product)
-            addedCount += 1
-        } label: {
-            RoundedRectangle(cornerRadius: 24, style: .continuous)
-                .fill(.white)
-                .frame(width: 160, height: 160)
+    private func stripTile(_ item: GalleryMedia, open: @escaping () -> Void) -> some View {
+        Button(action: open) {
+            Color.clear
+                .frame(width: 150, height: 150)
                 .overlay {
-                    Image(systemName: product.symbol)
-                        .font(.system(size: 50))
-                        .foregroundStyle(product.tint)
-                        .offset(y: 6)
-                }
-                .overlay(alignment: .topLeading) {
-                    HStack(spacing: 4) {
-                        Text(verbatim: product.price.pesos)
-                        if let original = product.originalPrice {
-                            Text(verbatim: original.pesos)
-                                .strikethrough()
-                                .opacity(0.7)
+                    switch item {
+                    case .photo(let name):
+                        Image(name).resizable().scaledToFill()
+                    case .video(let video):
+                        if let poster = UIImage(named: "\(video)-poster.jpg") {
+                            Image(uiImage: poster).resizable().scaledToFill()
                         }
+                        Image(systemName: "play.fill")
+                            .font(.title3)
+                            .foregroundStyle(.white)
+                            .frame(width: 40, height: 40)
+                            .background(.black.opacity(0.4), in: Circle())
                     }
-                    .font(.caption.weight(.semibold))
-                    .lineLimit(1)
-                    .fixedSize()
-                    .foregroundStyle(.white)
-                    .padding(.horizontal, 8)
-                    .padding(.vertical, 4)
-                    .background(.black.opacity(0.3), in: Capsule())
-                    .padding(8)
                 }
+                .clipShape(RoundedRectangle(cornerRadius: 24, style: .continuous))
+                .overlay(RoundedRectangle(cornerRadius: 24, style: .continuous)
+                    .strokeBorder(.white.opacity(0.7), lineWidth: 1))
         }
         .buttonStyle(.plain)
-        .overlay(alignment: .bottomTrailing) {
-            Button {
-                withAnimation(.snappy) {
-                    if isSaved { savedProducts.remove(product.id) } else { savedProducts.insert(product.id) }
-                }
-            } label: {
-                IconlyImage(.heart, style: isSaved ? .bold : .light, size: 18)
-                    .foregroundStyle(isSaved ? .pink : .white)
-                    .frame(width: 36, height: 36)
-                    .background(.black.opacity(0.25), in: Circle())
-            }
-            .buttonStyle(.plain)
-            .padding(10)
-            .accessibilityLabel(Text(isSaved ? "Saved" : "Save"))
-            .sensoryFeedback(.selection, trigger: isSaved)
-        }
-        .accessibilityElement(children: .combine)
-        .accessibilityLabel(Text("\(product.name), \(product.price.pesos)"))
-        .accessibilityHint(Text("Adds to cart"))
+        .accessibilityLabel(Text(item.isVideo ? "Video" : "Photo"))
     }
 
     private var footer: some View {

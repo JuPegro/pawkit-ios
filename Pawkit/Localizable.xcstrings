@@ -37,19 +37,6 @@
     "%@ · %@ · %@": {
       "shouldTranslate": false
     },
-    "%@'s starter kit": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "El kit de %@"
-          }
-        }
-      }
-    },
-    "%@, %@": {
-      "shouldTranslate": false
-    },
     "%lld days at the shelter": {
       "localizations": {
         "en": {
@@ -286,16 +273,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Agrega tu primera mascota para tener su historial en un solo lugar."
-          }
-        }
-      }
-    },
-    "Adds to cart": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Agrega al carrito"
           }
         }
       }
@@ -1300,16 +1277,6 @@
         }
       }
     },
-    "Foraging toy": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Juguete de forrajeo"
-          }
-        }
-      }
-    },
     "Free shipping": {
       "localizations": {
         "es": {
@@ -1680,16 +1647,6 @@
         }
       }
     },
-    "Large parrot cage": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Jaula grande para loro"
-          }
-        }
-      }
-    },
     "Last weight · %@": {
       "localizations": {
         "es": {
@@ -1870,6 +1827,16 @@
         }
       }
     },
+    "Meet %@": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conoce a %@"
+          }
+        }
+      }
+    },
     "Meet %@, a %@ looking for a home at %@. Found on Pawkit.": {
       "localizations": {
         "es": {
@@ -2006,16 +1973,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nombre"
-          }
-        }
-      }
-    },
-    "Natural wood perch": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Percha de madera natural"
           }
         }
       }
@@ -2556,16 +2513,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Buscar"
-          }
-        }
-      }
-    },
-    "Seed & pellet mix 2 kg": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Mezcla de semillas y pellets 2 kg"
           }
         }
       }

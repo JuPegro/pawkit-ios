@@ -4,6 +4,10 @@ import SwiftUI
 enum GalleryMedia: Hashable {
     case photo(String)
     case video(String)
+
+    var isVideo: Bool {
+        if case .video = self { true } else { false }
+    }
 }
 
 /// Visor a pantalla completa de la galería: desliza entre fotos y videos, zoom con pellizco o
