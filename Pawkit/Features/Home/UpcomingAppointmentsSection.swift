@@ -6,32 +6,48 @@ struct UpcomingAppointmentsSection: View {
     let onSeeAll: () -> Void
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 16) {
+        VStack(alignment: .leading, spacing: 8) {
             HStack(spacing: 12) {
-                Text("Upcoming appointments")
-                    .font(.title3.weight(.semibold))
-                    .accessibilityAddTraits(.isHeader)
+                HStack(spacing: 8) {
+                    Image(systemName: "calendar")
+                        .font(.system(size: 14, weight: .semibold))
+                        .foregroundStyle(Theme.greenDark)
+                        .frame(width: 30, height: 30)
+                        .background(Theme.greenLight, in: RoundedRectangle(cornerRadius: 9))
+                        .accessibilityHidden(true)
+                    Text("Upcoming appointments")
+                        .font(.headline)
+                        .accessibilityAddTraits(.isHeader)
+                }
                 Spacer(minLength: 8)
                 Button(action: onSeeAll) {
-                    HStack(spacing: 6) {
+                    HStack(spacing: 4) {
                         Text(LocalizedStringResource("appointments.seeAll", defaultValue: "See all"))
                         Image(systemName: "chevron.right")
-                            .font(.subheadline.weight(.semibold))
+                            .font(.caption2.weight(.semibold))
                     }
-                    .font(.subheadline.weight(.medium))
-                    .foregroundStyle(.primary)
+                    .font(.caption.weight(.semibold))
+                    .foregroundStyle(Theme.greenDark)
                     .frame(minHeight: 44)
                 }
                 .buttonStyle(.plain)
                 .accessibilityLabel("See all appointments")
             }
 
-            VStack(spacing: 22) {
-                ForEach(visits) { visit in
+            VStack(spacing: 0) {
+                ForEach(Array(visits.enumerated()), id: \.element.id) { index, visit in
+                    if index > 0 {
+                        Divider()
+                            .opacity(0.55)
+                            .padding(.vertical, 12)
+                    }
                     UpcomingAppointmentRow(visit: visit, pets: pets)
                 }
             }
         }
+        .padding(16)
+        .background(Color(.systemBackground))
+        .cardStyle(cornerRadius: 24)
     }
 }
 
@@ -53,7 +69,7 @@ private struct UpcomingAppointmentRow: View {
         Group {
             if dynamicType.isAccessibilitySize {
                 VStack(alignment: .leading, spacing: 10) {
-                    HStack(alignment: .top, spacing: 14) {
+                    HStack(alignment: .top, spacing: 12) {
                         avatar
                         visitDescription
                     }
@@ -64,12 +80,12 @@ private struct UpcomingAppointmentRow: View {
                     }
                 }
             } else {
-                HStack(spacing: 14) {
+                HStack(spacing: 12) {
                     avatar
                     visitDescription
                         .layoutPriority(1)
                     Spacer(minLength: 4)
-                    VStack(alignment: .trailing, spacing: 6) {
+                    VStack(alignment: .trailing, spacing: 5) {
                         date
                         petTag
                     }
@@ -82,13 +98,13 @@ private struct UpcomingAppointmentRow: View {
     }
 
     private var visitDescription: some View {
-        VStack(alignment: .leading, spacing: 5) {
+        VStack(alignment: .leading, spacing: 4) {
             Text(visit.title)
-                .font(.body.weight(.semibold))
+                .font(.subheadline.weight(.semibold))
                 .lineLimit(dynamicType.isAccessibilitySize ? nil : 1)
                 .minimumScaleFactor(0.9)
             Text(verbatim: visit.vet)
-                .font(.subheadline)
+                .font(.caption)
                 .foregroundStyle(.secondary)
                 .lineLimit(dynamicType.isAccessibilitySize ? nil : 1)
         }
@@ -97,17 +113,17 @@ private struct UpcomingAppointmentRow: View {
 
     private var date: some View {
         Text(visit.date, format: .dateTime.month(.abbreviated).day())
-            .font(.subheadline)
+            .font(.caption)
             .foregroundStyle(.secondary)
             .fixedSize(horizontal: true, vertical: false)
     }
 
     private var petTag: some View {
         Text(verbatim: visit.petName)
-            .font(.subheadline.weight(.semibold))
+            .font(.caption.weight(.semibold))
             .foregroundStyle(tagStyle.text)
             .lineLimit(1)
-            .padding(.horizontal, 12)
+            .padding(.horizontal, 10)
             .padding(.vertical, 4)
             .background(tagStyle.fill, in: Capsule())
             .frame(maxWidth: 112, alignment: .trailing)
@@ -116,14 +132,14 @@ private struct UpcomingAppointmentRow: View {
     @ViewBuilder private var avatar: some View {
         Group {
             if let pet, pet.photo != nil {
-                PetAvatar(pet: pet, size: 56)
+                PetAvatar(pet: pet, size: 44)
                     .overlay(Circle().strokeBorder(.white, lineWidth: 1.5))
                     .cardStyle(in: Circle(), border: .clear)
             } else {
                 Image(systemName: visit.symbol)
-                    .font(.system(size: 21, weight: .medium))
+                    .font(.system(size: 18, weight: .medium))
                     .foregroundStyle(Theme.green)
-                    .frame(width: 56, height: 56)
+                    .frame(width: 44, height: 44)
                     .background(Theme.greenLight, in: Circle())
             }
         }
