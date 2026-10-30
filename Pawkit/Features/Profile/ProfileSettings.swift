@@ -169,11 +169,7 @@ struct SignInSecurityView: View {
 
             SettingsCard {
                 Button { confirmsSignOut = true } label: {
-                    Text("Sign out")
-                        .font(.subheadline.weight(.semibold))
-                        .foregroundStyle(.red)
-                        .frame(maxWidth: .infinity, minHeight: 50)
-                        .contentShape(Rectangle())
+                    SettingsRow(label: SettingsLabel(title: "Sign out", image: "logout-light"), showsChevron: false)
                 }
                 .buttonStyle(.plain)
             }
