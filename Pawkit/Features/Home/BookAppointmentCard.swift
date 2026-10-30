@@ -21,9 +21,8 @@ struct BookAppointmentCard: View {
             }
             .padding(18)
             .frame(maxWidth: .infinity, minHeight: 100, alignment: .leading)
-            .background(Theme.greenDark)
-            .cardStyle(in: RoundedRectangle(cornerRadius: 22, style: .continuous),
-                       border: Theme.greenDark)
+            .background(Color(.systemBackground))
+            .cardStyle(cornerRadius: 22)
             .contentShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
         }
         .buttonStyle(AppointmentCardButtonStyle())
@@ -34,11 +33,11 @@ struct BookAppointmentCard: View {
         VStack(alignment: .leading, spacing: 6) {
             Text("Book an appointment")
                 .font(.subheadline.weight(.semibold))
-                .foregroundStyle(.white)
+                .foregroundStyle(.primary)
                 .fixedSize(horizontal: false, vertical: true)
             Text("Check-ups, vaccines & more")
                 .font(.caption)
-                .foregroundStyle(Theme.greenLight.opacity(0.9))
+                .foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -47,10 +46,10 @@ struct BookAppointmentCard: View {
     private var bookingLabel: some View {
         Text("Book")
             .font(.caption.weight(.semibold))
-            .foregroundStyle(Theme.greenDark)
+            .foregroundStyle(.white)
             .padding(.horizontal, 18)
             .frame(minHeight: 40)
-            .background(.white, in: Capsule())
+            .background(Theme.green, in: Capsule())
             .fixedSize(horizontal: true, vertical: false)
             .accessibilityHidden(true)
     }
