@@ -1,32 +1,32 @@
 {
   "sourceLanguage": "en",
   "strings": {
+    "%@ %@ since last month": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ %@ desde el mes pasado"
+          }
+        }
+      }
+    },
+    "%@ %@ · within the healthy range": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ %@ · dentro del rango saludable"
+          }
+        }
+      }
+    },
     "%@ adoption fee": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
             "value": "%@ de cuota de adopción"
-          }
-        }
-      }
-    },
-    "%@ kg since last month": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ kg desde el mes pasado"
-          }
-        }
-      }
-    },
-    "%@ kg · within the healthy range": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ kg · dentro del rango saludable"
           }
         }
       }
@@ -217,12 +217,32 @@
         }
       }
     },
+    "A large cage and daily time out of it": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Una jaula grande y tiempo diario fuera de ella"
+          }
+        }
+      }
+    },
     "A yard or time for daily walks": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
             "value": "Patio o tiempo para pasearlo a diario"
+          }
+        }
+      }
+    },
+    "Access to an avian vet": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Acceso a un veterinario de aves"
           }
         }
       }
@@ -427,6 +447,16 @@
         }
       }
     },
+    "Beak and nails": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pico y uñas"
+          }
+        }
+      }
+    },
     "Best as an only pet": {
       "localizations": {
         "es": {
@@ -483,6 +513,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Hemograma"
+          }
+        }
+      }
+    },
+    "Blue-fronted Amazon": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Amazona de frente azul"
           }
         }
       }
@@ -627,6 +667,16 @@
         }
       }
     },
+    "Care guide": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guía de cuidados"
+          }
+        }
+      }
+    },
     "Carrier-trained": {
       "localizations": {
         "es": {
@@ -703,6 +753,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Gatos"
+          }
+        }
+      }
+    },
+    "Cats see him as prey": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Los gatos lo ven como presa"
           }
         }
       }
@@ -1137,6 +1197,26 @@
         }
       }
     },
+    "Feathers": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plumas"
+          }
+        }
+      }
+    },
+    "Fecal exam": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Examen fecal"
+          }
+        }
+      }
+    },
     "Female": {
       "localizations": {
         "es": {
@@ -1297,6 +1377,46 @@
         }
       }
     },
+    "Green and yellow": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verde y amarillo"
+          }
+        }
+      }
+    },
+    "Green feathers, blue forehead": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plumas verdes, frente azul"
+          }
+        }
+      }
+    },
+    "Hand-friendly": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se deja cargar"
+          }
+        }
+      }
+    },
+    "He is loud at sunrise": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hace mucho ruido al amanecer"
+          }
+        }
+      }
+    },
     "Head scratches are his love language": {
       "localizations": {
         "es": {
@@ -1327,12 +1447,12 @@
         }
       }
     },
-    "Healthy %@–%@ kg": {
+    "Healthy %@–%@ %@": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Saludable %@–%@ kg"
+            "value": "Saludable %@–%@ %@"
           }
         }
       }
@@ -1363,6 +1483,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Evaluación de cadera"
+          }
+        }
+      }
+    },
+    "His favorite way to say hello": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Su forma favorita de saludar"
           }
         }
       }
@@ -1463,6 +1593,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Niños"
+          }
+        }
+      }
+    },
+    "Kiwi is a chatty Amazon parrot who whistles every morning 🦜 He knows a few words and loves company.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kiwi es una cotorra amazona muy conversadora que silba cada mañana 🦜 Sabe algunas palabras y ama la compañía."
           }
         }
       }
@@ -1757,6 +1897,16 @@
         }
       }
     },
+    "Minor wear": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desgaste leve"
+          }
+        }
+      }
+    },
     "Mixed bird seed 2 kg": {
       "localizations": {
         "es": {
@@ -1927,6 +2077,16 @@
         }
       }
     },
+    "Noise": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ruido"
+          }
+        }
+      }
+    },
     "None recorded": {
       "localizations": {
         "es": {
@@ -1987,12 +2147,32 @@
         }
       }
     },
+    "Only very calm dogs, supervised": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Solo perros muy tranquilos y con supervisión"
+          }
+        }
+      }
+    },
     "Only with calm dogs": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
             "value": "Solo con perros tranquilos"
+          }
+        }
+      }
+    },
+    "Only with older, calm kids": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Solo con niños grandes y tranquilos"
           }
         }
       }
@@ -2137,6 +2317,16 @@
         }
       }
     },
+    "Polyomavirus (avian)": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Poliomavirus (aviar)"
+          }
+        }
+      }
+    },
     "Posts from shops and vets you follow will show up here.": {
       "localizations": {
         "es": {
@@ -2163,6 +2353,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Perfil"
+          }
+        }
+      }
+    },
+    "Psittacosis": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Psitacosis"
           }
         }
       }
@@ -2263,6 +2463,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Guardado"
+          }
+        }
+      }
+    },
+    "Says “hola”": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dice “hola”"
           }
         }
       }
@@ -2437,12 +2647,62 @@
         }
       }
     },
+    "Starter seed mix": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mezcla de semillas inicial"
+          }
+        }
+      }
+    },
+    "Steps up and enjoys gentle scratches": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se sube a tu mano y disfruta las caricias"
+          }
+        }
+      }
+    },
+    "Steps up on your hand": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se sube a tu mano"
+          }
+        }
+      }
+    },
     "Sunny breaks": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
             "value": "Descansos al sol"
+          }
+        }
+      }
+    },
+    "Takes treats gently": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toma los premios con cuidado"
+          }
+        }
+      }
+    },
+    "Talking": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Habla"
           }
         }
       }
@@ -2537,12 +2797,32 @@
         }
       }
     },
+    "Trimmed": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recortados"
+          }
+        }
+      }
+    },
     "UP TO": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
             "value": "HASTA"
+          }
+        }
+      }
+    },
+    "Upside down": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De cabeza"
           }
         }
       }
@@ -2607,6 +2887,16 @@
         }
       }
     },
+    "Vet check-up": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chequeo veterinario"
+          }
+        }
+      }
+    },
     "Video": {
       "localizations": {
         "es": {
@@ -2663,6 +2953,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Dónde vive %@ ahora"
+          }
+        }
+      }
+    },
+    "Whistles songs": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Silba canciones"
           }
         }
       }

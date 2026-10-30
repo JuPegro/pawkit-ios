@@ -40,8 +40,11 @@ struct OverviewSection: View {
 
                     HStack(spacing: 0) {
                         InfoColumn(label: Text("Last weight · \(profile.lastCheckup.dayMonth)"),
-                                   value: Text(Measurement(value: profile.weightKilograms, unit: UnitMass.kilograms),
-                                               format: .measurement(width: .abbreviated)))
+                                   value: profile.weightKilograms < 1
+                                       ? Text(Measurement(value: profile.weightKilograms * 1_000, unit: UnitMass.grams),
+                                              format: .measurement(width: .abbreviated))
+                                       : Text(Measurement(value: profile.weightKilograms, unit: UnitMass.kilograms),
+                                              format: .measurement(width: .abbreviated)))
                         Rectangle().fill(DetailPalette.hairline).frame(width: 1, height: 36)
                         InfoColumn(label: Text("Conditions on file"), value: condition)
                             .padding(.leading, 16)
@@ -403,27 +406,38 @@ struct WeightSection: View {
         let values = profile.weightHistory.map(\.kilograms)
             + [profile.healthyWeight.lowerBound, profile.healthyWeight.upperBound]
         let low = values.min() ?? 0, high = values.max() ?? 1
-        let pad = max((high - low) * 0.12, 0.2)
+        let pad = max((high - low) * 0.12, high * 0.03)
         return (low - pad)...(high + pad)
     }
 
-    private var weight: String {
-        profile.weightKilograms.formatted(.number.precision(.fractionLength(1)))
+    /// Mascotas de menos de 1 kg (aves, roedores) se muestran en gramos.
+    private var usesGrams: Bool { profile.weightKilograms < 1 }
+    private var unit: String { usesGrams ? "g" : "kg" }
+
+    private func format(_ kilograms: Double, sign: Bool = false) -> String {
+        if usesGrams {
+            let grams = (kilograms * 1_000).rounded()
+            return sign ? grams.formatted(.number.sign(strategy: .always())) : grams.formatted()
+        }
+        let style = FloatingPointFormatStyle<Double>.number.precision(.fractionLength(1))
+        return sign ? kilograms.formatted(style.sign(strategy: .always())) : kilograms.formatted(style)
     }
 
+    private var weight: String { format(profile.weightKilograms) }
+
     var body: some View {
-        AccordionCard(title: "Weight over time", summary: Text("\(weight) kg · within the healthy range"),
+        AccordionCard(title: "Weight over time", summary: Text("\(weight) \(unit) · within the healthy range"),
                       panel: .weight, openPanels: $openPanels) {
             VStack(alignment: .leading, spacing: 16) {
                 HStack(alignment: .firstTextBaseline, spacing: 6) {
                     Text(verbatim: weight)
                         .font(.system(size: 40, weight: .semibold, design: .rounded))
                         .monospacedDigit()
-                    Text(verbatim: "kg")
+                    Text(verbatim: unit)
                         .font(.subheadline)
                         .foregroundStyle(DetailPalette.secondaryText)
                     Spacer()
-                    Text("\(change.formatted(.number.precision(.fractionLength(1)).sign(strategy: .always()))) kg since last month")
+                    Text("\(format(change, sign: true)) \(unit) since last month")
                         .font(.caption.weight(.semibold))
                         .foregroundStyle(DetailPalette.positive)
                 }
@@ -463,7 +477,7 @@ struct WeightSection: View {
                 }
                 .frame(height: 170)
 
-                Text("Healthy \(profile.healthyWeight.lowerBound.formatted())–\(profile.healthyWeight.upperBound.formatted()) kg")
+                Text("Healthy \(format(profile.healthyWeight.lowerBound))–\(format(profile.healthyWeight.upperBound)) \(unit)")
                     .font(.caption)
                     .foregroundStyle(DetailPalette.secondaryText)
                     .frame(maxWidth: .infinity)

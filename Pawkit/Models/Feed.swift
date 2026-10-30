@@ -16,6 +16,8 @@ struct FeedSlide: Identifiable {
     var subheadline: LocalizedStringResource?
     /// Video del bundle (sin extensión, .mp4) que reemplaza la ilustración.
     var video: String?
+    /// Foto del catálogo de assets que reemplaza la ilustración.
+    var photo: String?
 }
 
 /// La mascota en adopción de una publicación.
@@ -177,6 +179,16 @@ enum FeedCatalog {
                 FeedSlide(symbol: "cat.fill", colors: [.gray, .brown], video: "milo-lap"),
             ],
             caption: "Milo is a gentle giant who melts with every head scratch 🐾 Calm, vaccinated and ready for a cozy home."
+        )),
+        .post(FeedPost(
+            author: FeedAuthor(name: "Hogar Animal RD", initials: "HA", color: .orange),
+            pet: FeedPet(name: "Kiwi", breed: "Blue-fronted Amazon", ageInYears: 6, sex: .male, size: .medium,
+                         location: "La Romana", profile: .kiwi),
+            date: ago(hours: 40),
+            slides: ["kiwi-02", "kiwi-04", "kiwi-08", "kiwi-05", "kiwi-01"].map {
+                FeedSlide(symbol: "bird.fill", colors: [.green, .yellow], photo: $0)
+            },
+            caption: "Kiwi is a chatty Amazon parrot who whistles every morning 🦜 He knows a few words and loves company."
         )),
         .post(FeedPost(
             layout: .medium,

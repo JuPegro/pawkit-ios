@@ -332,4 +332,59 @@ extension AdoptionProfile {
         shelter: Shelter(name: "Hogar Animal RD", address: "Av. Anacaona 27, Santo Domingo",
                          hours: "Mon–Sat · 9:00–17:00", phone: "+1 809 555 0142")
     )
+
+    static let kiwi = AdoptionProfile(
+        weightKilograms: 0.42,
+        coat: "Green feathers, blue forehead",
+        color: "Green and yellow",
+        birthDate: date(2020, 4, 12),
+        arrivedOn: date(2026, 7, 28),
+        photos: ["kiwi-02", "kiwi-04", "kiwi-03", "kiwi-01", "kiwi-05", "kiwi-06", "kiwi-07", "kiwi-08",
+                 "kiwi-09", "kiwi-10", "kiwi-11", "kiwi-12"],
+        playVideo: nil,
+        playCaption: MediaCaption(title: "Hand-friendly", detail: "Steps up and enjoys gentle scratches"),
+        lastPhotoCaption: MediaCaption(title: "Upside down", detail: "His favorite way to say hello"),
+        lastCheckup: date(2026, 10, 2),
+        vet: "Dra. Carmen Ruiz",
+        clinic: "Exotic Vet Naco",
+        vaccines: [
+            Vaccine(name: "Polyomavirus (avian)", appliedOn: date(2026, 8, 4), nextDue: date(2027, 8, 4),
+                    status: .upToDate),
+        ],
+        labTests: [
+            LabTest(name: "Psittacosis", result: "Negative", isClear: true),
+            LabTest(name: "Fecal exam", result: "Negative", isClear: true),
+            LabTest(name: "Beak and nails", result: "Trimmed", isClear: true),
+            LabTest(name: "Feathers", result: "Minor wear", isClear: false),
+        ],
+        isNeutered: false,
+        microchip: "985 112 004 677 042",
+        dewormedOn: date(2026, 8, 4),
+        weightHistory: [
+            WeightPoint(date: date(2026, 8), kilograms: 0.39),
+            WeightPoint(date: date(2026, 9), kilograms: 0.41),
+            WeightPoint(date: date(2026, 10), kilograms: 0.42),
+        ],
+        healthyWeight: 0.35...0.5,
+        traits: [
+            Trait(name: "Energy", level: 4),
+            Trait(name: "Affection", level: 4),
+            Trait(name: "Talking", level: 4),
+            Trait(name: "Playfulness", level: 4),
+            Trait(name: "Noise", level: 4),
+        ],
+        skills: ["Steps up on your hand", "Says \u{201C}hola\u{201D}", "Whistles songs", "Takes treats gently"],
+        compatibility: [
+            Compatibility(subject: "Kids", verdict: .caution, note: "Only with older, calm kids"),
+            Compatibility(subject: "Cats", verdict: .no, note: "Cats see him as prey"),
+            Compatibility(subject: "Dogs", verdict: .caution, note: "Only very calm dogs, supervised"),
+            Compatibility(subject: "Apartment", verdict: .caution, note: "He is loud at sunrise"),
+        ],
+        fee: 2_500,
+        feeIncludes: ["Vet check-up", "Microchip", "Starter seed mix", "Care guide"],
+        requirements: ["Be 21 or older", "A large cage and daily time out of it",
+                       "Access to an avian vet", "Agreement from everyone at home"],
+        shelter: Shelter(name: "Hogar Animal RD", address: "Calle Duarte 45, La Romana",
+                         hours: "Mon–Sat · 9:00–17:00", phone: "+1 809 555 0193")
+    )
 }

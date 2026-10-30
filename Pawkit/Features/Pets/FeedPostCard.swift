@@ -195,6 +195,8 @@ private struct FeedSlideView: View {
     var body: some View {
         if let video = slide.video {
             LoopingVideoView(resource: video, isPlaying: isPlaying)
+        } else if let photo = slide.photo {
+            Color.clear.overlay { Image(photo).resizable().scaledToFill() }.clipped()
         } else {
             illustration
         }
