@@ -1,8 +1,19 @@
 import Foundation
 
-/// Tipos de servicio que se muestran en los chips del Inicio.
+/// Chips del Inicio: filtran a la vez los servicios y los productos de la tienda.
 enum ServiceCategory: CaseIterable, Identifiable {
-    case checkup, vaccines, grooming, walking, daycare
+    case checkup, vaccines, grooming, walking, daycare, food, toys, accessories
+
+    /// Categoría de productos que muestra este chip (si tiene).
+    var productCategory: ProductCategory? {
+        switch self {
+        case .grooming: .grooming
+        case .food: .food
+        case .toys: .toys
+        case .accessories: .accessories
+        case .checkup, .vaccines, .walking, .daycare: nil
+        }
+    }
 
     var id: Self { self }
 
@@ -13,6 +24,9 @@ enum ServiceCategory: CaseIterable, Identifiable {
         case .grooming: "Grooming"
         case .walking: "Dog walking"
         case .daycare: "Pet daycare"
+        case .food: "Food"
+        case .toys: "Toys"
+        case .accessories: "Accessories"
         }
     }
 
@@ -23,6 +37,9 @@ enum ServiceCategory: CaseIterable, Identifiable {
         case .grooming: .star
         case .walking: .paw
         case .daycare: .home
+        case .food: .bag
+        case .toys: .heart
+        case .accessories: .ticketStar
         }
     }
 }

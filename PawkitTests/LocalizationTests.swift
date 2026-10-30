@@ -11,7 +11,7 @@ struct LocalizationTests {
     @Test func spanishTranslationsAreBundled() throws {
         let es = try bundle("es")
         #expect(es.localizedString(forKey: "Pets", value: nil, table: nil) == "Mascotas")
-        #expect(es.localizedString(forKey: "Search for a service", value: nil, table: nil) == "Buscar un servicio")
+        #expect(es.localizedString(forKey: "Search services and products", value: nil, table: nil) == "Buscar servicios y productos")
     }
 
     @Test func pluralsFollowTheCount() throws {

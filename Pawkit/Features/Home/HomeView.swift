@@ -7,10 +7,26 @@ struct HomeView: View {
     @State private var category: ServiceCategory?
     @State private var openedProduct: Product?
 
+    private var query: String { searchText.trimmingCharacters(in: .whitespaces) }
+
     private var services: [HomeService] {
-        guard let category else { return HomeCatalog.services }
-        return HomeCatalog.services.filter { $0.category == category }
+        HomeCatalog.services.filter { service in
+            (category.map { service.category == $0 } ?? true)
+                && (query.isEmpty || String(localized: service.name).localizedCaseInsensitiveContains(query)
+                    || service.provider.localizedCaseInsensitiveContains(query))
+        }
     }
+
+    /// Productos según el chip y la búsqueda de arriba; un chip de servicio sin productos no muestra ninguno.
+    private var products: [Product] {
+        if let category, category.productCategory == nil { return [] }
+        return ShopCatalog.products.filter { product in
+            (category?.productCategory.map { product.category == $0 } ?? true)
+                && (query.isEmpty || product.name.localizedCaseInsensitiveContains(query))
+        }
+    }
+
+    private var isFiltering: Bool { category != nil || !query.isEmpty }
 
     var body: some View {
         NavigationStack {
@@ -19,10 +35,14 @@ struct HomeView: View {
                     header
                     searchBar
                     categoryChips
-                    PromoCard()
-                    recommended
-                    HomeShopSection { openedProduct = $0 }
-                        .padding(.top, 6)
+                    if !isFiltering { PromoCard() }
+                    if !services.isEmpty { recommended }
+                    if !products.isEmpty {
+                        HomeShopSection(products: products, showsBestSellers: !isFiltering) { openedProduct = $0 }
+                    }
+                    if services.isEmpty && products.isEmpty {
+                        ContentUnavailableView.search(text: query)
+                    }
                 }
                 .padding(.bottom, 16)
             }
@@ -83,7 +103,7 @@ struct HomeView: View {
                 .foregroundStyle(.primary)
                 .frame(width: 40, height: 40)
                 .background(Color(.secondarySystemFill), in: Circle())
-            TextField("Search for a service", text: $searchText)
+            TextField("Search services and products", text: $searchText)
                 .submitLabel(.search)
             Image(systemName: "qrcode.viewfinder")
                 .font(.title3)

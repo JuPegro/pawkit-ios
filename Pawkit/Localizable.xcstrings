@@ -447,32 +447,12 @@
         }
       }
     },
-    "All": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Todos"
-          }
-        }
-      }
-    },
     "All clear · %@": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
             "value": "Todo en orden · %@"
-          }
-        }
-      }
-    },
-    "All products": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Todos los productos"
           }
         }
       }
@@ -1467,16 +1447,6 @@
         }
       }
     },
-    "Free shipping": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Envío gratis"
-          }
-        }
-      }
-    },
     "Friendly dog walking": {
       "localizations": {
         "es": {
@@ -2447,16 +2417,6 @@
         }
       }
     },
-    "On orders over $35": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "En pedidos de más de $35"
-          }
-        }
-      }
-    },
     "On your first vet visit": {
       "localizations": {
         "es": {
@@ -2707,6 +2667,16 @@
         }
       }
     },
+    "Products": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Productos"
+          }
+        }
+      }
+    },
     "Professional grooming": {
       "localizations": {
         "es": {
@@ -2857,12 +2827,12 @@
         }
       }
     },
-    "Search for a service": {
+    "Search services and products": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Buscar un servicio"
+            "value": "Buscar servicios y productos"
           }
         }
       }
@@ -2893,26 +2863,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ver tienda"
-          }
-        }
-      }
-    },
-    "Shop for your pet": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Compra para tu mascota"
-          }
-        }
-      }
-    },
-    "Shop now": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Comprar"
           }
         }
       }

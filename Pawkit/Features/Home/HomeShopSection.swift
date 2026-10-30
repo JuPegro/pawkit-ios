@@ -1,78 +1,23 @@
 import SwiftUI
 
-/// Sección de tienda dentro del Inicio: filtros por mascota, promoción, más vendidos y catálogo.
+/// Productos de la tienda dentro del Inicio. Se filtran con los chips y el buscador de arriba.
 struct HomeShopSection: View {
+    let products: [Product]
+    var showsBestSellers = true
     var onOpen: (Product) -> Void
-
-    @State private var kind: PetKind?
-    @State private var category: ProductCategory?
 
     private let columns = [GridItem(.flexible(), spacing: 12), GridItem(.flexible(), spacing: 12)]
 
-    private var filtered: [Product] {
-        ShopCatalog.products.filter { product in
-            (kind.map { product.kinds.contains($0) } ?? true)
-                && (category.map { product.category == $0 } ?? true)
-        }
-    }
-
     var body: some View {
-        VStack(alignment: .leading, spacing: 18) {
-            sectionTitle("Shop for your pet")
-            kindFilter
-            ShopPromo()
-            if kind == nil && category == nil { bestSellers }
+        VStack(alignment: .leading, spacing: 22) {
+            if showsBestSellers { bestSellers }
             catalog
         }
     }
 
-    private var kindFilter: some View {
-        ScrollView(.horizontal, showsIndicators: false) {
-            HStack(spacing: 8) {
-                chip(Text("All"), isSelected: kind == nil) { kind = nil }
-                ForEach(PetKind.allCases) { item in
-                    chip(Text(item.title), isSelected: kind == item) { kind = kind == item ? nil : item }
-                }
-            }
-            .padding(.vertical, 4)
-        }
-        .contentMargins(.horizontal, 16, for: .scrollContent)
-    }
-
-    private var categoryFilter: some View {
-        ScrollView(.horizontal, showsIndicators: false) {
-            HStack(spacing: 8) {
-                ForEach(ProductCategory.allCases) { item in
-                    chip(Text(item.title), isSelected: category == item, small: true) {
-                        category = category == item ? nil : item
-                    }
-                }
-            }
-            .padding(.vertical, 4)
-        }
-        .contentMargins(.horizontal, 16, for: .scrollContent)
-    }
-
-    private func chip(_ title: Text, isSelected: Bool, small: Bool = false, action: @escaping () -> Void) -> some View {
-        Button {
-            withAnimation(.snappy) { action() }
-        } label: {
-            title
-                .font(.subheadline.weight(.semibold))
-                .foregroundStyle(isSelected ? .white : .primary)
-                .padding(.horizontal, 18)
-                .frame(height: small ? 36 : 42)
-                .background(isSelected ? Theme.green : Color(.systemBackground))
-                .cardStyle(in: Capsule())
-        }
-        .buttonStyle(.plain)
-        .accessibilityAddTraits(isSelected ? .isSelected : [])
-        .sensoryFeedback(.selection, trigger: isSelected)
-    }
-
     private var bestSellers: some View {
         VStack(alignment: .leading, spacing: 12) {
-            sectionTitle("Best sellers", small: true)
+            sectionTitle("Best sellers")
             ScrollView(.horizontal, showsIndicators: false) {
                 HStack(spacing: 12) {
                     ForEach(ShopCatalog.bestSellers) { product in
@@ -88,10 +33,9 @@ struct HomeShopSection: View {
 
     private var catalog: some View {
         VStack(alignment: .leading, spacing: 12) {
-            sectionTitle("All products", small: true, trailing: Text("\(filtered.count) items"))
-            categoryFilter
+            sectionTitle("Products", trailing: Text("\(products.count) items"))
             LazyVGrid(columns: columns, spacing: 14) {
-                ForEach(filtered) { product in
+                ForEach(products) { product in
                     ProductCard(product: product) { onOpen(product) }
                 }
             }
@@ -99,53 +43,14 @@ struct HomeShopSection: View {
         }
     }
 
-    private func sectionTitle(_ title: LocalizedStringKey, small: Bool = false, trailing: Text? = nil) -> some View {
+    private func sectionTitle(_ title: LocalizedStringKey, trailing: Text? = nil) -> some View {
         HStack(alignment: .firstTextBaseline) {
-            Text(title).font(small ? .headline : .title3.weight(.semibold))
+            Text(title).font(.title3.weight(.semibold))
             Spacer()
             trailing?
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
         }
-        .padding(.horizontal, 16)
-    }
-}
-
-/// Banner de promoción de la tienda.
-private struct ShopPromo: View {
-    var body: some View {
-        HStack(spacing: 0) {
-            VStack(alignment: .leading, spacing: 6) {
-                Text("Free shipping")
-                    .font(.system(size: 24, weight: .heavy, design: .rounded))
-                Text("On orders over $35")
-                    .font(.subheadline)
-                    .opacity(0.9)
-                Text("Shop now")
-                    .font(.subheadline.weight(.semibold))
-                    .foregroundStyle(Theme.greenDark)
-                    .padding(.horizontal, 16)
-                    .frame(height: 36)
-                    .background(.white, in: Capsule())
-                    .padding(.top, 6)
-            }
-            .foregroundStyle(.white)
-            .padding(20)
-            Spacer(minLength: 0)
-        }
-        .frame(height: 170)
-        .background {
-            ZStack(alignment: .trailing) {
-                LinearGradient(colors: [Theme.green, Theme.greenDark], startPoint: .topLeading, endPoint: .bottomTrailing)
-                Color.clear
-                    .frame(width: 170)
-                    .overlay { Image("shop-dog-food").resizable().scaledToFill() }
-                    .clipped()
-                    .mask(LinearGradient(colors: [.clear, .black, .black], startPoint: .leading, endPoint: .trailing))
-            }
-        }
-        .clipShape(RoundedRectangle(cornerRadius: 28, style: .continuous))
-        .cardStyle(cornerRadius: 28)
         .padding(.horizontal, 16)
     }
 }
@@ -264,6 +169,6 @@ struct ProductImage: View {
 }
 
 #Preview {
-    ScrollView { HomeShopSection { _ in } }
+    ScrollView { HomeShopSection(products: ShopCatalog.products) { _ in } }
         .environment(CartStore())
 }
