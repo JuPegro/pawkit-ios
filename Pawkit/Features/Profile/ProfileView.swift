@@ -11,14 +11,12 @@ struct ProfileView: View {
     @AppStorage(UserProfile.nameKey) private var name = ""
     @AppStorage(UserProfile.emailKey) private var email = ""
     @AppStorage(UserProfile.phoneKey) private var phone = ""
-    @AppStorage("notificationsEnabled") private var notificationsEnabled = true
 
     @State private var isEditing = false
     @State private var isAddingPet = false
     @State private var confirmsSignOut = false
     @State private var openedProduct: Product?
 
-    private static let supportEmail = URL(string: "mailto:support@pawkit.app")!
     private static let cardRadius: CGFloat = 20
 
     /// Cuentas y tiendas que sigue el usuario en el feed, sin repetir.
@@ -66,6 +64,7 @@ struct ProfileView: View {
             .reservesTabBarSpace()
             .toolbar(.hidden, for: .navigationBar)
             .navigationDestination(item: $openedProduct) { ProductDetailView(product: $0) }
+            .navigationDestination(for: SettingsPage.self) { $0.destination }
             .sheet(isPresented: $isEditing) { PersonalInfoView() }
             .sheet(isPresented: $isAddingPet) { AddPetView() }
             .confirmationDialog("Sign out of Pawkit?", isPresented: $confirmsSignOut, titleVisibility: .visible) {
@@ -289,31 +288,32 @@ struct ProfileView: View {
 
     // MARK: - Ajustes
 
-    /// Una sola tarjeta con íconos sólidos y flechas; cerrar sesión va aparte, como texto.
+    /// Una sola tarjeta con íconos sólidos y flechas; cada opción abre su página. Cerrar sesión
+    /// va aparte, como texto.
     private var settingsSection: some View {
         VStack(spacing: 18) {
-            card {
-                VStack(spacing: 0) {
-                    row("Personal information", icon: IconlyImage(.user, style: .bold, size: 18)) {
-                        isEditing = true
-                    }
-                    divider
-                    Toggle(isOn: $notificationsEnabled) {
-                        rowLabel("Notifications", icon: IconlyImage(.notification, style: .bold, size: 18))
-                    }
-                    .tint(Theme.green)
-                    .padding(.horizontal, 16)
-                    .frame(minHeight: 46)
-                    divider
-                    row("Language", value: currentLanguage,
-                        icon: Image(systemName: "globe.americas.fill").font(.system(size: 16))) {
-                        if let url = URL(string: UIApplication.openSettingsURLString) { openURL(url) }
-                    }
-                    divider
-                    row("Help & support", icon: IconlyImage(.chat, style: .bold, size: 18)) {
-                        openURL(Self.supportEmail)
-                    }
+            SettingsCard {
+                settingsLink(.security, "Sign in & security", symbol: "checkmark.shield.fill")
+                SettingsDivider()
+                settingsLink(.notifications, "Notifications", symbol: "bell.fill")
+                SettingsDivider()
+                settingsLink(.connections, "Connections", symbol: "link")
+                SettingsDivider()
+                settingsLink(.privacy, "Data & privacy", symbol: "lock.fill")
+                SettingsDivider()
+                Button {
+                    if let url = URL(string: UIApplication.openSettingsURLString) { openURL(url) }
+                } label: {
+                    SettingsRow(label: SettingsLabel(title: "Language", symbol: "globe.americas.fill"),
+                                value: Text(verbatim: currentLanguage))
                 }
+                .buttonStyle(.plain)
+                #if DEBUG
+                SettingsDivider()
+                settingsLink(.development, "Development mode", symbol: "chevron.left.forwardslash.chevron.right")
+                #endif
+                SettingsDivider()
+                settingsLink(.support, "Support", symbol: "questionmark.bubble.fill")
             }
             Button { confirmsSignOut = true } label: {
                 Label("Sign out", systemImage: "rectangle.portrait.and.arrow.right")
@@ -328,39 +328,9 @@ struct ProfileView: View {
         .padding(.top, 10)
     }
 
-    private var divider: some View {
-        Divider().padding(.horizontal, 16)
-    }
-
-    private func rowLabel<Icon: View>(_ title: LocalizedStringKey, icon: Icon) -> some View {
-        HStack(spacing: 12) {
-            icon
-                .foregroundStyle(.primary)
-                .frame(width: 20)
-            Text(title)
-                .font(.subheadline)
-                .foregroundStyle(.primary)
-        }
-    }
-
-    private func row<Icon: View>(_ title: LocalizedStringKey, value: String? = nil, icon: Icon,
-                                 action: @escaping () -> Void) -> some View {
-        Button(action: action) {
-            HStack {
-                rowLabel(title, icon: icon)
-                Spacer()
-                if let value {
-                    Text(verbatim: value)
-                        .font(.subheadline)
-                        .foregroundStyle(.secondary)
-                }
-                Image(systemName: "chevron.right")
-                    .font(.caption.weight(.bold))
-                    .foregroundStyle(.primary)
-            }
-            .padding(.horizontal, 16)
-            .frame(minHeight: 46)
-            .contentShape(Rectangle())
+    private func settingsLink(_ page: SettingsPage, _ title: LocalizedStringKey, symbol: String) -> some View {
+        NavigationLink(value: page) {
+            SettingsRow(label: SettingsLabel(title: title, symbol: symbol))
         }
         .buttonStyle(.plain)
     }

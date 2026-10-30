@@ -423,6 +423,26 @@
         }
       }
     },
+    "Accounts you can use to sign in to Pawkit.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cuentas con las que puedes iniciar sesión en Pawkit."
+          }
+        }
+      }
+    },
+    "Add": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Agregar"
+          }
+        }
+      }
+    },
     "Add a phone number so your vet can confirm appointments by text.": {
       "localizations": {
         "es": {
@@ -563,6 +583,16 @@
         }
       }
     },
+    "Adoption updates": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Novedades de adopción"
+          }
+        }
+      }
+    },
     "Adult dog kibble 15 kg": {
       "localizations": {
         "es": {
@@ -613,6 +643,16 @@
         }
       }
     },
+    "Allow notifications": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Permitir notificaciones"
+          }
+        }
+      }
+    },
     "Always together": {
       "localizations": {
         "es": {
@@ -639,6 +679,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Solicitud iniciada"
+          }
+        }
+      }
+    },
+    "Appointment reminders": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recordatorios de citas"
           }
         }
       }
@@ -963,6 +1013,9 @@
         }
       }
     },
+    "Bundle ID": {
+      "shouldTranslate": false
+    },
     "By continuing you agree to our [Terms](%@) and [Privacy Policy](%@).": {
       "localizations": {
         "es": {
@@ -1193,6 +1246,26 @@
         }
       }
     },
+    "Clear search history": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Borrar historial de búsqueda"
+          }
+        }
+      }
+    },
+    "Cleared": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Borrado"
+          }
+        }
+      }
+    },
     "Clinical impression / diagnosis": {
       "localizations": {
         "es": {
@@ -1299,6 +1372,36 @@
           "stringUnit": {
             "state": "translated",
             "value": "Condiciones registradas"
+          }
+        }
+      }
+    },
+    "Connected": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conectada"
+          }
+        }
+      }
+    },
+    "Connections": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conexiones"
+          }
+        }
+      }
+    },
+    "Contact us": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Contáctanos"
           }
         }
       }
@@ -1413,12 +1516,52 @@
         }
       }
     },
+    "Data & privacy": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Datos y privacidad"
+          }
+        }
+      }
+    },
     "Delete": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
             "value": "Eliminar"
+          }
+        }
+      }
+    },
+    "Delete account": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eliminar cuenta"
+          }
+        }
+      }
+    },
+    "Delete your account?": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Eliminar tu cuenta?"
+          }
+        }
+      }
+    },
+    "Deleting your account removes your profile from this device and signs you out.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Al eliminar tu cuenta se borra tu perfil de este dispositivo y se cierra la sesión."
           }
         }
       }
@@ -1459,6 +1602,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Describe el hallazgo observado"
+          }
+        }
+      }
+    },
+    "Development mode": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Modo desarrollo"
           }
         }
       }
@@ -2103,12 +2256,12 @@
         }
       }
     },
-    "Help & support": {
+    "Help center": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ayuda y soporte"
+            "value": "Centro de ayuda"
           }
         }
       }
@@ -2923,12 +3076,32 @@
         }
       }
     },
+    "Not connected": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No conectada"
+          }
+        }
+      }
+    },
     "Not linked to a pet": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
             "value": "Sin vincular a una mascota"
+          }
+        }
+      }
+    },
+    "Not signed in": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sin sesión"
           }
         }
       }
@@ -2969,6 +3142,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Hallazgo observado"
+          }
+        }
+      }
+    },
+    "Offers & promotions": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ofertas y promociones"
           }
         }
       }
@@ -3029,6 +3212,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Abrir perfil"
+          }
+        }
+      }
+    },
+    "Order updates": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Novedades de pedidos"
           }
         }
       }
@@ -3463,6 +3656,26 @@
         }
       }
     },
+    "Report a problem": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reportar un problema"
+          }
+        }
+      }
+    },
+    "Reset profile data": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restablecer datos del perfil"
+          }
+        }
+      }
+    },
     "Reviewed by %@": {
       "localizations": {
         "es": {
@@ -3623,6 +3836,26 @@
         }
       }
     },
+    "Shows Body Analysis in the Home avatar menu.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Muestra el Análisis corporal en el menú del avatar del Inicio."
+          }
+        }
+      }
+    },
+    "Sign in & security": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inicio de sesión y seguridad"
+          }
+        }
+      }
+    },
     "Sign out": {
       "localizations": {
         "es": {
@@ -3639,6 +3872,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "¿Cerrar sesión en Pawkit?"
+          }
+        }
+      }
+    },
+    "Signed in with": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sesión iniciada con"
           }
         }
       }
@@ -3813,6 +4056,16 @@
         }
       }
     },
+    "Support": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Soporte"
+          }
+        }
+      }
+    },
     "Tail": {
       "localizations": {
         "es": {
@@ -3909,6 +4162,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Cuerda gruesa de algodón para jalar y morder con seguridad."
+          }
+        }
+      }
+    },
+    "This can't be undone.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esta acción no se puede deshacer."
           }
         }
       }
@@ -4053,6 +4316,16 @@
         }
       }
     },
+    "Vaccine reminders": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recordatorios de vacunas"
+          }
+        }
+      }
+    },
     "Vaccines": {
       "localizations": {
         "es": {
@@ -4119,6 +4392,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Camina con correa"
+          }
+        }
+      }
+    },
+    "We usually reply within one business day.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Solemos responder en un día hábil."
           }
         }
       }
@@ -4239,6 +4522,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Aquí verás tus próximas citas en la veterinaria."
+          }
+        }
+      }
+    },
+    "Your vet uses this information to contact you about appointments.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tu veterinario usa estos datos para contactarte sobre tus citas."
           }
         }
       }

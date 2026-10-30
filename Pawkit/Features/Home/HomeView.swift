@@ -112,7 +112,7 @@ struct HomeView: View {
     private var header: some View {
         HStack {
             // Avatar del usuario (como en Mascotas). Body Analysis vuelve a este menú cuando se active.
-            if Self.showsBodyAnalysis {
+            if showsBodyAnalysis {
                 Menu {
                     Button {
                         showsAnatomy = true
@@ -143,8 +143,9 @@ struct HomeView: View {
         .padding(.top, 4)
     }
 
-    /// Body Analysis está oculto por ahora; en Debug se abre con `--preview-anatomy`.
-    private static let showsBodyAnalysis = false
+    /// Body Analysis está oculto por ahora; se activa desde Perfil › Modo desarrollo (solo Debug)
+    /// o se abre directo con `--preview-anatomy`.
+    @AppStorage("devBodyAnalysis") private var showsBodyAnalysis = false
 
     private func circleButton(systemImage: String? = nil, icon: Iconly? = nil,
                               label: LocalizedStringKey) -> some View {
