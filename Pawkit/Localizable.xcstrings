@@ -413,16 +413,6 @@
         }
       }
     },
-    "Accept": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Aceptar"
-          }
-        }
-      }
-    },
     "Accept pending invitations": {
       "localizations": {
         "es": {
@@ -4529,12 +4519,12 @@
         }
       }
     },
-    "Slide to invite": {
+    "Slide to accept": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Desliza para invitar"
+            "value": "Desliza para aceptar"
           }
         }
       }

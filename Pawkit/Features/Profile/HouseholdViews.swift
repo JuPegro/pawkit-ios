@@ -352,23 +352,7 @@ struct AddCoOwnerFlow: View {
 
     // MARK: - Botones
 
-    @ViewBuilder private var buttons: some View {
-        // Con cuenta encontrada se confirma deslizando: un toque no basta para invitar a alguien
-        // por error. La otra persona tiene que aceptar después.
-        if step == .contact, case .found(let user) = lookup {
-            VStack(spacing: 10) {
-                SlideToConfirm(title: "Slide to invite") { save(account: user) }
-                Button("Back", action: back)
-                    .font(.subheadline.weight(.semibold))
-                    .foregroundStyle(.secondary)
-                    .frame(maxWidth: .infinity, minHeight: 36)
-            }
-        } else {
-            actionButtons
-        }
-    }
-
-    private var actionButtons: some View {
+    private var buttons: some View {
         HStack(spacing: 12) {
             Button(action: step == .name ? close : back) {
                 Text(step == .name ? "Cancel" : "Back")
@@ -639,24 +623,14 @@ struct IncomingInvitations: View {
                         .foregroundStyle(.secondary)
                 }
             }
-            HStack(spacing: 10) {
-                Button { respond(invitation, .declined) } label: {
-                    Text("Decline")
-                        .font(.subheadline.weight(.semibold))
-                        .foregroundStyle(.primary)
-                        .frame(maxWidth: .infinity, minHeight: 40)
-                        .background(Color(.systemBackground))
-                        .cardStyle(in: Capsule())
-                }
-                .buttonStyle(.plain)
-                Button { respond(invitation, .accepted) } label: {
-                    Text("Accept")
-                        .font(.subheadline.weight(.semibold))
-                        .foregroundStyle(.white)
-                        .frame(maxWidth: .infinity, minHeight: 40)
-                        .background(Theme.green, in: Capsule())
-                }
-                .buttonStyle(.plain)
+            // Aceptar se confirma deslizando: un toque no basta para quedar como co-dueño de
+            // alguien por error.
+            VStack(spacing: 6) {
+                SlideToConfirm(title: "Slide to accept") { respond(invitation, .accepted) }
+                Button("Decline") { respond(invitation, .declined) }
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(.secondary)
+                    .frame(maxWidth: .infinity, minHeight: 36)
             }
         }
         .padding(14)

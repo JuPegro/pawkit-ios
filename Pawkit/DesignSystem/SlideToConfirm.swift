@@ -79,6 +79,6 @@ struct SlideToConfirm: View {
 }
 
 #Preview {
-    SlideToConfirm(title: "Slide to invite") {}
+    SlideToConfirm(title: "Slide to accept") {}
         .padding()
 }
