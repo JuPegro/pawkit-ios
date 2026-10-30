@@ -134,8 +134,16 @@ struct CoOwnersSection: View {
                                 .frame(width: 32, height: 32)
                                 .background(owner.color.gradient, in: Circle())
                             VStack(alignment: .leading, spacing: 1) {
-                                Text(verbatim: owner.name)
-                                    .font(.subheadline.weight(.semibold))
+                                HStack(spacing: 4) {
+                                    Text(verbatim: owner.name)
+                                        .font(.subheadline.weight(.semibold))
+                                    if owner.accountID != nil {
+                                        Image(systemName: "checkmark.seal.fill")
+                                            .font(.caption)
+                                            .foregroundStyle(Theme.green)
+                                            .accessibilityLabel(Text("On Pawkit"))
+                                    }
+                                }
                                 Text(owner.relation.title)
                                     .font(.caption)
                                     .foregroundStyle(.secondary)
@@ -152,7 +160,12 @@ struct CoOwnersSection: View {
                     .buttonStyle(.plain)
                     SettingsDivider()
                 }
-                Button { adds = true } label: {
+                Button {
+                    // Sin la animación del fullScreenCover: la tarjeta entra sola sobre el fondo.
+                    var transaction = Transaction()
+                    transaction.disablesAnimations = true
+                    withTransaction(transaction) { adds = true }
+                } label: {
                     HStack(spacing: 12) {
                         Image(systemName: "plus")
                             .font(.subheadline.weight(.semibold))
@@ -172,8 +185,259 @@ struct CoOwnersSection: View {
             }
             SettingsNote("Share your pets with your partner, kids, family or friends.")
         }
-        .sheet(isPresented: $adds) { CoOwnerEditor() }
+        .fullScreenCover(isPresented: $adds) {
+            AddCoOwnerFlow(isPresented: $adds)
+                .presentationBackground(.clear)
+        }
         .sheet(item: $editing) { CoOwnerEditor(owner: $0) }
+    }
+}
+
+/// Agregar co-dueño en dos pasos, en una tarjeta flotante sobre el teclado: primero el nombre y
+/// la relación; luego teléfono o correo para buscar su cuenta de Pawkit.
+struct AddCoOwnerFlow: View {
+    @Binding var isPresented: Bool
+
+    @AppStorage(CoOwnerList.key) private var owners = CoOwnerList()
+
+    private enum Step { case name, contact }
+    private enum Lookup: Equatable { case idle, searching, found(RegisteredUser), notFound }
+
+    @State private var step = Step.name
+    @State private var name = ""
+    @State private var relation = CoOwner.Relation.partner
+    @State private var contact = ""
+    @State private var lookup = Lookup.idle
+    @State private var shown = false
+    @FocusState private var focused: Bool
+
+    private var trimmedName: String { name.trimmingCharacters(in: .whitespaces) }
+    private var trimmedContact: String { contact.trimmingCharacters(in: .whitespaces) }
+
+    var body: some View {
+        ZStack(alignment: .bottom) {
+            Color.black.opacity(shown ? 0.25 : 0)
+                .ignoresSafeArea()
+                .onTapGesture(perform: close)
+
+            if shown {
+                card
+                    .padding(.horizontal, 12)
+                    .padding(.bottom, 8)
+                    .transition(.move(edge: .bottom).combined(with: .opacity))
+            }
+        }
+        .onAppear {
+            withAnimation(.spring(duration: 0.35, bounce: 0.15)) { shown = true }
+            focused = true
+        }
+    }
+
+    private var card: some View {
+        VStack(alignment: .leading, spacing: 16) {
+            switch step {
+            case .name: nameStep
+            case .contact: contactStep
+            }
+            buttons
+        }
+        .padding(20)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(Color(.systemBackground))
+        .cardStyle(cornerRadius: 28)
+        .animation(.snappy, value: step)
+        .animation(.snappy, value: lookup)
+    }
+
+    // MARK: - Pasos
+
+    private var nameStep: some View {
+        VStack(alignment: .leading, spacing: 14) {
+            TextField("Add a name", text: $name)
+                .font(.system(size: 26, weight: .bold))
+                .textContentType(.name)
+                .textInputAutocapitalization(.words)
+                .submitLabel(.next)
+                .focused($focused)
+                .onSubmit(next)
+            ScrollView(.horizontal) {
+                HStack(spacing: 8) {
+                    ForEach(CoOwner.Relation.allCases) { option in
+                        InterestChip(title: option.title, isOn: relation == option) { relation = option }
+                    }
+                }
+                .padding(.vertical, 2)
+            }
+            .scrollClipDisabled()
+            Text("Co-owners can help with appointments and care for your pets.")
+                .font(.footnote)
+                .foregroundStyle(.secondary)
+        }
+    }
+
+    private var contactStep: some View {
+        VStack(alignment: .leading, spacing: 14) {
+            Text("\(trimmedName) · \(Text(relation.title))")
+                .font(.footnote.weight(.semibold))
+                .foregroundStyle(.secondary)
+            TextField("Phone or email", text: $contact)
+                .font(.system(size: 26, weight: .bold))
+                .keyboardType(.emailAddress)
+                .textContentType(.telephoneNumber)
+                .textInputAutocapitalization(.never)
+                .autocorrectionDisabled()
+                .submitLabel(.search)
+                .focused($focused)
+                .onSubmit(primaryAction)
+                .onChange(of: contact) { lookup = .idle }
+
+            switch lookup {
+            case .idle:
+                Text("We'll look for their Pawkit account so you can share your pets.")
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+            case .searching:
+                HStack(spacing: 8) {
+                    ProgressView()
+                    Text("Searching…")
+                }
+                .font(.footnote)
+                .foregroundStyle(.secondary)
+            case .found(let user):
+                HStack(spacing: 12) {
+                    Text(verbatim: UserProfile.initials(from: user.name))
+                        .font(.caption.weight(.bold))
+                        .foregroundStyle(.white)
+                        .frame(width: 36, height: 36)
+                        .background(Theme.green.gradient, in: Circle())
+                    VStack(alignment: .leading, spacing: 1) {
+                        Text(verbatim: user.name)
+                            .font(.subheadline.weight(.semibold))
+                        Label("On Pawkit", systemImage: "checkmark.seal.fill")
+                            .font(.caption)
+                            .foregroundStyle(Theme.green)
+                    }
+                }
+                .padding(12)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .background(Theme.greenLight, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+            case .notFound:
+                Text("No Pawkit account with that phone or email. We'll save them so you can invite them later.")
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+            }
+        }
+    }
+
+    // MARK: - Botones
+
+    private var buttons: some View {
+        HStack(spacing: 12) {
+            Button(action: step == .name ? close : back) {
+                Text(step == .name ? "Cancel" : "Back")
+                    .font(.headline)
+                    .foregroundStyle(.primary)
+                    .frame(maxWidth: .infinity, minHeight: 48)
+                    .background(Color(.systemBackground))
+                    .cardStyle(in: Capsule())
+            }
+            .buttonStyle(.plain)
+
+            Button(action: primaryAction) {
+                Text(primaryTitle)
+                    .font(.headline)
+                    .foregroundStyle(primaryEnabled ? .white : .secondary)
+                    .frame(maxWidth: .infinity, minHeight: 48)
+                    .background(primaryEnabled ? AnyShapeStyle(Theme.green) : AnyShapeStyle(Color(.systemGray6)),
+                                in: Capsule())
+            }
+            .buttonStyle(.plain)
+            .disabled(!primaryEnabled)
+        }
+    }
+
+    private var primaryTitle: LocalizedStringKey {
+        switch step {
+        case .name: "Next"
+        case .contact:
+            switch lookup {
+            case .found: "Add"
+            case .notFound: "Save anyway"
+            case .idle, .searching: trimmedContact.isEmpty ? "Skip" : "Find"
+            }
+        }
+    }
+
+    private var primaryEnabled: Bool {
+        switch step {
+        case .name: !trimmedName.isEmpty
+        case .contact: lookup != .searching
+        }
+    }
+
+    // MARK: - Acciones
+
+    private func next() {
+        guard !trimmedName.isEmpty else { return }
+        step = .contact
+    }
+
+    private func back() {
+        step = .name
+        lookup = .idle
+    }
+
+    private func primaryAction() {
+        switch step {
+        case .name:
+            next()
+        case .contact:
+            switch lookup {
+            case .found(let user): save(account: user)
+            case .notFound: save(account: nil)
+            case .searching: break
+            case .idle:
+                if trimmedContact.isEmpty {
+                    save(account: nil)
+                } else {
+                    search()
+                }
+            }
+        }
+    }
+
+    private func search() {
+        lookup = .searching
+        let query = trimmedContact
+        Task {
+            let user = await UserDirectory.find(query)
+            // Si cambió lo escrito mientras buscaba, se ignora el resultado.
+            guard query == trimmedContact else { return }
+            lookup = user.map(Lookup.found) ?? .notFound
+        }
+    }
+
+    private func save(account: RegisteredUser?) {
+        var owner = CoOwner(name: trimmedName, relation: relation)
+        if UserDirectory.isEmail(trimmedContact) {
+            owner.email = trimmedContact
+        } else {
+            owner.phone = trimmedContact
+        }
+        owner.accountID = account?.id
+        owners.save(owner)
+        close()
+    }
+
+    private func close() {
+        focused = false
+        withAnimation(.easeIn(duration: 0.2)) { shown = false }
+        Task {
+            try? await Task.sleep(for: .milliseconds(220))
+            var transaction = Transaction()
+            transaction.disablesAnimations = true
+            withTransaction(transaction) { isPresented = false }
+        }
     }
 }
 

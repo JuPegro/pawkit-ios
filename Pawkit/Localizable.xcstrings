@@ -443,6 +443,16 @@
         }
       }
     },
+    "Add a name": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Agrega un nombre"
+          }
+        }
+      }
+    },
     "Add a phone number so your vet can confirm appointments by text.": {
       "localizations": {
         "es": {
@@ -2036,6 +2046,16 @@
         }
       }
     },
+    "Find": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buscar"
+          }
+        }
+      }
+    },
     "Finding recorded": {
       "localizations": {
         "es": {
@@ -3199,6 +3219,26 @@
         }
       }
     },
+    "Next": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Siguiente"
+          }
+        }
+      }
+    },
+    "No Pawkit account with that phone or email. We'll save them so you can invite them later.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No hay una cuenta de Pawkit con ese teléfono o correo. Lo guardaremos para que lo invites después."
+          }
+        }
+      }
+    },
     "No appointments": {
       "localizations": {
         "es": {
@@ -3405,6 +3445,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ofertas y promociones"
+          }
+        }
+      }
+    },
+    "On Pawkit": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En Pawkit"
           }
         }
       }
@@ -3675,6 +3725,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Idioma del teléfono"
+          }
+        }
+      }
+    },
+    "Phone or email": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Teléfono o correo"
           }
         }
       }
@@ -4069,6 +4129,16 @@
         }
       }
     },
+    "Save anyway": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guardar igual"
+          }
+        }
+      }
+    },
     "Saved": {
       "localizations": {
         "es": {
@@ -4135,6 +4205,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Buscar servicios y productos"
+          }
+        }
+      }
+    },
+    "Searching…": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buscando…"
           }
         }
       }
@@ -4345,6 +4425,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Piel"
+          }
+        }
+      }
+    },
+    "Skip": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Omitir"
           }
         }
       }
@@ -4815,6 +4905,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Solemos responder en un día hábil."
+          }
+        }
+      }
+    },
+    "We'll look for their Pawkit account so you can share your pets.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buscaremos su cuenta de Pawkit para que puedas compartir tus mascotas."
           }
         }
       }

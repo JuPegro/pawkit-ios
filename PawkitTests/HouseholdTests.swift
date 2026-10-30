@@ -40,3 +40,20 @@ struct HouseholdTests {
         #expect(CoOwnerList(rawValue: "{") == nil)
     }
 }
+
+struct UserDirectoryTests {
+    @Test func findsRegisteredUsersByPhoneOrEmail() {
+        #expect(UserDirectory.match("809-555-0101")?.id == "u-ana")
+        #expect(UserDirectory.match("+1 (809) 555 0101")?.id == "u-ana")
+        #expect(UserDirectory.match("CARLOS@example.com")?.id == "u-carlos")
+        #expect(UserDirectory.match("809 555 9999") == nil)
+        #expect(UserDirectory.match("555") == nil)
+        #expect(UserDirectory.match("  ") == nil)
+    }
+
+    @Test func oldCoOwnersWithoutAccountStillLoad() throws {
+        let stored = #"[{"id":"0A000000-0000-0000-0000-000000000001","name":"Leo","relation":"child","email":"","phone":""}]"#
+        let list = try #require(CoOwnerList(rawValue: stored))
+        #expect(list.items.first?.accountID == nil)
+    }
+}

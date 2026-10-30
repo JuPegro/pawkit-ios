@@ -107,6 +107,8 @@ struct CoOwner: Codable, Identifiable, Hashable {
     var relation: Relation
     var email = ""
     var phone = ""
+    /// Cuenta de Pawkit encontrada con su teléfono o correo; nil si aún no está registrado.
+    var accountID: String?
 
     /// Colores de los avatares, derivados del id para que no cambien entre aperturas
     /// (`hashValue` cambia en cada arranque).
@@ -150,5 +152,48 @@ struct CoOwnerList: Equatable, RawRepresentable {
 
     var rawValue: String {
         (try? JSONEncoder().encode(items)).flatMap { String(data: $0, encoding: .utf8) } ?? "[]"
+    }
+}
+
+/// Usuario registrado en Pawkit, tal como lo devuelve la búsqueda de co-dueños.
+struct RegisteredUser: Equatable {
+    let id: String
+    let name: String
+    let phone: String
+    let email: String
+}
+
+/// Busca usuarios registrados por teléfono o correo. Todavía no hay servidor de cuentas: usa una
+/// lista de prueba con la misma interfaz que tendrá la búsqueda real.
+enum UserDirectory {
+    static let demoUsers = [
+        RegisteredUser(id: "u-ana", name: "Ana Gómez", phone: "+1 809 555 0101", email: "ana@example.com"),
+        RegisteredUser(id: "u-carlos", name: "Carlos Ruiz", phone: "+1 809 555 0102", email: "carlos@example.com"),
+        RegisteredUser(id: "u-sofia", name: "Sofía Peña", phone: "+1 829 555 0103", email: "sofia@example.com"),
+    ]
+
+    /// `true` si parece un correo; si no, se trata como teléfono.
+    static func isEmail(_ query: String) -> Bool { query.contains("@") }
+
+    /// Solo los dígitos, sin el código de país de 1 dígito si sobra (809 555 0101 = +1 809…).
+    static func digits(_ phone: String) -> String {
+        let digits = phone.filter(\.isNumber)
+        return digits.count == 11 && digits.hasPrefix("1") ? String(digits.dropFirst()) : digits
+    }
+
+    static func find(_ query: String) async -> RegisteredUser? {
+        try? await Task.sleep(for: .milliseconds(600))
+        return match(query)
+    }
+
+    static func match(_ query: String) -> RegisteredUser? {
+        let query = query.trimmingCharacters(in: .whitespaces)
+        guard !query.isEmpty else { return nil }
+        if isEmail(query) {
+            return demoUsers.first { $0.email.caseInsensitiveCompare(query) == .orderedSame }
+        }
+        let wanted = digits(query)
+        guard wanted.count >= 7 else { return nil }
+        return demoUsers.first { digits($0.phone) == wanted }
     }
 }
