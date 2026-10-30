@@ -51,7 +51,8 @@ struct ProfileView: View {
                 }
                 .padding(.horizontal, 16)
                 .padding(.top, 12)
-                .padding(.bottom, 16)
+                // Espacio extra para que el pie suba bien por encima de la barra de pestañas.
+                .padding(.bottom, 40)
             }
             .background(alignment: .top) {
                 HomeBackground()
@@ -332,7 +333,7 @@ struct ProfileView: View {
         .buttonStyle(.plain)
     }
 
-    /// Versión y enlaces legales subrayados.
+    /// Versión, enlaces legales subrayados y la firma "By Jupegro".
     private var footer: some View {
         VStack(spacing: 8) {
             Text("Version \(appVersion) (\(buildNumber))")
@@ -341,12 +342,19 @@ struct ProfileView: View {
                 Link("Privacy Policy", destination: LegalLinks.privacy)
             }
             .underline()
+            HStack(spacing: 4) {
+                Text("By")
+                Text(verbatim: "Jupegro")
+                    .font(.footnote.weight(.heavy).italic())
+                    .foregroundStyle(.primary)
+            }
+            .padding(.top, 8)
         }
         .font(.caption)
         .foregroundStyle(.secondary)
         .tint(.secondary)
         .frame(maxWidth: .infinity)
-        .padding(.top, 8)
+        .padding(.top, 16)
     }
 
     // MARK: - Datos

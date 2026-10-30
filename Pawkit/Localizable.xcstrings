@@ -1016,6 +1016,16 @@
     "Bundle ID": {
       "shouldTranslate": false
     },
+    "By": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Por"
+          }
+        }
+      }
+    },
     "By continuing you agree to our [Terms](%@) and [Privacy Policy](%@).": {
       "localizations": {
         "es": {
