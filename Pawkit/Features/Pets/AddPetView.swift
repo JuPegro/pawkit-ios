@@ -22,6 +22,7 @@ struct AddPetView: View {
     @State private var libraryItems: [PhotosPickerItem] = []
     @State private var importing = false
     @State private var showsCamera = false
+    @State private var showsLibrary = false
     @State private var editsBirthDate = false
     @FocusState private var focused: Field?
 
@@ -193,10 +194,9 @@ struct AddPetView: View {
     private var addTile: some View {
         Menu {
             Button("Take photo or video", systemImage: "camera") { showsCamera = true }
-            PhotosPicker(selection: $libraryItems, maxSelectionCount: PetMedia.maxCount - media.count,
-                         matching: .any(of: [.images, .videos])) {
-                Label("Choose from library", systemImage: "photo.on.rectangle")
-            }
+            // Un PhotosPicker dentro de un Menu no llega a abrirse al cerrarse el menú: el botón
+            // solo activa el selector, que se presenta desde fuera del menú.
+            Button("Choose from library", systemImage: "photo.on.rectangle") { showsLibrary = true }
         } label: {
             VStack(spacing: 6) {
                 if importing {
@@ -216,6 +216,9 @@ struct AddPetView: View {
         }
         .buttonStyle(.plain)
         .disabled(importing)
+        .photosPicker(isPresented: $showsLibrary, selection: $libraryItems,
+                      maxSelectionCount: PetMedia.maxCount - media.count,
+                      matching: .any(of: [.images, .videos]))
     }
 
     private func loadFromLibrary() {
