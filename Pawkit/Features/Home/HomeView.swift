@@ -8,6 +8,8 @@ struct HomeView: View {
     @State private var path = NavigationPath()
     @AppStorage(UserProfile.nameKey) private var fullName = ""
 
+    private static let headerFadeHeight: CGFloat = 14
+
     /// Etiqueta de cada mascota: verde claro y menta, alternados.
     private static let tagStyles: [(fill: Color, text: Color)] = [
         (Theme.greenLight, Theme.greenDark),
@@ -18,8 +20,6 @@ struct HomeView: View {
         NavigationStack(path: $path) {
             ScrollView {
                 VStack(alignment: .leading, spacing: 0) {
-                    header
-                        .padding(.bottom, 16)
                     greeting
                         .padding(.bottom, 16)
                     petsBanner
@@ -33,11 +33,30 @@ struct HomeView: View {
                     reminders
                 }
                 .padding(.horizontal, 16)
-                .padding(.top, 4)
+                .padding(.top, Self.headerFadeHeight)
                 .padding(.bottom, 16)
             }
             .scrollIndicators(.hidden)
             .background { BrandBackdrop().ignoresSafeArea() }
+            // Encabezado fijo, como en Tienda y Mascotas: el contenido pasa por debajo.
+            .safeAreaInset(edge: .top, spacing: 0) {
+                header
+                    .padding(.horizontal, 16)
+                    .padding(.top, 4)
+                    .padding(.bottom, 4)
+                    .background {
+                        BrandBackdrop()
+                            .mask {
+                                VStack(spacing: 0) {
+                                    Color.black
+                                    LinearGradient(colors: [.black, .clear], startPoint: .top, endPoint: .bottom)
+                                        .frame(height: Self.headerFadeHeight)
+                                }
+                            }
+                            .padding(.bottom, -Self.headerFadeHeight)
+                            .ignoresSafeArea(edges: .top)
+                    }
+            }
             .reservesTabBarSpace()
             .toolbar(.hidden, for: .navigationBar)
             .tabBarRoot(pushed: !path.isEmpty)
