@@ -953,16 +953,6 @@
         }
       }
     },
-    "Best sellers": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Más vendidos"
-          }
-        }
-      }
-    },
     "Best with calm, older kids": {
       "localizations": {
         "es": {

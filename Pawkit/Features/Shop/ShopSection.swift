@@ -1,60 +1,5 @@
 import SwiftUI
 
-/// Productos de la pestaña Tienda. Se filtran con los chips y el buscador de arriba.
-struct HomeShopSection: View {
-    let products: [Product]
-    var showsBestSellers = true
-    var onOpen: (Product) -> Void
-
-    private let columns = [GridItem(.flexible(), spacing: 12), GridItem(.flexible(), spacing: 12)]
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: 22) {
-            if showsBestSellers { bestSellers }
-            catalog
-        }
-    }
-
-    private var bestSellers: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            sectionTitle("Best sellers")
-            ScrollView(.horizontal, showsIndicators: false) {
-                HStack(spacing: 12) {
-                    ForEach(ShopCatalog.bestSellers) { product in
-                        ProductCard(product: product) { onOpen(product) }
-                            .frame(width: 170)
-                    }
-                }
-                .padding(.vertical, 4)
-            }
-            .contentMargins(.horizontal, 16, for: .scrollContent)
-        }
-    }
-
-    private var catalog: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            sectionTitle("Products", trailing: Text("\(products.count) items"))
-            LazyVGrid(columns: columns, spacing: 14) {
-                ForEach(products) { product in
-                    ProductCard(product: product) { onOpen(product) }
-                }
-            }
-            .padding(.horizontal, 16)
-        }
-    }
-
-    private func sectionTitle(_ title: LocalizedStringKey, trailing: Text? = nil) -> some View {
-        HStack(alignment: .firstTextBaseline) {
-            Text(title).font(.title3.weight(.semibold))
-            Spacer()
-            trailing?
-                .font(.subheadline)
-                .foregroundStyle(.secondary)
-        }
-        .padding(.horizontal, 16)
-    }
-}
-
 /// Tarjeta de producto: foto, descuento, favorito, nombre, calificación, precio y botón de agregar.
 struct ProductCard: View {
     let product: Product
@@ -167,9 +112,4 @@ struct ProductImage: View {
             }
             .clipped()
     }
-}
-
-#Preview {
-    ScrollView { HomeShopSection(products: ShopCatalog.products) { _ in } }
-        .environment(CartStore())
 }

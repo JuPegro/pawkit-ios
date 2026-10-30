@@ -1,11 +1,12 @@
 import SwiftUI
 
-/// Tienda (antes era el Inicio): encabezado con el logo, buscador, chips de categorías y los
-/// artículos. Los servicios ya no van aquí.
+/// Tienda: encabezado fijo con el logo, buscador y chips de categorías; debajo, un artículo por
+/// pantalla como el feed de Mascotas.
 struct ShopView: View {
     @State private var searchText = ""
     @State private var category: ProductCategory?
     @State private var openedProduct: Product?
+    @State private var scrolledProduct: Product.ID?
     @State private var isSearchActive = false
     @FocusState private var isSearchFocused: Bool
     /// Solo búsquedas reales del usuario.
@@ -30,7 +31,6 @@ struct ShopView: View {
         }
     }
 
-    private var isFiltering: Bool { category != nil || !query.isEmpty }
 
     private func commitSearch(_ term: String) {
         let cleaned = term.trimmingCharacters(in: .whitespaces)
@@ -73,31 +73,70 @@ struct ShopView: View {
         }
     }
 
+    private static let headerFadeHeight: CGFloat = 14
+    private static let cardSpacing: CGFloat = 28
+    /// La tarjeta empieza justo donde termina el degradado del encabezado.
+    private static var feedTopMargin: CGFloat { headerFadeHeight }
+    private static let extraDepth: CGFloat = 4
+
+    /// Degradado con curva ease-out, igual que el del feed de Mascotas.
+    private static func easedFade(_ color: Color) -> LinearGradient {
+        LinearGradient(stops: [
+            .init(color: color, location: 0),
+            .init(color: color.opacity(0.92), location: 0.2),
+            .init(color: color.opacity(0.72), location: 0.4),
+            .init(color: color.opacity(0.45), location: 0.6),
+            .init(color: color.opacity(0.18), location: 0.8),
+            .init(color: color.opacity(0), location: 1),
+        ], startPoint: .top, endPoint: .bottom)
+    }
+
+    /// Como el feed de Mascotas: encabezado fijo arriba y un artículo por pantalla, con scroll
+    /// que encaja de a una tarjeta.
     private var mainContent: some View {
         ScrollView {
-            VStack(spacing: 22) {
+            if products.isEmpty {
+                ContentUnavailableView.search(text: query)
+                    .padding(.top, 40)
+            } else {
+                LazyVStack(spacing: Self.cardSpacing) {
+                    ForEach(products) { product in
+                        ProductFeedCard(product: product) { openedProduct = product }
+                            .containerRelativeFrame(.vertical) { length, _ in length - Self.feedTopMargin }
+                    }
+                }
+                .scrollTargetLayout()
+                .padding(.horizontal, 16)
+            }
+        }
+        .contentMargins(.top, Self.feedTopMargin, for: .scrollContent)
+        .snapsToCards()
+        .scrollIndicators(.hidden)
+        .background(Color(.systemGroupedBackground))
+        .safeAreaInset(edge: .top, spacing: 0) {
+            VStack(spacing: 12) {
                 header
                 searchBar
                 categoryChips
-                if !products.isEmpty {
-                    HomeShopSection(products: products, showsBestSellers: !isFiltering) { openedProduct = $0 }
-                }
-                if products.isEmpty {
-                    ContentUnavailableView.search(text: query)
-                }
             }
-            .padding(.bottom, 16)
-            // Fondo de círculos verdes desenfocados que se va con el scroll.
-            .background(alignment: .top) {
-                HomeBackground()
-                    .frame(height: 900)
-                    .padding(.top, -260)
-                    .allowsHitTesting(false)
+            .padding(.bottom, 4)
+            .background {
+                // Sólido detrás del encabezado y una franja corta de degradado debajo.
+                VStack(spacing: 0) {
+                    Color(.systemGroupedBackground)
+                    Self.easedFade(Color(.systemGroupedBackground))
+                        .frame(height: Self.headerFadeHeight)
+                }
+                .padding(.bottom, -Self.headerFadeHeight)
+                .ignoresSafeArea(edges: .top)
+                .allowsHitTesting(false)
             }
         }
-        .background(Color(.systemGroupedBackground))
-        .reservesTabBarSpace()
+        .reservesTabBarSpace(adjust: -Self.extraDepth)
         .toolbar(.hidden, for: .navigationBar)
+        .scrollPosition(id: $scrolledProduct)
+        // Al cambiar el filtro, volver a la primera tarjeta.
+        .onChange(of: category) { scrolledProduct = products.first?.id }
     }
 
     // MARK: - Encabezado
