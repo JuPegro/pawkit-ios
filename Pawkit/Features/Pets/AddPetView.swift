@@ -41,7 +41,7 @@ struct AddPetView: View {
                     textRow("Name", text: $name, field: .name, placeholder: "Pet's name")
                     SettingsDivider()
                     selectRow("Species", value: Text(species.title)) {
-                        Picker(selection: $species.animation(.snappy)) {
+                        Picker(selection: $species) {
                             ForEach(Species.allCases) { option in
                                 Label { Text(option.title) } icon: { Image(systemName: option.symbol) }
                                     .tag(option)
@@ -53,7 +53,6 @@ struct AddPetView: View {
                         SettingsDivider()
                         textRow("Which one", text: $otherSpecies, field: .otherSpecies,
                                 placeholder: "Rabbit, hamster, turtle…")
-                            .transition(.opacity.combined(with: .move(edge: .top)))
                     }
                     SettingsDivider()
                     textRow("Breed", text: $breed, field: .breed, placeholder: "Optional")
@@ -191,6 +190,8 @@ struct AddPetView: View {
 
     /// Como en Información personal: al tocarla se abre la ruedita de fecha con Listo y Borrar.
     /// Fila tipo Género del perfil: el valor junto a la etiqueta y un menú para elegir.
+    /// Sin animaciones al cambiar: en iOS 26 el menú se transforma desde la fila y, si la fila
+    /// anima a la vez, desaparece y vuelve con un salto.
     private func selectRow<Options: View>(_ title: LocalizedStringKey, value: Text?,
                                           @ViewBuilder options: () -> Options) -> some View {
         Menu {
@@ -214,6 +215,7 @@ struct AddPetView: View {
             .padding(.horizontal, 16)
             .frame(minHeight: 50)
             .contentShape(Rectangle())
+            .transaction { $0.animation = nil }
         }
         .buttonStyle(.plain)
     }
