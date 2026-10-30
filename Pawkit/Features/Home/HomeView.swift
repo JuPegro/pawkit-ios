@@ -111,6 +111,7 @@ struct HomeView: View {
 
     private var header: some View {
         HStack {
+            // Avatar del usuario (como en Mascotas). Body Analysis vuelve a este menú cuando se active.
             if Self.showsBodyAnalysis {
                 Menu {
                     Button {
@@ -119,13 +120,10 @@ struct HomeView: View {
                         Label("Body Analysis", systemImage: "dog")
                     }
                 } label: {
-                    menuIcon
+                    UserAvatar(size: 38)
                 }
-                .accessibilityLabel("Menu")
             } else {
-                Button {} label: { menuIcon }
-                    .buttonStyle(.plain)
-                    .accessibilityLabel("Menu")
+                UserAvatar(size: 38)
             }
             Spacer()
             PawkitLogo(size: 30, dotColor: .white, showsMark: false,
@@ -147,15 +145,6 @@ struct HomeView: View {
 
     /// Body Analysis está oculto por ahora; en Debug se abre con `--preview-anatomy`.
     private static let showsBodyAnalysis = false
-
-    private var menuIcon: some View {
-        Image(systemName: "line.3.horizontal")
-            .font(.system(size: 17, weight: .semibold))
-            .foregroundStyle(.primary)
-            .frame(width: 38, height: 38)
-            .background(Color(.systemBackground))
-            .cardStyle(in: Circle(), border: .white, borderWidth: 1.5)
-    }
 
     private func circleButton(systemImage: String? = nil, icon: Iconly? = nil,
                               label: LocalizedStringKey) -> some View {

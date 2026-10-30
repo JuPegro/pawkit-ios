@@ -2373,16 +2373,6 @@
         }
       }
     },
-    "Menu": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Menú"
-          }
-        }
-      }
-    },
     "Microchip": {
       "localizations": {
         "es": {

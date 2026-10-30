@@ -109,13 +109,7 @@ struct PetsView: View {
 
     private var header: some View {
         HStack(spacing: 8) {
-            Text(verbatim: "JP")
-                .font(.footnote.weight(.bold))
-                .foregroundStyle(.white)
-                .frame(width: 36, height: 36)
-                .background(LinearGradient(colors: [Theme.green, Theme.greenDark],
-                                           startPoint: .topLeading, endPoint: .bottomTrailing))
-                .cardStyle(in: Circle(), border: .white, borderWidth: 2)
+            UserAvatar()
 
             HStack(spacing: 8) {
                 IconlyImage(.search, size: 18)
