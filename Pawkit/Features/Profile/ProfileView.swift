@@ -158,8 +158,9 @@ struct ProfileView: View {
             }
             .overlay(alignment: .topTrailing) {
                 Circle()
-                    .fill(Theme.highlight)
-                    .frame(width: 7, height: 7)
+                    .fill(Theme.greenLight)
+                    .overlay(Circle().strokeBorder(Theme.green, lineWidth: 1.5))
+                    .frame(width: 8, height: 8)
                     .offset(x: 2, y: -2)
             }
             .rotationEffect(.degrees(8))

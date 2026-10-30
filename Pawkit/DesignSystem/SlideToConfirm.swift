@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Barra de vidrio para confirmar deslizando la huellita amarilla hasta la meta, para acciones
+/// Barra de vidrio para confirmar deslizando la huellita verde hasta la meta, para acciones
 /// que no deben hacerse con un toque accidental. Pensada para ir sobre una foto.
 struct SlideToConfirm: View {
     /// Solo para accesibilidad: la barra muestra flechas, no texto.
@@ -24,7 +24,7 @@ struct SlideToConfirm: View {
 
             ZStack(alignment: .leading) {
                 Capsule()
-                    .fill(.white.opacity(0.12))
+                    .fill(.black.opacity(0.5))
                     .glassBackground(in: Capsule())
                     .overlay(Capsule().strokeBorder(.white.opacity(0.25), lineWidth: 1))
 
@@ -49,9 +49,10 @@ struct SlideToConfirm: View {
                     .padding(.trailing, Self.inset)
 
                 IconlyImage(.paw, style: .bold, size: 26)
-                    .foregroundStyle(.black)
+                    .foregroundStyle(.white)
                     .frame(width: Self.knob, height: Self.knob)
-                    .background(Theme.highlight, in: Circle())
+                    .background(LinearGradient(colors: [Theme.green, Theme.greenDark],
+                                               startPoint: .topLeading, endPoint: .bottomTrailing), in: Circle())
                     .shadow(color: .black.opacity(0.18), radius: 6, y: 3)
                     .scaleEffect(done ? 1.06 : 1)
                     .offset(x: Self.inset + offset)

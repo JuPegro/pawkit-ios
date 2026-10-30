@@ -7,7 +7,7 @@ struct PawkitLogo: View {
     /// Alto de la letra; la huella y el punto de la "i" se escalan con él.
     var size: CGFloat = 50
     var color: Color = .white
-    var dotColor: Color = Theme.highlight
+    var dotColor: Color = .white
     var showsMark = true
     /// Borde grueso alrededor de las letras (y de la huellita de la "i").
     var outline: AnyShapeStyle?
