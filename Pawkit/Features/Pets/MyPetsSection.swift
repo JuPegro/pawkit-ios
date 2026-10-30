@@ -194,6 +194,10 @@ struct MyPetsPage: View {
         .navigationTitle("My Pets")
         .navigationBarTitleDisplayMode(.inline)
         .toolbar(.visible, for: .navigationBar)
+        // Barra sólida del color del fondo: la tarjeta que ya pasó no se ve por debajo.
+        .toolbarBackground(Color(.systemGroupedBackground), for: .navigationBar)
+        .toolbarBackground(.visible, for: .navigationBar)
+        .modifier(HiddenTopScrollEdge())
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
                 NavigationLink(value: SettingsPage.addPet) {
@@ -201,6 +205,17 @@ struct MyPetsPage: View {
                 }
                 .accessibilityLabel(Text("Add pet"))
             }
+        }
+    }
+}
+
+/// En iOS 26 el borde del scroll bajo la barra se difumina sobre el contenido; aquí se quita.
+private struct HiddenTopScrollEdge: ViewModifier {
+    func body(content: Content) -> some View {
+        if #available(iOS 26.0, *) {
+            content.scrollEdgeEffectHidden(true, for: .top)
+        } else {
+            content
         }
     }
 }
