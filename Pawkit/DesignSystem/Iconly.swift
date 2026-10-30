@@ -3,11 +3,11 @@ import SwiftUI
 /// Íconos de Iconly v2 Essential (set gratuito, vía el paquete react-iconly con licencia MIT).
 /// `paw` no existe en Iconly: está dibujado a mano con el mismo trazo de 1.5.
 /// `cartSolid` es `buy` sin la raya interior, para poner el contador dentro (solo en Bold).
-/// `logout` es la variante Curved de Iconly (solo en Light).
+/// `logout` es la variante Curved de Iconly; `logout` y `edit` solo existen en Light.
 enum Iconly: String {
     case home, paw, calendar, user, buy, cartSolid, notification, search, camera, location
     case discount, bag, ticketStar, star, shieldDone, activity, chat, heart
-    case chevronRight, arrowRight, logout
+    case chevronRight, arrowRight, logout, edit
 
     enum Style: String {
         case light, bold

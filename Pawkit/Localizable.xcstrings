@@ -463,6 +463,16 @@
         }
       }
     },
+    "Add gender": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Agregar género"
+          }
+        }
+      }
+    },
     "Add pet": {
       "localizations": {
         "es": {
@@ -893,6 +903,16 @@
         }
       }
     },
+    "Birthday": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fecha de nacimiento"
+          }
+        }
+      }
+    },
     "Blood panel": {
       "localizations": {
         "es": {
@@ -1242,6 +1262,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Limpios"
+          }
+        }
+      }
+    },
+    "Clear": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Borrar"
           }
         }
       }
@@ -1756,6 +1786,16 @@
         }
       }
     },
+    "Edit name": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Editar nombre"
+          }
+        }
+      }
+    },
     "Ehrlichia (tick fever)": {
       "localizations": {
         "es": {
@@ -1936,6 +1976,16 @@
         }
       }
     },
+    "First name": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nombre"
+          }
+        }
+      }
+    },
     "Flea shampoo 500 ml": {
       "localizations": {
         "es": {
@@ -2016,22 +2066,22 @@
         }
       }
     },
-    "Full name": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nombre completo"
-          }
-        }
-      }
-    },
     "Gallery": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
             "value": "Galería"
+          }
+        }
+      }
+    },
+    "Gender": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Género"
           }
         }
       }
@@ -2472,6 +2522,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Grande"
+          }
+        }
+      }
+    },
+    "Last name": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apellido"
           }
         }
       }
@@ -3106,6 +3166,16 @@
         }
       }
     },
+    "Not set": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sin definir"
+          }
+        }
+      }
+    },
     "Not signed in": {
       "localizations": {
         "es": {
@@ -3502,6 +3572,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Registro de práctica · sin vincular a una mascota."
+          }
+        }
+      }
+    },
+    "Prefer not to say": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prefiero no decirlo"
           }
         }
       }
@@ -4582,6 +4662,57 @@
           "stringUnit": {
             "state": "translated",
             "value": "por %@"
+          }
+        }
+      }
+    },
+    "gender.female": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Female"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Femenino"
+          }
+        }
+      }
+    },
+    "gender.male": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Male"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Masculino"
+          }
+        }
+      }
+    },
+    "gender.other": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Other"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Otro"
           }
         }
       }

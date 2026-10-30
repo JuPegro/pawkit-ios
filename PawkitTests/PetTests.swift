@@ -30,6 +30,14 @@ struct UserProfileTests {
         #expect(UserProfile.initials(from: "   ") == "")
     }
 
+    @Test func fullNameJoinsAndSplits() {
+        #expect(UserProfile.fullName(first: " Juan ", last: "Pérez") == "Juan Pérez")
+        #expect(UserProfile.fullName(first: "Luna", last: "") == "Luna")
+        let parts = UserProfile.splitName("Ana María Gómez")
+        #expect(parts.first == "Ana")
+        #expect(parts.last == "María Gómez")
+    }
+
     @Test func avatarAlwaysShowsLetters() {
         #expect(UserProfile.avatarInitials(name: "Ana Gómez", email: "x@y.com") == "AG")
         #expect(UserProfile.avatarInitials(name: "", email: "luna@example.com") == "L")

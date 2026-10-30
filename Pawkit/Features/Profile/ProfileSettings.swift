@@ -2,7 +2,7 @@ import SwiftUI
 
 /// Páginas de ajustes que se abren desde el Perfil.
 enum SettingsPage: Hashable {
-    case security, notifications, connections, privacy, language, support
+    case personalInfo, security, notifications, connections, privacy, language, support
     #if DEBUG
     case development
     #endif
@@ -11,6 +11,7 @@ enum SettingsPage: Hashable {
 extension SettingsPage {
     @ViewBuilder var destination: some View {
         switch self {
+        case .personalInfo: PersonalInfoView()
         case .security: SignInSecurityView()
         case .notifications: NotificationSettingsView()
         case .connections: ConnectionsView()
@@ -144,7 +145,6 @@ struct SignInSecurityView: View {
     @AppStorage(UserProfile.emailKey) private var email = ""
     @AppStorage(UserProfile.phoneKey) private var phone = ""
 
-    @State private var isEditing = false
     @State private var confirmsSignOut = false
 
     var body: some View {
@@ -153,13 +153,13 @@ struct SignInSecurityView: View {
                 SettingsRow(label: SettingsLabel(title: "Signed in with", symbol: "person.badge.key.fill"),
                             value: providerName, showsChevron: false)
                 SettingsDivider()
-                Button { isEditing = true } label: {
+                NavigationLink(value: SettingsPage.personalInfo) {
                     SettingsRow(label: SettingsLabel(title: "Email", symbol: "envelope.fill"),
                                 value: email.isEmpty ? Text("Add") : Text(verbatim: email))
                 }
                 .buttonStyle(.plain)
                 SettingsDivider()
-                Button { isEditing = true } label: {
+                NavigationLink(value: SettingsPage.personalInfo) {
                     SettingsRow(label: SettingsLabel(title: "Phone", symbol: "phone.fill"),
                                 value: phone.isEmpty ? Text("Add") : Text(verbatim: phone))
                 }
@@ -174,7 +174,6 @@ struct SignInSecurityView: View {
                 .buttonStyle(.plain)
             }
         }
-        .sheet(isPresented: $isEditing) { PersonalInfoView() }
         .confirmationDialog("Sign out of Pawkit?", isPresented: $confirmsSignOut, titleVisibility: .visible) {
             Button("Sign out", role: .destructive) {
                 withAnimation(.easeInOut(duration: 0.35)) { signInProvider = "" }

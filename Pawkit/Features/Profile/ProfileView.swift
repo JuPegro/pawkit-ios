@@ -11,7 +11,6 @@ struct ProfileView: View {
     @AppStorage(UserProfile.emailKey) private var email = ""
     @AppStorage(UserProfile.phoneKey) private var phone = ""
 
-    @State private var isEditing = false
     @State private var isAddingPet = false
     @State private var confirmsSignOut = false
     @State private var openedProduct: Product?
@@ -66,7 +65,6 @@ struct ProfileView: View {
         .navigationBarTitleDisplayMode(.inline)
         .navigationDestination(item: $openedProduct) { ProductDetailView(product: $0) }
         .navigationDestination(for: SettingsPage.self) { $0.destination }
-        .sheet(isPresented: $isEditing) { PersonalInfoView() }
         .sheet(isPresented: $isAddingPet) { AddPetView() }
         .confirmationDialog("Sign out of Pawkit?", isPresented: $confirmsSignOut, titleVisibility: .visible) {
             Button("Sign out", role: .destructive) {
@@ -85,10 +83,10 @@ struct ProfileView: View {
     // MARK: - Cuenta
 
     private var accountCard: some View {
-        Button { isEditing = true } label: {
+        NavigationLink(value: SettingsPage.personalInfo) {
             card {
                 HStack(spacing: 12) {
-                    UserAvatar(size: 44)
+                    UserAvatar(size: 36)
                     VStack(alignment: .leading, spacing: 2) {
                         Group {
                             if name.isEmpty { Text("Add your name") } else { Text(verbatim: name) }
@@ -101,10 +99,12 @@ struct ProfileView: View {
                             .lineLimit(1)
                     }
                     Spacer(minLength: 8)
-                    IconlyImage(.chevronRight, size: 14)
-                        .foregroundStyle(.secondary)
+                    Image(systemName: "chevron.right")
+                        .font(.caption.weight(.bold))
+                        .foregroundStyle(.primary)
                 }
-                .padding(14)
+                .padding(.horizontal, 14)
+                .padding(.vertical, 10)
             }
         }
         .buttonStyle(.plain)
@@ -139,7 +139,7 @@ struct ProfileView: View {
                     Spacer(minLength: 0)
                     phoneArt
                 }
-                Button { isEditing = true } label: {
+                NavigationLink(value: SettingsPage.personalInfo) {
                     Text("Add phone")
                         .font(.subheadline.weight(.semibold))
                         .foregroundStyle(.white)
@@ -365,58 +365,6 @@ struct ProfileView: View {
 
     private var buildNumber: String {
         Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? "1"
-    }
-}
-
-/// Formulario para editar nombre, correo y teléfono.
-struct PersonalInfoView: View {
-    @Environment(\.dismiss) private var dismiss
-
-    @AppStorage(UserProfile.nameKey) private var storedName = ""
-    @AppStorage(UserProfile.emailKey) private var storedEmail = ""
-    @AppStorage(UserProfile.phoneKey) private var storedPhone = ""
-
-    @State private var name = ""
-    @State private var email = ""
-    @State private var phone = ""
-
-    var body: some View {
-        NavigationStack {
-            Form {
-                Section {
-                    TextField("Full name", text: $name)
-                        .textContentType(.name)
-                    TextField("Email", text: $email)
-                        .textContentType(.emailAddress)
-                        .keyboardType(.emailAddress)
-                        .textInputAutocapitalization(.never)
-                        .autocorrectionDisabled()
-                    TextField("Phone", text: $phone)
-                        .textContentType(.telephoneNumber)
-                        .keyboardType(.phonePad)
-                }
-            }
-            .navigationTitle("Personal information")
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                ToolbarItem(placement: .cancellationAction) {
-                    Button("Cancel") { dismiss() }
-                }
-                ToolbarItem(placement: .confirmationAction) {
-                    Button("Save") {
-                        storedName = name.trimmingCharacters(in: .whitespaces)
-                        storedEmail = email.trimmingCharacters(in: .whitespaces)
-                        storedPhone = phone.trimmingCharacters(in: .whitespaces)
-                        dismiss()
-                    }
-                }
-            }
-            .onAppear {
-                name = storedName
-                email = storedEmail
-                phone = storedPhone
-            }
-        }
     }
 }
 

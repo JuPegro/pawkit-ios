@@ -40,3 +40,12 @@ struct AppLanguageTests {
         #expect(AppLanguage.locale(for: "es").identifier == "es")
     }
 }
+
+struct GenderLocalizationTests {
+    @Test func genderDoesNotReusePetSex() throws {
+        let path = try #require(Bundle.main.path(forResource: "es", ofType: "lproj"))
+        let es = try #require(Bundle(path: path))
+        #expect(es.localizedString(forKey: "gender.female", value: nil, table: nil) == "Femenino")
+        #expect(es.localizedString(forKey: "Female", value: nil, table: nil) == "Hembra")
+    }
+}
