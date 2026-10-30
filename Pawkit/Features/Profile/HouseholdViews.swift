@@ -30,16 +30,40 @@ struct InterestChip: View {
 
 // MARK: - Intereses de adopción
 
-/// Sección del formulario de información personal: qué animales, tamaños y edades le
-/// interesa adoptar al usuario.
-struct AdoptionInterestsSection: View {
+/// Fila "Adopción" del formulario de información personal, con el mismo formato que Género.
+/// Muestra un resumen; al tocarla se despliegan los animales y tamaños para elegir.
+struct AdoptionInterestsRow: View {
+    var labelWidth: CGFloat = 96
+
     @AppStorage(AdoptionInterests.key) private var interests = AdoptionInterests()
+    @State private var isExpanded = false
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 10) {
-            Text("Adoption interests")
-                .font(.headline)
-            SettingsCard {
+        VStack(alignment: .leading, spacing: 0) {
+            Button {
+                withAnimation(.snappy) { isExpanded.toggle() }
+            } label: {
+                HStack(spacing: 12) {
+                    Text("Adoption")
+                        .foregroundStyle(.secondary)
+                        .frame(width: labelWidth, alignment: .leading)
+                    summary
+                        .lineLimit(1)
+                    Spacer()
+                    Image(systemName: "chevron.down")
+                        .font(.caption.weight(.semibold))
+                        .foregroundStyle(.secondary)
+                        .rotationEffect(.degrees(isExpanded ? 180 : 0))
+                }
+                .font(.subheadline)
+                .padding(.horizontal, 16)
+                .frame(minHeight: 50)
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityAddTraits(isExpanded ? .isSelected : [])
+
+            if isExpanded {
                 VStack(alignment: .leading, spacing: 14) {
                     group("Animals") {
                         ForEach(AdoptionInterests.Animal.allCases) { animal in
@@ -56,25 +80,31 @@ struct AdoptionInterestsSection: View {
                             }
                         }
                     }
-                    group("Age") {
-                        ForEach(AdoptionInterests.Age.allCases) { age in
-                            InterestChip(title: age.title, isOn: interests.ages.contains(age)) {
-                                interests.ages.formSymmetricDifference([age])
-                            }
-                        }
-                    }
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
-                .padding(16)
+                .padding(.horizontal, 16)
+                .padding(.bottom, 16)
+                .transition(.opacity.combined(with: .move(edge: .top)))
             }
-            SettingsNote("Pick everything that fits your home. You can change it anytime.")
+        }
+        .clipped()
+    }
+
+    /// Lo elegido separado por comas, o el texto de ayuda si no hay nada.
+    @ViewBuilder private var summary: some View {
+        let titles = interests.titles
+        if titles.isEmpty {
+            Text("Add interests").foregroundStyle(.tertiary)
+        } else {
+            titles.dropFirst().reduce(Text(titles[0])) { $0 + Text(verbatim: ", ") + Text($1) }
+                .foregroundStyle(.primary)
         }
     }
 
     private func group<Chips: View>(_ title: LocalizedStringKey, @ViewBuilder chips: () -> Chips) -> some View {
         VStack(alignment: .leading, spacing: 8) {
             Text(title)
-                .font(.subheadline)
+                .font(.caption)
                 .foregroundStyle(.secondary)
             FlowLayout(spacing: 8) { chips() }
         }

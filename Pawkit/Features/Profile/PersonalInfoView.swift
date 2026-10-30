@@ -1,7 +1,7 @@
 import SwiftUI
 
-/// Información personal: avatar grande, una tarjeta con los datos (se editan en el mismo lugar
-/// y se guardan solos), los intereses de adopción y los co-dueños.
+/// Información personal: avatar grande, una tarjeta con los datos e intereses de adopción (se
+/// editan en el mismo lugar y se guardan solos) y los co-dueños.
 struct PersonalInfoView: View {
     @AppStorage(UserProfile.nameKey) private var fullName = ""
     @AppStorage(UserProfile.firstNameKey) private var firstName = ""
@@ -49,10 +49,10 @@ struct PersonalInfoView: View {
                     genderRow
                     SettingsDivider()
                     birthdayRow
+                    SettingsDivider()
+                    AdoptionInterestsRow(labelWidth: Self.labelWidth)
                 }
 
-                AdoptionInterestsSection()
-                    .padding(.top, 6)
                 CoOwnersSection()
                     .padding(.top, 6)
             }

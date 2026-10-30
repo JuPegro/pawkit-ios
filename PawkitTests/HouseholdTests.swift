@@ -8,10 +8,12 @@ struct HouseholdTests {
         #expect(interests.isEmpty)
         interests.animals = [.dog, .rabbit]
         interests.sizes = [.small]
-        interests.ages = [.senior]
         let restored = try #require(AdoptionInterests(rawValue: interests.rawValue))
         #expect(restored == interests)
-        #expect(restored.titles.count == 4)
+        #expect(restored.titles.count == 3)
+        // Lo guardado antes con edades se sigue leyendo.
+        let legacy = try #require(AdoptionInterests(rawValue: #"{"animals":["cat"],"sizes":[],"ages":["young"]}"#))
+        #expect(legacy.animals == [.cat])
     }
 
     @Test func coOwnersSaveUpdateAndRemove() throws {

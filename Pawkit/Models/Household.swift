@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Qué le interesa adoptar al usuario: animales, tamaños y edades. Se guarda como JSON en
+/// Qué le interesa adoptar al usuario: animales y tamaños. Se guarda como JSON en
 /// `@AppStorage`. No es `Codable` a propósito: con `RawRepresentable` el `Codable` de la
 /// biblioteca estándar codifica vía `rawValue` y entraría en un bucle.
 struct AdoptionInterests: Equatable, RawRepresentable {
@@ -44,46 +44,29 @@ struct AdoptionInterests: Equatable, RawRepresentable {
         }
     }
 
-    enum Age: String, Codable, CaseIterable, Identifiable {
-        case baby, young, adult, senior
-        var id: Self { self }
-
-        var title: LocalizedStringResource {
-            switch self {
-            case .baby: "Puppy or kitten"
-            case .young: "Young"
-            case .adult: "Adult"
-            case .senior: "Senior"
-            }
-        }
-    }
-
     var animals: Set<Animal> = []
     var sizes: Set<Size> = []
-    var ages: Set<Age> = []
 
     init() {}
 
-    var isEmpty: Bool { animals.isEmpty && sizes.isEmpty && ages.isEmpty }
+    var isEmpty: Bool { animals.isEmpty && sizes.isEmpty }
 
     /// Títulos de todo lo elegido, en el orden de las opciones.
     var titles: [LocalizedStringResource] {
         Animal.allCases.filter(animals.contains).map(\.title)
             + Size.allCases.filter(sizes.contains).map(\.title)
-            + Age.allCases.filter(ages.contains).map(\.title)
     }
 
     // Con `RawRepresentable` el `==` por defecto compara `rawValue`, y el JSON de un `Set` no
     // tiene orden fijo: se compara por campos.
     static func == (lhs: Self, rhs: Self) -> Bool {
-        lhs.animals == rhs.animals && lhs.sizes == rhs.sizes && lhs.ages == rhs.ages
+        lhs.animals == rhs.animals && lhs.sizes == rhs.sizes
     }
 
     /// Se guardan como listas ordenadas para que el JSON sea siempre el mismo.
     private struct Stored: Codable {
         var animals: [Animal]
         var sizes: [Size]
-        var ages: [Age]
     }
 
     init?(rawValue: String) {
@@ -91,13 +74,11 @@ struct AdoptionInterests: Equatable, RawRepresentable {
               let stored = try? JSONDecoder().decode(Stored.self, from: data) else { return nil }
         animals = Set(stored.animals)
         sizes = Set(stored.sizes)
-        ages = Set(stored.ages)
     }
 
     var rawValue: String {
         let stored = Stored(animals: Animal.allCases.filter(animals.contains),
-                            sizes: Size.allCases.filter(sizes.contains),
-                            ages: Age.allCases.filter(ages.contains))
+                            sizes: Size.allCases.filter(sizes.contains))
         return (try? JSONEncoder().encode(stored)).flatMap { String(data: $0, encoding: .utf8) } ?? "{}"
     }
 }

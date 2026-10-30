@@ -483,6 +483,16 @@
         }
       }
     },
+    "Add interests": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Agregar intereses"
+          }
+        }
+      }
+    },
     "Add pet": {
       "localizations": {
         "es": {
@@ -613,32 +623,12 @@
         }
       }
     },
-    "Adoption interests": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Intereses de adopción"
-          }
-        }
-      }
-    },
     "Adoption updates": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
             "value": "Novedades de adopción"
-          }
-        }
-      }
-    },
-    "Adult": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Adulto"
           }
         }
       }
@@ -3636,16 +3626,6 @@
         }
       }
     },
-    "Pick everything that fits your home. You can change it anytime.": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Elige todo lo que encaje en tu hogar. Puedes cambiarlo cuando quieras."
-          }
-        }
-      }
-    },
     "Plan / follow-up": {
       "localizations": {
         "es": {
@@ -3822,16 +3802,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Psitacosis"
-          }
-        }
-      }
-    },
-    "Puppy or kitten": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Cachorro"
           }
         }
       }
@@ -4122,16 +4092,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Región seleccionada"
-          }
-        }
-      }
-    },
-    "Senior": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Mayor"
           }
         }
       }
@@ -4882,16 +4842,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Necesitarás"
-          }
-        }
-      }
-    },
-    "Young": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Joven"
           }
         }
       }
