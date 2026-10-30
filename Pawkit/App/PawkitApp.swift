@@ -2,7 +2,11 @@ import SwiftUI
 
 @main
 struct PawkitApp: App {
+    #if DEBUG
+    @State private var petStore = PetStore.demo
+    #else
     @State private var petStore = PetStore()
+    #endif
     @State private var cartStore = CartStore()
     @State private var recentlyViewed = RecentlyViewedStore()
     @State private var showsSplash = true
