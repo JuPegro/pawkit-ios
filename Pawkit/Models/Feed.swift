@@ -181,16 +181,6 @@ enum FeedCatalog {
             caption: "Milo is a gentle giant who melts with every head scratch 🐾 Calm, vaccinated and ready for a cozy home."
         )),
         .post(FeedPost(
-            author: FeedAuthor(name: "Hogar Animal RD", initials: "HA", color: .orange),
-            pet: FeedPet(name: "Kiwi", breed: "Blue-fronted Amazon", ageInYears: 6, sex: .male, size: .medium,
-                         location: "La Romana", profile: .kiwi),
-            date: ago(hours: 40),
-            slides: ["kiwi-02", "kiwi-04", "kiwi-08", "kiwi-05", "kiwi-01"].map {
-                FeedSlide(symbol: "bird.fill", colors: [.green, .yellow], photo: $0)
-            },
-            caption: "Kiwi is a chatty Amazon parrot who whistles every morning 🦜 He knows a few words and loves company."
-        )),
-        .post(FeedPost(
             layout: .medium,
             author: FeedAuthor(name: "Hogar Animal RD", initials: "HA", color: .orange, isFollowed: true),
             pet: FeedPet(name: "Lola", breed: "Beagle", ageInYears: 0, ageInMonths: 5, sex: .female, size: .small,
@@ -207,6 +197,16 @@ enum FeedCatalog {
             date: ago(hours: 48),
             slides: [FeedSlide(symbol: "hare.fill", colors: [.brown, .gray], video: "bunnies-bed-play")],
             caption: "Canela and Nube are inseparable 🐰 They're adopted together and love quiet, cozy homes."
+        )),
+        .post(FeedPost(
+            author: FeedAuthor(name: "Hogar Animal RD", initials: "HA", color: .orange),
+            pet: FeedPet(name: "Kiwi", breed: "Blue-fronted Amazon", ageInYears: 6, sex: .male, size: .medium,
+                         location: "La Romana", profile: .kiwi),
+            date: ago(hours: 40),
+            slides: ["kiwi-02", "kiwi-04", "kiwi-08", "kiwi-05", "kiwi-01"].map {
+                FeedSlide(symbol: "bird.fill", colors: [.green, .yellow], photo: $0)
+            },
+            caption: "Kiwi is a chatty Amazon parrot who whistles every morning 🦜 He knows a few words and loves company."
         )),
     ]
 }
