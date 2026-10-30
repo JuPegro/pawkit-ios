@@ -145,11 +145,7 @@ struct AddPetView: View {
         Task {
             guard let data = try? await photoItem.loadTransferable(type: Data.self),
                   let image = UIImage(data: data) else { return }
-            let side: CGFloat = 600
-            let scale = min(1, side / max(image.size.width, image.size.height))
-            let size = CGSize(width: image.size.width * scale, height: image.size.height * scale)
-            let resized = UIGraphicsImageRenderer(size: size).image { _ in image.draw(in: CGRect(origin: .zero, size: size)) }
-            withAnimation(.snappy) { photo = resized.jpegData(compressionQuality: 0.8) }
+            withAnimation(.snappy) { photo = image.downscaledJPEG() }
         }
     }
 

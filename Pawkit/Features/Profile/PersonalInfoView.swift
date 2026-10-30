@@ -1,3 +1,4 @@
+import PhotosUI
 import SwiftUI
 
 /// Información personal: avatar grande, una tarjeta con los datos e intereses de adopción (se
@@ -10,6 +11,8 @@ struct PersonalInfoView: View {
     @AppStorage(UserProfile.phoneKey) private var phone = ""
     @AppStorage(UserProfile.genderKey) private var gender = ""
     @AppStorage(UserProfile.birthdayKey) private var birthday = 0.0
+    @AppStorage(UserProfile.photoKey) private var photo: Data?
+    @State private var photoItem: PhotosPickerItem?
 
     @State private var editsBirthday = false
     @FocusState private var focused: Field?
@@ -22,20 +25,8 @@ struct PersonalInfoView: View {
         ScrollView {
             VStack(spacing: 0) {
                 VStack(spacing: 18) {
-                    Button { focused = .first } label: {
-                        UserAvatar(size: 88)
-                            .overlay(alignment: .topTrailing) {
-                                IconlyImage(.edit, size: 14)
-                                    .foregroundStyle(.primary)
-                                    .frame(width: 28, height: 28)
-                                    .background(Color(.systemBackground))
-                                    .cardStyle(in: Circle())
-                                    .offset(x: 4, y: -2)
-                            }
-                    }
-                    .buttonStyle(.plain)
-                    .accessibilityLabel(Text("Edit name"))
-                    .padding(.top, 4)
+                    photoPicker
+                        .padding(.top, 4)
 
                     SettingsCard {
                         textRow("First name", text: $firstName, field: .first, content: .givenName)
@@ -82,6 +73,51 @@ struct PersonalInfoView: View {
         .onChange(of: firstName) { fullName = UserProfile.fullName(first: firstName, last: lastName) }
         .onChange(of: lastName) { fullName = UserProfile.fullName(first: firstName, last: lastName) }
         .sheet(isPresented: $editsBirthday) { birthdaySheet }
+    }
+
+    // MARK: - Foto
+
+    /// El avatar abre la galería para elegir la foto de perfil; con foto, se puede quitar.
+    private var photoPicker: some View {
+        VStack(spacing: 8) {
+            PhotosPicker(selection: $photoItem, matching: .images) {
+                UserAvatar(size: 88)
+                    .overlay(alignment: .bottomTrailing) {
+                        IconlyImage(.camera, style: .bold, size: 14)
+                            .foregroundStyle(.white)
+                            .frame(width: 30, height: 30)
+                            .background(Theme.green, in: Circle())
+                            .overlay(Circle().strokeBorder(.white, lineWidth: 2))
+                            .offset(x: 2, y: 2)
+                    }
+                    .contentShape(Circle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel(Text(photo == nil ? "Add photo" : "Change photo"))
+
+            if photo != nil {
+                Button("Remove photo", role: .destructive) {
+                    withAnimation(.snappy) { photo = nil }
+                }
+                .font(.caption.weight(.semibold))
+            } else {
+                Text("Add photo")
+                    .font(.caption.weight(.semibold))
+                    .foregroundStyle(Theme.green)
+            }
+        }
+        .onChange(of: photoItem) { loadPhoto() }
+    }
+
+    private func loadPhoto() {
+        guard let photoItem else { return }
+        Task {
+            guard let data = try? await photoItem.loadTransferable(type: Data.self),
+                  let image = UIImage(data: data),
+                  let jpeg = image.downscaledJPEG(maxSide: 400) else { return }
+            withAnimation(.snappy) { photo = jpeg }
+            self.photoItem = nil
+        }
     }
 
     /// Antes el nombre se guardaba en un solo campo; se reparte en nombre y apellido.

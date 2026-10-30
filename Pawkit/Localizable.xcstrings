@@ -1946,16 +1946,6 @@
         }
       }
     },
-    "Edit name": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Editar nombre"
-          }
-        }
-      }
-    },
     "Ehrlichia (tick fever)": {
       "localizations": {
         "es": {
@@ -4185,6 +4175,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Quitar co-dueño"
+          }
+        }
+      }
+    },
+    "Remove photo": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quitar foto"
           }
         }
       }

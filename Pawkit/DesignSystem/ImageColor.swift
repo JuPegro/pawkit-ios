@@ -27,3 +27,13 @@ extension UIImage {
                        blue: CGFloat(pixel[2]) / 255, alpha: 1)
     }
 }
+
+extension UIImage {
+    /// JPEG reducido para guardar fotos de perfil y de mascotas sin ocupar de más.
+    func downscaledJPEG(maxSide: CGFloat = 600, quality: CGFloat = 0.8) -> Data? {
+        let scale = min(1, maxSide / max(size.width, size.height))
+        let target = CGSize(width: size.width * scale, height: size.height * scale)
+        let image = UIGraphicsImageRenderer(size: target).image { _ in draw(in: CGRect(origin: .zero, size: target)) }
+        return image.jpegData(compressionQuality: quality)
+    }
+}

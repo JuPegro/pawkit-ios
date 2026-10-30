@@ -28,7 +28,8 @@ enum AccountSession {
     /// Datos que antes eran globales y ahora son de cada cuenta.
     static let accountKeys = [
         UserProfile.nameKey, UserProfile.firstNameKey, UserProfile.lastNameKey, UserProfile.phoneKey,
-        UserProfile.genderKey, UserProfile.birthdayKey, AdoptionInterests.key, CoOwnerList.key,
+        UserProfile.genderKey, UserProfile.birthdayKey, UserProfile.photoKey,
+        AdoptionInterests.key, CoOwnerList.key,
         "notificationsEnabled", "notifyAppointments", "notifyVaccines", "notifyAdoptions",
         "notifyOrders", "notifyOffers",
     ]

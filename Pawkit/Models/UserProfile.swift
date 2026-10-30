@@ -5,6 +5,8 @@ enum UserProfile {
     static let nameKey = "profileName"
     static let emailKey = "profileEmail"
     static let phoneKey = "profilePhone"
+    /// Foto de perfil (JPEG reducido); sin foto, el avatar muestra las iniciales.
+    static let photoKey = "profilePhoto"
     static let firstNameKey = "profileFirstName"
     static let lastNameKey = "profileLastName"
     static let genderKey = "profileGender"
