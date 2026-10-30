@@ -1,3 +1,4 @@
+import PhotosUI
 import SwiftUI
 
 /// Inicio, siguiendo el diseño de referencia con los colores de Pawkit: franja con formas
@@ -9,6 +10,10 @@ struct HomeView: View {
     @AppStorage(UserProfile.nameKey) private var fullName = ""
 
     private static let headerFadeHeight: CGFloat = 14
+    /// Foto de portada del Inicio (de cada cuenta); sin foto, el patrón verde.
+    @AppStorage("homeCoverPhoto") private var coverPhoto: Data?
+    @State private var picksCover = false
+    @State private var coverItem: PhotosPickerItem?
 
     /// Etiqueta de cada mascota: verde claro y menta, alternados.
     private static let tagStyles: [(fill: Color, text: Color)] = [
@@ -108,43 +113,106 @@ struct HomeView: View {
 
     // MARK: - Mascotas
 
-    private static let bannerHeight: CGFloat = 92
-    private static let avatarSize: CGFloat = 90
+    private static let bannerHeight: CGFloat = 156
+    private static let avatarSize: CGFloat = 104
 
-    /// Franja verde con formas orgánicas; las mascotas quedan a medio salir por abajo.
+    /// Portada: el patrón verde (o la foto que elija el usuario) con la cámara para cambiarla, y
+    /// las mascotas a medio salir por abajo con su nombre.
     private var petsBanner: some View {
-        ZStack(alignment: .bottom) {
-            OrganicBanner()
-                .frame(height: Self.bannerHeight)
-                .clipShape(RoundedRectangle(cornerRadius: 30, style: .continuous))
-                .frame(maxHeight: .infinity, alignment: .top)
+        VStack(spacing: 8) {
+            ZStack(alignment: .bottom) {
+                cover
+                    .frame(height: Self.bannerHeight)
+                    .clipShape(RoundedRectangle(cornerRadius: 30, style: .continuous))
+                    .overlay(alignment: .topLeading) { coverButton.padding(12) }
+                    .frame(maxHeight: .infinity, alignment: .top)
 
-            HStack(spacing: 20) {
-                if store.pets.isEmpty {
-                    NavigationLink(value: SettingsPage.addPet) {
-                        Image(systemName: "plus")
-                            .font(.title2.weight(.semibold))
-                            .foregroundStyle(Theme.green)
-                            .frame(width: Self.avatarSize, height: Self.avatarSize)
-                            .background(Theme.greenLight, in: Circle())
-                            .overlay(Circle().strokeBorder(.white, lineWidth: 4))
+                HStack(spacing: 22) {
+                    if store.pets.isEmpty {
+                        NavigationLink(value: SettingsPage.addPet) {
+                            Image(systemName: "plus")
+                                .font(.title.weight(.semibold))
+                                .foregroundStyle(Theme.green)
+                                .frame(width: Self.avatarSize, height: Self.avatarSize)
+                                .background(Theme.greenLight, in: Circle())
+                                .overlay(Circle().strokeBorder(.white, lineWidth: 4))
+                        }
+                        .buttonStyle(.plain)
+                        .accessibilityLabel(Text("Add pet"))
                     }
-                    .buttonStyle(.plain)
-                    .accessibilityLabel(Text("Add pet"))
+                    ForEach(Array(store.pets.prefix(3).enumerated()), id: \.element.id) { index, pet in
+                        NavigationLink(value: SettingsPage.petDetail(pet.id)) {
+                            PetAvatar(pet: pet, size: Self.avatarSize)
+                                .background(Self.tagStyles[index % 2].text, in: Circle())
+                                .overlay(Circle().strokeBorder(.white, lineWidth: 4))
+                        }
+                        .buttonStyle(.plain)
+                        .accessibilityLabel(Text(verbatim: pet.name))
+                    }
                 }
-                ForEach(Array(store.pets.prefix(3).enumerated()), id: \.element.id) { index, pet in
-                    NavigationLink(value: SettingsPage.petDetail(pet.id)) {
-                        PetAvatar(pet: pet, size: Self.avatarSize)
-                            .background(Self.tagStyles[index % 2].text, in: Circle())
-                            .overlay(Circle().strokeBorder(.white, lineWidth: 4))
-                    }
-                    .buttonStyle(.plain)
-                    .accessibilityLabel(Text(verbatim: pet.name))
+                .frame(maxWidth: .infinity)
+            }
+            .frame(height: Self.bannerHeight + Self.avatarSize * 0.5)
+
+            // Nombres debajo de cada círculo.
+            HStack(spacing: 22) {
+                if store.pets.isEmpty {
+                    name(Text("Add pet"))
+                }
+                ForEach(store.pets.prefix(3)) { pet in
+                    name(Text(verbatim: pet.name))
                 }
             }
             .frame(maxWidth: .infinity)
         }
-        .frame(height: Self.bannerHeight + Self.avatarSize * 0.55)
+        .photosPicker(isPresented: $picksCover, selection: $coverItem, matching: .images)
+        .onChange(of: coverItem) { loadCover() }
+    }
+
+    private func name(_ text: Text) -> some View {
+        text
+            .font(.system(size: 20, weight: .bold, design: .rounded))
+            .lineLimit(1)
+            .minimumScaleFactor(0.7)
+            .frame(width: Self.avatarSize)
+    }
+
+    @ViewBuilder private var cover: some View {
+        if let coverPhoto, let image = UIImage(data: coverPhoto) {
+            Color.clear.overlay { Image(uiImage: image).resizable().scaledToFill().allowsHitTesting(false) }
+        } else {
+            OrganicBanner()
+        }
+    }
+
+    /// Cámara en vidrio para cambiar la portada; con foto, también se puede volver al patrón.
+    private var coverButton: some View {
+        Menu {
+            Button("Choose cover photo", systemImage: "photo.on.rectangle") { picksCover = true }
+            if coverPhoto != nil {
+                Button("Remove cover photo", systemImage: "trash", role: .destructive) {
+                    withAnimation(.snappy) { coverPhoto = nil }
+                }
+            }
+        } label: {
+            IconlyImage(.camera, size: 20)
+                .foregroundStyle(.white)
+                .frame(width: 44, height: 44)
+                .background(.black.opacity(0.18), in: Circle())
+                .glassBackground(in: Circle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(Text("Change cover"))
+    }
+
+    private func loadCover() {
+        guard let coverItem else { return }
+        Task {
+            guard let data = try? await coverItem.loadTransferable(type: Data.self),
+                  let jpeg = UIImage(data: data)?.downscaledJPEG(maxSide: 900) else { return }
+            withAnimation(.snappy) { coverPhoto = jpeg }
+            self.coverItem = nil
+        }
     }
 
     // MARK: - Citas
@@ -302,33 +370,44 @@ struct HomeView: View {
     }
 }
 
-/// Franja con manchas orgánicas en dos verdes, como la de la referencia.
+/// Patrón de curvas orgánicas en dos verdes, como el de la referencia: trazos gruesos y
+/// redondeados que serpentean y se cruzan.
 private struct OrganicBanner: View {
+    private static let light = Color(red: 0.36, green: 0.78, blue: 0.52)
+
+    /// Cada curva en coordenadas relativas (0…1): inicio, y pares de control/destino.
+    private static let squiggles: [[CGPoint]] = [
+        [.init(x: -0.05, y: 0.2), .init(x: 0.1, y: -0.1), .init(x: 0.18, y: 0.3), .init(x: 0.26, y: 0.7),
+         .init(x: 0.12, y: 0.85), .init(x: 0.02, y: 1.0), .init(x: 0.1, y: 1.2)],
+        [.init(x: 0.3, y: -0.15), .init(x: 0.42, y: 0.2), .init(x: 0.32, y: 0.45), .init(x: 0.22, y: 0.7),
+         .init(x: 0.38, y: 0.8), .init(x: 0.52, y: 0.9), .init(x: 0.46, y: 1.2)],
+        [.init(x: 0.5, y: -0.1), .init(x: 0.62, y: 0.05), .init(x: 0.58, y: 0.35), .init(x: 0.54, y: 0.6),
+         .init(x: 0.7, y: 0.62), .init(x: 0.84, y: 0.64), .init(x: 0.8, y: 0.95)],
+        [.init(x: 0.72, y: -0.15), .init(x: 0.86, y: 0.15), .init(x: 0.98, y: 0.1), .init(x: 1.1, y: 0.05),
+         .init(x: 1.0, y: 0.4), .init(x: 0.9, y: 0.75), .init(x: 1.05, y: 1.1)],
+        [.init(x: 0.6, y: 1.15), .init(x: 0.62, y: 0.9), .init(x: 0.72, y: 0.85), .init(x: 0.8, y: 0.8),
+         .init(x: 0.9, y: 1.0), .init(x: 0.95, y: 1.1), .init(x: 0.98, y: 1.2)],
+        [.init(x: 0.12, y: 0.45), .init(x: 0.2, y: 0.55), .init(x: 0.3, y: 0.15), .init(x: 0.36, y: -0.05),
+         .init(x: 0.24, y: -0.1), .init(x: 0.16, y: -0.12), .init(x: 0.2, y: -0.3)],
+    ]
+
     var body: some View {
-        GeometryReader { proxy in
-            let w = proxy.size.width, h = proxy.size.height
-            ZStack {
-                Theme.greenDark
-                Group {
-                    blob(width: 0.36 * w, height: 0.9 * h, x: 0.08 * w, y: 0.25 * h, angle: -24)
-                    blob(width: 0.22 * w, height: 1.1 * h, x: 0.36 * w, y: 0.7 * h, angle: 35)
-                    blob(width: 0.3 * w, height: 0.7 * h, x: 0.6 * w, y: 0.1 * h, angle: 12)
-                    blob(width: 0.26 * w, height: 1.0 * h, x: 0.9 * w, y: 0.75 * h, angle: -30)
-                    blob(width: 0.14 * w, height: 0.5 * h, x: 0.75 * w, y: 0.55 * h, angle: 60)
-                }
-                // Más claras que el fondo, como las manchas amarillas sobre naranja de la referencia.
-                .foregroundStyle(Color(red: 0.36, green: 0.78, blue: 0.52))
+        Canvas { context, size in
+            context.fill(Path(CGRect(origin: .zero, size: size)), with: .color(Theme.green))
+            let width = size.height * 0.24
+            for points in Self.squiggles {
+                let p = points.map { CGPoint(x: $0.x * size.width, y: $0.y * size.height) }
+                var path = Path()
+                path.move(to: p[0])
+                path.addQuadCurve(to: p[2], control: p[1])
+                path.addQuadCurve(to: p[4], control: p[3])
+                path.addQuadCurve(to: p[6], control: p[5])
+                context.stroke(path, with: .color(Self.light),
+                               style: StrokeStyle(lineWidth: width, lineCap: .round, lineJoin: .round))
             }
         }
         .allowsHitTesting(false)
         .accessibilityHidden(true)
-    }
-
-    private func blob(width: CGFloat, height: CGFloat, x: CGFloat, y: CGFloat, angle: Double) -> some View {
-        Capsule()
-            .frame(width: width, height: height)
-            .rotationEffect(.degrees(angle))
-            .position(x: x, y: y)
     }
 }
 

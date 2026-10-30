@@ -1366,6 +1366,16 @@
         }
       }
     },
+    "Change cover": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cambiar portada"
+          }
+        }
+      }
+    },
     "Change photo": {
       "localizations": {
         "es": {
@@ -1392,6 +1402,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Hijo o hija"
+          }
+        }
+      }
+    },
+    "Choose cover photo": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elegir foto de portada"
           }
         }
       }
@@ -4435,6 +4455,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Quitar co-dueño"
+          }
+        }
+      }
+    },
+    "Remove cover photo": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quitar foto de portada"
           }
         }
       }
