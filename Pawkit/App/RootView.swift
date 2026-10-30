@@ -58,6 +58,7 @@ struct RootView: View {
     private func content(for tab: AppTab) -> some View {
         switch tab {
         case .home: HomeView()
+        case .shop: ShopView()
         case .pets: PetsView()
         case .appointments: AppointmentsView()
         case .cart: CartView()

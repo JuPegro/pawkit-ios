@@ -4629,6 +4629,16 @@
         }
       }
     },
+    "Shop": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tienda"
+          }
+        }
+      }
+    },
     "Shop all": {
       "localizations": {
         "es": {
@@ -5545,6 +5555,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tu carrito está vacío"
+          }
+        }
+      }
+    },
+    "Your home is coming soon.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tu inicio llegará pronto."
           }
         }
       }

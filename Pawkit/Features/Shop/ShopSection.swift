@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Productos de la tienda dentro del Inicio. Se filtran con los chips y el buscador de arriba.
+/// Productos de la pestaña Tienda. Se filtran con los chips y el buscador de arriba.
 struct HomeShopSection: View {
     let products: [Product]
     var showsBestSellers = true
