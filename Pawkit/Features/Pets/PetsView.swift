@@ -67,7 +67,7 @@ struct PetsView: View {
             .contentMargins(.top, Self.feedTopMargin, for: .scrollContent)
             .snapsToCards()
             .scrollIndicators(.hidden)
-            .background(Color(.systemGroupedBackground))
+            .background { BrandBackdrop().ignoresSafeArea() }
             // Encabezado fijo; el feed pasa por debajo difuminándose.
             .safeAreaInset(edge: .top, spacing: 0) {
                 VStack(spacing: 10) {
@@ -77,16 +77,18 @@ struct PetsView: View {
                 .padding(.horizontal, 16)
                 .padding(.bottom, 4)
                 .background {
-                    // Sólido detrás del encabezado (no se ve lo que ya pasó) y una franja corta
-                    // de degradado debajo para que la siguiente tarjeta entre suave.
-                    VStack(spacing: 0) {
-                        Color(.systemGroupedBackground)
-                        Self.easedFade(Color(.systemGroupedBackground))
-                            .frame(height: Self.headerFadeHeight)
-                    }
-                    .padding(.bottom, -Self.headerFadeHeight)
-                    .ignoresSafeArea(edges: .top)
-                    .allowsHitTesting(false)
+                    // El mismo fondo con el degradado verde tapa lo que ya pasó y se desvanece en
+                    // una franja corta para que la siguiente tarjeta entre suave.
+                    BrandBackdrop()
+                        .mask {
+                            VStack(spacing: 0) {
+                                Color.black
+                                Self.easedFade(.black)
+                                    .frame(height: Self.headerFadeHeight)
+                            }
+                        }
+                        .padding(.bottom, -Self.headerFadeHeight)
+                        .ignoresSafeArea(edges: .top)
                 }
             }
             .reservesTabBarSpace(adjust: -Self.extraDepth)
@@ -109,10 +111,23 @@ struct PetsView: View {
         }
     }
 
+    /// Como en la Tienda: avatar, logo y notificaciones arriba; el buscador debajo.
     private var header: some View {
-        HStack(spacing: 8) {
-            Button { path.append(SettingsPage.profile) } label: { UserAvatar() }
-                .buttonStyle(.plain)
+        VStack(spacing: 12) {
+            HStack {
+                Button { path.append(SettingsPage.profile) } label: { UserAvatar(size: 38) }
+                    .buttonStyle(.plain)
+                Spacer()
+                PawkitLogo(size: 30, dotColor: .white, showsMark: false,
+                           outline: AnyShapeStyle(LinearGradient(colors: [Theme.green, Theme.greenDark],
+                                                                 startPoint: .top, endPoint: .bottom)))
+                Spacer()
+                IconlyImage(.notification, style: .bold, size: 20)
+                    .frame(width: 38, height: 38)
+                    .background(Color(.systemBackground))
+                    .cardStyle(in: Circle(), border: .white, borderWidth: 1.5)
+                    .accessibilityLabel(Text("Notifications"))
+            }
 
             HStack(spacing: 8) {
                 IconlyImage(.search, size: 18)
@@ -121,15 +136,10 @@ struct PetsView: View {
                     .font(.subheadline)
                     .submitLabel(.search)
             }
-            .padding(.horizontal, 14)
-            .frame(height: 38)
+            .padding(.horizontal, 16)
+            .frame(height: 44)
             .background(Color(.systemBackground))
             .cardStyle(in: Capsule(), border: .white, borderWidth: 1.5)
-
-            IconlyImage(.notification, style: .bold, size: 20)
-                .frame(width: 38, height: 38)
-                .background(Color(.systemBackground))
-                .cardStyle(in: Circle(), border: .white, borderWidth: 1.5)
         }
         .padding(.top, 4)
     }

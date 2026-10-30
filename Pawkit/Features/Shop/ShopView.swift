@@ -91,18 +91,6 @@ struct ShopView: View {
         ], startPoint: .top, endPoint: .bottom)
     }
 
-    /// Fondo gris con los círculos verdes desenfocados arriba, anclado al borde de la pantalla
-    /// (el del scroll y el del encabezado coinciden).
-    private var backdrop: some View {
-        Color(.systemGroupedBackground)
-            .overlay(alignment: .top) {
-                HomeBackground()
-                    .frame(height: 900)
-                    .padding(.top, -260)
-            }
-            .allowsHitTesting(false)
-    }
-
     /// Como el feed de Mascotas: encabezado fijo arriba y un artículo por pantalla, con scroll
     /// que encaja de a una tarjeta.
     private var mainContent: some View {
@@ -142,7 +130,7 @@ struct ShopView: View {
         .contentMargins(.top, Self.feedTopMargin, for: .scrollContent)
         .snapsToCards()
         .scrollIndicators(.hidden)
-        .background { backdrop.ignoresSafeArea() }
+        .background { BrandBackdrop().ignoresSafeArea() }
         .safeAreaInset(edge: .top, spacing: 0) {
             VStack(spacing: 12) {
                 header
@@ -153,7 +141,7 @@ struct ShopView: View {
             .background {
                 // El mismo fondo (con el degradado verde) tapa las tarjetas que pasan por debajo
                 // del encabezado y se desvanece en una franja corta al final.
-                backdrop
+                BrandBackdrop()
                     .mask {
                         VStack(spacing: 0) {
                             Color.black
@@ -479,6 +467,20 @@ struct ShopView: View {
         .sensoryFeedback(.selection, trigger: category)
     }
 
+}
+
+/// Fondo gris con los círculos verdes desenfocados arriba, anclado al borde de la pantalla. Se
+/// usa detrás del feed y del encabezado fijo (Tienda y Mascotas) para que ambos coincidan.
+struct BrandBackdrop: View {
+    var body: some View {
+        Color(.systemGroupedBackground)
+            .overlay(alignment: .top) {
+                HomeBackground()
+                    .frame(height: 900)
+                    .padding(.top, -260)
+            }
+            .allowsHitTesting(false)
+    }
 }
 
 /// Círculos verdes grandes y desenfocados (como el fondo del login) que se funden hacia abajo
