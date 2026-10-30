@@ -4,8 +4,6 @@ import SwiftUI
 /// foto grande, quién te invita y "deslizar para aceptar". Entra con animación y una campanita.
 struct InvitationScreen: View {
     let invitation: Invitation
-    /// "Ahora no": se oculta hasta la próxima vez que entres.
-    var onSnooze: () -> Void
 
     @AppStorage(InviteServer.key, store: .standard) private var server = InviteServer()
     @AppStorage(CoOwnerList.key) private var owners = CoOwnerList()
@@ -31,7 +29,8 @@ struct InvitationScreen: View {
         .padding(.bottom, Self.cardInset)
         // La tarjeta llega hasta el borde de abajo de la pantalla (con el mismo margen que a los lados).
         .ignoresSafeArea(edges: .bottom)
-        .background(Color(.systemGroupedBackground).ignoresSafeArea())
+        // Fondo de marca, el mismo del login y el splash.
+        .background { PawkitGradientBackground() }
         .task {
             if let color = UIImage(named: Self.photo)?.averageColor(in: 0...0.25) {
                 tint = Color(uiColor: color)
@@ -49,25 +48,15 @@ struct InvitationScreen: View {
 
     private var header: some View {
         HStack {
-            Color.clear.frame(width: 36, height: 36)
-            Spacer()
             HStack(spacing: 8) {
+                // Misma letra que el nombre en las tarjetas de Mascotas.
                 Text(verbatim: Self.petName)
-                    .font(.system(size: 18, weight: .semibold, design: .rounded))
+                    .font(.system(size: 20, weight: .bold, design: .rounded))
                 IconlyImage(.paw, style: .bold, size: 16)
             }
             .foregroundStyle(.white)
-            Spacer()
-            Button(action: onSnooze) {
-                Image(systemName: "xmark")
-                    .font(.subheadline.weight(.bold))
-                    .foregroundStyle(.white)
-                    .frame(width: 36, height: 36)
-                    .background(.white.opacity(0.2), in: Circle())
-            }
-            .buttonStyle(.plain)
-            .accessibilityLabel(Text("Not now"))
         }
+        .frame(maxWidth: .infinity)
         .padding(.horizontal, 18)
         .frame(height: 60)
         .background(tint, in: RoundedRectangle(cornerRadius: 32, style: .continuous))
@@ -175,5 +164,5 @@ struct InvitationScreen: View {
 
 #Preview {
     InvitationScreen(invitation: Invitation(coOwnerID: UUID(), fromID: "u-jupegro", fromName: "Julio Peguero",
-                                            toID: "u-tester", relation: .roommate)) {}
+                                            toID: "u-tester", relation: .roommate))
 }

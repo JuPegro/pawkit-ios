@@ -14,8 +14,6 @@ struct PawkitApp: App {
     @AppStorage(AccountSession.accountKey) private var accountID = ""
     /// "Servidor" de invitaciones: si alguien te invitó como co-dueño, se muestra al entrar.
     @AppStorage(InviteServer.key) private var invites = InviteServer()
-    /// "Ahora no" en la invitación: se oculta hasta volver a entrar.
-    @State private var invitationsSnoozed = false
 
     var body: some Scene {
         WindowGroup {
@@ -38,11 +36,9 @@ struct PawkitApp: App {
                 }
 
                 // Después del splash, para que la animación de entrada y la campanita se noten.
-                if !signInProvider.isEmpty, !showsSplash, !invitationsSnoozed,
+                if !signInProvider.isEmpty, !showsSplash,
                    let invitation = invites.pending(for: accountID).first {
-                    InvitationScreen(invitation: invitation) {
-                        withAnimation(.easeInOut(duration: 0.35)) { invitationsSnoozed = true }
-                    }
+                    InvitationScreen(invitation: invitation)
                     .defaultAppStorage(AccountSession.store(for: accountID))
                     .id(invitation.id)
                     .transition(.opacity)
@@ -64,7 +60,6 @@ struct PawkitApp: App {
             .onChange(of: signInProvider) {
                 if signInProvider.isEmpty { AccountSession.signOut() }
             }
-            .onChange(of: accountID) { invitationsSnoozed = false }
             .animation(.easeInOut(duration: 0.4), value: invites)
         }
     }

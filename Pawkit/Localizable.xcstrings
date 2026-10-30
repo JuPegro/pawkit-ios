@@ -3439,16 +3439,6 @@
         }
       }
     },
-    "Not now": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ahora no"
-          }
-        }
-      }
-    },
     "Not set": {
       "localizations": {
         "es": {
