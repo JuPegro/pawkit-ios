@@ -1,17 +1,19 @@
 import SwiftUI
 
-/// Barra para confirmar deslizando la huellita hasta el otro extremo, para acciones que no deben
-/// hacerse con un toque accidental.
+/// Barra de vidrio para confirmar deslizando la huellita amarilla hasta la meta, para acciones
+/// que no deben hacerse con un toque accidental. Pensada para ir sobre una foto.
 struct SlideToConfirm: View {
+    /// Solo para accesibilidad: la barra muestra flechas, no texto.
     let title: LocalizedStringKey
     let action: () -> Void
 
-    private static let height: CGFloat = 56
-    private static let inset: CGFloat = 4
+    private static let height: CGFloat = 76
+    private static let inset: CGFloat = 6
     private static var knob: CGFloat { height - inset * 2 }
 
     @State private var offset: CGFloat = 0
     @State private var done = false
+    @State private var hint = false
 
     var body: some View {
         GeometryReader { proxy in
@@ -19,32 +21,37 @@ struct SlideToConfirm: View {
             let progress = travel > 0 ? offset / travel : 0
 
             ZStack(alignment: .leading) {
-                Capsule().fill(Theme.greenDark)
+                Capsule()
+                    .fill(.black.opacity(0.28))
+                    .glassBackground(in: Capsule())
+                    .overlay(Capsule().strokeBorder(.white.opacity(0.25), lineWidth: 1))
 
-                HStack(spacing: 6) {
-                    Text(title)
-                        .font(.subheadline.weight(.semibold))
-                    Image(systemName: "chevron.right.2")
-                        .font(.caption.weight(.bold))
+                // Flechas que invitan a deslizar.
+                HStack(spacing: -4) {
+                    Image(systemName: "chevron.right")
+                        .opacity(hint ? 1 : 0.35)
+                    Image(systemName: "chevron.right")
+                        .opacity(hint ? 0.35 : 1)
                 }
-                .foregroundStyle(.white.opacity(0.85))
+                .font(.headline.weight(.bold))
+                .foregroundStyle(.white)
                 .frame(maxWidth: .infinity)
-                .padding(.leading, Self.knob)
-                .opacity(1 - progress * 1.4)
+                .opacity(1 - progress * 1.5)
 
                 // Meta: la huellita de destino.
-                IconlyImage(.paw, style: .bold, size: 20)
+                IconlyImage(.paw, style: .bold, size: 24)
                     .foregroundStyle(.white)
                     .frame(width: Self.knob, height: Self.knob)
-                    .background(.white.opacity(0.18), in: Circle())
+                    .background(.white.opacity(0.22 + progress * 0.3), in: Circle())
                     .frame(maxWidth: .infinity, alignment: .trailing)
                     .padding(.trailing, Self.inset)
 
-                IconlyImage(.paw, style: .bold, size: 20)
+                IconlyImage(.paw, style: .bold, size: 24)
                     .foregroundStyle(.black)
                     .frame(width: Self.knob, height: Self.knob)
                     .background(Theme.highlight, in: Circle())
-                    .shadow(color: .black.opacity(0.15), radius: 4, y: 2)
+                    .shadow(color: .black.opacity(0.18), radius: 6, y: 3)
+                    .scaleEffect(done ? 1.06 : 1)
                     .offset(x: Self.inset + offset)
                     .gesture(
                         DragGesture()
@@ -55,11 +62,13 @@ struct SlideToConfirm: View {
                             .onEnded { _ in
                                 guard !done else { return }
                                 if offset > travel * 0.85 {
-                                    withAnimation(.snappy) { offset = travel }
-                                    done = true
+                                    withAnimation(.snappy) {
+                                        offset = travel
+                                        done = true
+                                    }
                                     action()
                                 } else {
-                                    withAnimation(.spring(duration: 0.35, bounce: 0.3)) { offset = 0 }
+                                    withAnimation(.spring(duration: 0.4, bounce: 0.35)) { offset = 0 }
                                 }
                             }
                     )
@@ -67,6 +76,9 @@ struct SlideToConfirm: View {
         }
         .frame(height: Self.height)
         .sensoryFeedback(.success, trigger: done)
+        .onAppear {
+            withAnimation(.easeInOut(duration: 0.8).repeatForever()) { hint = true }
+        }
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(Text(title))
         .accessibilityAddTraits(.isButton)
@@ -81,4 +93,5 @@ struct SlideToConfirm: View {
 #Preview {
     SlideToConfirm(title: "Slide to accept") {}
         .padding()
+        .background(.blue.gradient)
 }

@@ -788,7 +788,7 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Como: %@"
+            "value": "Como su %@"
           }
         }
       }
@@ -3439,6 +3439,16 @@
         }
       }
     },
+    "Not now": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ahora no"
+          }
+        }
+      }
+    },
     "Not set": {
       "localizations": {
         "es": {
@@ -5119,6 +5129,16 @@
         }
       }
     },
+    "You can now help care for their pets.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ya puedes ayudar a cuidar sus mascotas."
+          }
+        }
+      }
+    },
     "You may also like": {
       "localizations": {
         "es": {
@@ -5135,6 +5155,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Necesitarás"
+          }
+        }
+      }
+    },
+    "You're now co-owners": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ahora son co-dueños"
           }
         }
       }

@@ -38,7 +38,6 @@ struct ProfileView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 14) {
                 accountCard
-                IncomingInvitations()
                 if phone.isEmpty { phoneCard }
                 HStack(spacing: 14) {
                     petsTile
