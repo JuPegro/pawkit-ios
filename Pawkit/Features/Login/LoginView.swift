@@ -20,16 +20,7 @@ struct LoginView: View {
             VStack(spacing: 0) {
                 Spacer(minLength: 40)
 
-                VStack(spacing: 14) {
-                    IconlyImage(.paw, style: .bold, size: 40)
-                        .foregroundStyle(Theme.green)
-                        .frame(width: 84, height: 84)
-                        .background(.white, in: Circle())
-                        .cardStyle(in: Circle(), border: .white, borderWidth: 2)
-                    Text(verbatim: "Pawkit")
-                        .font(.system(size: 22, weight: .heavy, design: .rounded))
-                        .foregroundStyle(Theme.greenDark)
-                }
+                PawkitLogo(size: 44, color: Theme.greenDark, dotColor: Theme.green)
 
                 Spacer(minLength: 40)
 
