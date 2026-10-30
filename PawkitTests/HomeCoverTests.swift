@@ -15,10 +15,11 @@ struct HomeCoverTests {
 
     @Test func existingPhotoIsPreservedUntilAnotherCoverIsChosen() {
         #expect(HomeCoverOption.resolve(savedValue: "", hasPhoto: true) == .photo)
-        #expect(HomeCoverOption.resolve(savedValue: "", hasPhoto: false) == .original)
+        #expect(HomeCoverOption.resolve(savedValue: "", hasPhoto: false) == .organic)
         #expect(HomeCoverOption.resolve(savedValue: "unknown", hasPhoto: true) == .photo)
-        #expect(HomeCoverOption.resolve(savedValue: "photo", hasPhoto: false) == .original)
-        #expect(HomeCoverOption.resolve(savedValue: "original", hasPhoto: true) == .original)
+        #expect(HomeCoverOption.resolve(savedValue: "photo", hasPhoto: false) == .organic)
+        #expect(HomeCoverOption.resolve(savedValue: "original", hasPhoto: true) == .organic)
+        #expect(HomeCoverOption.resolve(savedValue: "original", hasPhoto: false) == .organic)
         #expect(HomeCoverOption.resolve(savedValue: "soft", hasPhoto: true) == .soft)
     }
 }

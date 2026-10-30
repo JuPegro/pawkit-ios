@@ -1,10 +1,12 @@
 import SwiftUI
 
 enum HomeCoverOption: String, Identifiable {
-    case original, organic, waves, arches, soft, photo
+    case organic, waves, arches, soft, photo
 
     static let storageKey = "homeCoverDesign"
     static let designs: [Self] = [.organic, .waves, .arches, .soft]
+    static let defaultDesign: Self = .organic
+    static let defaultAssetName = "home-cover-\(defaultDesign.rawValue)-v1"
     var id: String { rawValue }
 
     var assetName: String? {
@@ -13,7 +15,6 @@ enum HomeCoverOption: String, Identifiable {
 
     var title: LocalizedStringResource {
         switch self {
-        case .original: "Original pattern"
         case .organic: "Organic"
         case .waves: "Waves"
         case .arches: "Arches"
@@ -24,8 +25,10 @@ enum HomeCoverOption: String, Identifiable {
 
     /// Existing cover photos remain active until a design is explicitly selected.
     static func resolve(savedValue: String, hasPhoto: Bool) -> Self {
-        guard let saved = Self(rawValue: savedValue) else { return hasPhoto ? .photo : .original }
-        return saved == .photo && !hasPhoto ? .original : saved
+        // Migrate the retired Canvas pattern to the first generated design.
+        if savedValue == "original" { return defaultDesign }
+        guard let saved = Self(rawValue: savedValue) else { return hasPhoto ? .photo : defaultDesign }
+        return saved == .photo && !hasPhoto ? defaultDesign : saved
     }
 }
 

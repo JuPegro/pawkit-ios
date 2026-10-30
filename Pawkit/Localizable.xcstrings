@@ -5807,16 +5807,6 @@
         }
       }
     },
-    "Original pattern": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Patrón original"
-          }
-        }
-      }
-    },
     "Organic": {
       "localizations": {
         "es": {
@@ -5887,22 +5877,22 @@
         }
       }
     },
-    "Use original pattern": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Usar patrón original"
-          }
-        }
-      }
-    },
     "Use saved cover photo": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
             "value": "Usar foto guardada"
+          }
+        }
+      }
+    },
+    "Use default cover": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Usar portada predeterminada"
           }
         }
       }

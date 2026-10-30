@@ -191,12 +191,13 @@ struct HomeView: View {
     }
 
     @ViewBuilder private var cover: some View {
-        if let asset = selectedCover.assetName {
-            Color.clear.overlay { Image(decorative: asset).resizable().scaledToFill().allowsHitTesting(false) }
-        } else if selectedCover == .photo, let coverPhoto, let image = UIImage(data: coverPhoto) {
+        if selectedCover == .photo, let coverPhoto, let image = UIImage(data: coverPhoto) {
             Color.clear.overlay { Image(uiImage: image).resizable().scaledToFill().allowsHitTesting(false) }
         } else {
-            OrganicBanner()
+            Color.clear.overlay {
+                Image(decorative: selectedCover.assetName ?? HomeCoverOption.defaultAssetName)
+                    .resizable().scaledToFill().allowsHitTesting(false)
+            }
         }
     }
 
@@ -205,8 +206,8 @@ struct HomeView: View {
         Menu {
             Button("Cover designs", systemImage: "paintpalette") { showsCoverDesigns = true }
             Button("Choose cover photo", systemImage: "photo.on.rectangle") { picksCover = true }
-            if selectedCover != .original {
-                Button("Use original pattern", systemImage: "arrow.counterclockwise") { selectCover(.original) }
+            if selectedCover != HomeCoverOption.defaultDesign {
+                Button("Use default cover", systemImage: "arrow.counterclockwise") { selectCover(.defaultDesign) }
             }
             if coverPhoto != nil && selectedCover != .photo {
                 Button("Use saved cover photo", systemImage: "photo") { selectCover(.photo) }
@@ -215,7 +216,7 @@ struct HomeView: View {
                 Button("Remove cover photo", systemImage: "trash", role: .destructive) {
                     withAnimation(.snappy) {
                         coverPhoto = nil
-                        coverDesign = HomeCoverOption.original.rawValue
+                        coverDesign = HomeCoverOption.defaultDesign.rawValue
                     }
                 }
             }
@@ -402,47 +403,6 @@ struct HomeView: View {
                 }
             }
         }
-    }
-}
-
-/// Patrón de curvas orgánicas en dos verdes, como el de la referencia: trazos gruesos y
-/// redondeados que serpentean y se cruzan.
-private struct OrganicBanner: View {
-    private static let light = Color(red: 0.36, green: 0.78, blue: 0.52)
-
-    /// Cada curva en coordenadas relativas (0…1): inicio, y pares de control/destino.
-    private static let squiggles: [[CGPoint]] = [
-        [.init(x: -0.05, y: 0.2), .init(x: 0.1, y: -0.1), .init(x: 0.18, y: 0.3), .init(x: 0.26, y: 0.7),
-         .init(x: 0.12, y: 0.85), .init(x: 0.02, y: 1.0), .init(x: 0.1, y: 1.2)],
-        [.init(x: 0.3, y: -0.15), .init(x: 0.42, y: 0.2), .init(x: 0.32, y: 0.45), .init(x: 0.22, y: 0.7),
-         .init(x: 0.38, y: 0.8), .init(x: 0.52, y: 0.9), .init(x: 0.46, y: 1.2)],
-        [.init(x: 0.5, y: -0.1), .init(x: 0.62, y: 0.05), .init(x: 0.58, y: 0.35), .init(x: 0.54, y: 0.6),
-         .init(x: 0.7, y: 0.62), .init(x: 0.84, y: 0.64), .init(x: 0.8, y: 0.95)],
-        [.init(x: 0.72, y: -0.15), .init(x: 0.86, y: 0.15), .init(x: 0.98, y: 0.1), .init(x: 1.1, y: 0.05),
-         .init(x: 1.0, y: 0.4), .init(x: 0.9, y: 0.75), .init(x: 1.05, y: 1.1)],
-        [.init(x: 0.6, y: 1.15), .init(x: 0.62, y: 0.9), .init(x: 0.72, y: 0.85), .init(x: 0.8, y: 0.8),
-         .init(x: 0.9, y: 1.0), .init(x: 0.95, y: 1.1), .init(x: 0.98, y: 1.2)],
-        [.init(x: 0.12, y: 0.45), .init(x: 0.2, y: 0.55), .init(x: 0.3, y: 0.15), .init(x: 0.36, y: -0.05),
-         .init(x: 0.24, y: -0.1), .init(x: 0.16, y: -0.12), .init(x: 0.2, y: -0.3)],
-    ]
-
-    var body: some View {
-        Canvas { context, size in
-            context.fill(Path(CGRect(origin: .zero, size: size)), with: .color(Theme.green))
-            let width = size.height * 0.24
-            for points in Self.squiggles {
-                let p = points.map { CGPoint(x: $0.x * size.width, y: $0.y * size.height) }
-                var path = Path()
-                path.move(to: p[0])
-                path.addQuadCurve(to: p[2], control: p[1])
-                path.addQuadCurve(to: p[4], control: p[3])
-                path.addQuadCurve(to: p[6], control: p[5])
-                context.stroke(path, with: .color(Self.light),
-                               style: StrokeStyle(lineWidth: width, lineCap: .round, lineJoin: .round))
-            }
-        }
-        .allowsHitTesting(false)
-        .accessibilityHidden(true)
     }
 }
 
