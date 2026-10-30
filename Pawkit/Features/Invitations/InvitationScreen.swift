@@ -29,8 +29,7 @@ struct InvitationScreen: View {
         .padding(.bottom, Self.cardInset)
         // La tarjeta llega hasta el borde de abajo de la pantalla (con el mismo margen que a los lados).
         .ignoresSafeArea(edges: .bottom)
-        // Fondo de marca, el mismo del login y el splash.
-        .background { PawkitGradientBackground() }
+        .background(Color(.systemGroupedBackground).ignoresSafeArea())
         .task {
             if let color = UIImage(named: Self.photo)?.averageColor(in: 0...0.25) {
                 tint = Color(uiColor: color)

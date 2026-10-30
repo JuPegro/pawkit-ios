@@ -7,8 +7,10 @@ struct SlideToConfirm: View {
     let title: LocalizedStringKey
     let action: () -> Void
 
-    private static let height: CGFloat = 62
-    private static let inset: CGFloat = 5
+    private static let height: CGFloat = 86
+    private static let inset: CGFloat = 6
+    /// Proporción como la del diseño: unas tres veces más ancha que alta, no de lado a lado.
+    private static let maxWidth: CGFloat = 272
     private static var knob: CGFloat { height - inset * 2 }
 
     @State private var offset: CGFloat = 0
@@ -22,7 +24,7 @@ struct SlideToConfirm: View {
 
             ZStack(alignment: .leading) {
                 Capsule()
-                    .fill(.black.opacity(0.28))
+                    .fill(.white.opacity(0.12))
                     .glassBackground(in: Capsule())
                     .overlay(Capsule().strokeBorder(.white.opacity(0.25), lineWidth: 1))
 
@@ -39,14 +41,14 @@ struct SlideToConfirm: View {
                 .opacity(1 - progress * 1.5)
 
                 // Meta: la huellita de destino.
-                IconlyImage(.paw, style: .bold, size: 20)
+                IconlyImage(.paw, style: .bold, size: 26)
                     .foregroundStyle(.white)
                     .frame(width: Self.knob, height: Self.knob)
                     .background(.white.opacity(0.22 + progress * 0.3), in: Circle())
                     .frame(maxWidth: .infinity, alignment: .trailing)
                     .padding(.trailing, Self.inset)
 
-                IconlyImage(.paw, style: .bold, size: 20)
+                IconlyImage(.paw, style: .bold, size: 26)
                     .foregroundStyle(.black)
                     .frame(width: Self.knob, height: Self.knob)
                     .background(Theme.highlight, in: Circle())
@@ -74,6 +76,7 @@ struct SlideToConfirm: View {
                     )
             }
         }
+        .frame(maxWidth: Self.maxWidth)
         .frame(height: Self.height)
         .sensoryFeedback(.success, trigger: done)
         .onAppear {
