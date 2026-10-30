@@ -2,17 +2,20 @@ import AVFoundation
 import PhotosUI
 import SwiftUI
 
-/// Visor de cámara para la foto de la mascota: marco para encuadrar, consejo, disparador, cambio
-/// de cámara y galería. Después de tomarla, "Usar foto" o "Repetir".
+/// Visor de cámara para fotos y videos de la mascota: marco para encuadrar, consejo,
+/// disparador, modo video, flash, cambio de cámara y galería. Después de tomarla, "Usar" o
+/// "Repetir".
 struct PetCameraView: View {
-    /// Recibe la foto ya reducida (JPEG).
-    var onPhoto: (Data) -> Void
+    /// Cuántas fotos o videos se pueden agregar todavía (máximo 10 por mascota).
+    var remaining = PetMedia.maxCount
+    var onMedia: ([PetMedia]) -> Void
 
     @Environment(\.dismiss) private var dismiss
     @Environment(\.openURL) private var openURL
     @State private var camera = PetCamera()
-    @State private var libraryItem: PhotosPickerItem?
+    @State private var libraryItems: [PhotosPickerItem] = []
     @State private var flash = false
+    @State private var importing = false
 
     var body: some View {
         ZStack {
@@ -22,13 +25,22 @@ struct PetCameraView: View {
                 // En un overlay: una foto que rellena no debe ensanchar la pantalla.
                 Color.clear
                     .overlay {
-                        Image(uiImage: captured)
-                            .resizable()
-                            .scaledToFill()
+                        if let image = UIImage(data: captured.image) {
+                            Image(uiImage: image).resizable().scaledToFill()
+                        }
                     }
                     .clipped()
                     .ignoresSafeArea()
                     .allowsHitTesting(false)
+                    .overlay {
+                        if captured.kind == .video {
+                            Image(systemName: "play.fill")
+                                .font(.title)
+                                .foregroundStyle(.white)
+                                .frame(width: 64, height: 64)
+                                .background(.black.opacity(0.4), in: Circle())
+                        }
+                    }
             } else {
                 switch camera.status {
                 case .ready:
@@ -38,7 +50,7 @@ struct PetCameraView: View {
                     message("Camera access is off", detail: "Allow Pawkit to use the camera in Settings.",
                             action: ("Open Settings", { openSettings() }))
                 case .unavailable:
-                    message("Camera not available", detail: "You can still choose a photo from your library.")
+                    message("Camera not available", detail: "You can still choose photos and videos from your library.")
                 case .unknown:
                     EmptyView()
                 }
@@ -54,10 +66,13 @@ struct PetCameraView: View {
                 topBar
                 Spacer()
                 if camera.captured == nil {
-                    frameGuide
-                    Spacer()
-                    hint
-                        .padding(.bottom, 22)
+                    // El marco y el consejo solo tienen sentido con la cámara funcionando.
+                    if camera.status == .ready {
+                        frameGuide
+                        Spacer()
+                        hint
+                            .padding(.bottom, 22)
+                    }
                     controls
                 } else {
                     reviewControls
@@ -65,18 +80,22 @@ struct PetCameraView: View {
             }
             .padding(.horizontal, 20)
             .padding(.bottom, 12)
+
+            if importing {
+                ProgressView().tint(.white).controlSize(.large)
+            }
         }
         .toolbar(.hidden, for: .navigationBar)
-        .statusBarHidden(false)
         .preferredColorScheme(.dark)
         .task { await camera.start() }
         .onDisappear { camera.stop() }
-        .onChange(of: libraryItem) { loadFromLibrary() }
+        .onChange(of: libraryItems) { loadFromLibrary() }
     }
 
     // MARK: - Partes
 
-    private func glassButton(_ symbol: String, label: LocalizedStringKey, action: @escaping () -> Void) -> some View {
+    private func glassButton(_ symbol: String, label: LocalizedStringKey, enabled: Bool = true,
+                             action: @escaping () -> Void) -> some View {
         Button(action: action) {
             Image(systemName: symbol)
                 .font(.headline)
@@ -85,6 +104,8 @@ struct PetCameraView: View {
                 .glassBackground(in: Circle())
         }
         .buttonStyle(.plain)
+        .disabled(!enabled)
+        .opacity(enabled ? 1 : 0.4)
         .accessibilityLabel(Text(label))
     }
 
@@ -92,26 +113,40 @@ struct PetCameraView: View {
         HStack {
             glassButton("chevron.left", label: "Back") { dismiss() }
             Spacer()
-            Text(camera.captured == nil ? "Pet photo" : "Looks good?")
-                .font(.headline)
-                .foregroundStyle(.white)
-            Spacer()
-            if camera.captured == nil, camera.hasFlash {
-                glassButton(camera.flashOn ? "bolt.fill" : "bolt.slash", label: "Flash") {
+            // Siempre visible; desactivado si la cámara no tiene flash (frontal, simulador).
+            if camera.captured == nil {
+                glassButton(camera.flashOn ? "bolt.fill" : "bolt.slash", label: "Flash", enabled: camera.hasFlash) {
                     camera.flashOn.toggle()
                 }
-            } else {
-                Color.clear.frame(width: 48, height: 48)
+            }
+        }
+        .overlay {
+            TimelineView(.periodic(from: .now, by: 1)) { _ in
+                Text(title)
+                    .font(.headline)
+                    .foregroundStyle(.white)
             }
         }
         .padding(.top, 4)
     }
 
-    /// Esquinas para encuadrar a la mascota.
+    private var title: LocalizedStringKey {
+        if camera.captured != nil { return "Looks good?" }
+        if camera.isRecording, let start = camera.recordingStart {
+            let seconds = Int(Date.now.timeIntervalSince(start))
+            return "Recording \(seconds / 60):\(String(format: "%02d", seconds % 60))"
+        }
+        return camera.mode == .photo ? "Pet photo" : "Pet video"
+    }
+
+    /// Esquinas suaves para encuadrar a la mascota.
     private var frameGuide: some View {
         RoundedRectangle(cornerRadius: 24, style: .continuous)
-            .fill(.white.opacity(0.06))
-            .overlay { CornerBrackets().stroke(.white, style: StrokeStyle(lineWidth: 3, lineCap: .round)) }
+            .fill(.white.opacity(0.05))
+            .overlay {
+                CornerBrackets()
+                    .stroke(.white.opacity(0.85), style: StrokeStyle(lineWidth: 2.5, lineCap: .round, lineJoin: .round))
+            }
             .aspectRatio(4 / 5, contentMode: .fit)
             .padding(.horizontal, 12)
             .allowsHitTesting(false)
@@ -131,24 +166,25 @@ struct PetCameraView: View {
     }
 
     private var controls: some View {
-        HStack {
-            glassButton("arrow.triangle.2.circlepath.camera", label: "Switch camera") { camera.flip() }
-                .disabled(camera.status != .ready)
-                .opacity(camera.status == .ready ? 1 : 0.4)
-            Spacer()
-            Button(action: shoot) {
-                Circle()
-                    .fill(.white)
-                    .frame(width: 74, height: 74)
-                    .padding(5)
-                    .overlay(Circle().strokeBorder(.white.opacity(0.6), lineWidth: 3))
+        let ready = camera.status == .ready
+        return HStack(alignment: .bottom) {
+            VStack(spacing: 14) {
+                glassButton("arrow.triangle.2.circlepath.camera", label: "Switch camera",
+                            enabled: ready && !camera.isRecording) {
+                    camera.flip()
+                }
+                glassButton(camera.mode == .photo ? "video" : "camera", label: camera.mode == .photo ? "Video" : "Photo",
+                            enabled: ready && !camera.isRecording) {
+                    withAnimation(.snappy) { camera.mode = camera.mode == .photo ? .video : .photo }
+                }
             }
-            .buttonStyle(.plain)
-            .disabled(camera.status != .ready)
-            .opacity(camera.status == .ready ? 1 : 0.4)
-            .accessibilityLabel(Text("Take photo"))
             Spacer()
-            PhotosPicker(selection: $libraryItem, matching: .images) {
+            shutter
+                .disabled(!ready)
+                .opacity(ready ? 1 : 0.4)
+            Spacer()
+            PhotosPicker(selection: $libraryItems, maxSelectionCount: remaining,
+                         matching: .any(of: [.images, .videos])) {
                 Image(systemName: "photo")
                     .font(.headline)
                     .foregroundStyle(.white)
@@ -156,14 +192,46 @@ struct PetCameraView: View {
                     .glassBackground(in: Circle())
             }
             .buttonStyle(.plain)
+            .disabled(camera.isRecording)
             .accessibilityLabel(Text("Choose from library"))
         }
         .padding(.horizontal, 8)
     }
 
+    /// Blanco para foto; rojo para video (cuadrado mientras graba).
+    private var shutter: some View {
+        Button {
+            if camera.mode == .photo {
+                shoot()
+            } else {
+                Task { await camera.toggleRecording() }
+            }
+        } label: {
+            ZStack {
+                Circle()
+                    .strokeBorder(.white.opacity(0.7), lineWidth: 3)
+                    .frame(width: 84, height: 84)
+                if camera.mode == .photo {
+                    Circle().fill(.white).frame(width: 70, height: 70)
+                } else {
+                    RoundedRectangle(cornerRadius: camera.isRecording ? 8 : 35, style: .continuous)
+                        .fill(.red)
+                        .frame(width: camera.isRecording ? 34 : 70, height: camera.isRecording ? 34 : 70)
+                }
+            }
+            .animation(.snappy, value: camera.isRecording)
+            .animation(.snappy, value: camera.mode)
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(Text(camera.mode == .photo ? "Take photo" : (camera.isRecording ? "Stop recording" : "Record video")))
+    }
+
     private var reviewControls: some View {
         HStack(spacing: 12) {
-            Button { withAnimation(.snappy) { camera.captured = nil } } label: {
+            Button {
+                camera.captured?.deleteFile()
+                withAnimation(.snappy) { camera.captured = nil }
+            } label: {
                 Text("Retake")
                     .font(.headline)
                     .foregroundStyle(.white)
@@ -172,9 +240,9 @@ struct PetCameraView: View {
             }
             .buttonStyle(.plain)
             Button {
-                if let data = camera.captured?.downscaledJPEG() { finish(with: data) }
+                if let captured = camera.captured { finish(with: [captured]) }
             } label: {
-                Text("Use photo")
+                Text(camera.captured?.kind == .video ? "Use video" : "Use photo")
                     .font(.headline)
                     .foregroundStyle(.white)
                     .frame(maxWidth: .infinity, minHeight: 50)
@@ -184,6 +252,7 @@ struct PetCameraView: View {
         }
     }
 
+    /// Aviso centrado en la pantalla (sin permiso o sin cámara).
     private func message(_ title: LocalizedStringKey, detail: LocalizedStringKey,
                          action: (LocalizedStringKey, () -> Void)? = nil) -> some View {
         VStack(spacing: 10) {
@@ -202,6 +271,7 @@ struct PetCameraView: View {
         }
         .foregroundStyle(.white)
         .padding(32)
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
     }
 
     // MARK: - Acciones
@@ -213,16 +283,30 @@ struct PetCameraView: View {
     }
 
     private func loadFromLibrary() {
-        guard let libraryItem else { return }
+        let items = libraryItems
+        guard !items.isEmpty else { return }
+        importing = true
         Task {
-            guard let data = try? await libraryItem.loadTransferable(type: Data.self),
-                  let jpeg = UIImage(data: data)?.downscaledJPEG() else { return }
-            finish(with: jpeg)
+            var media: [PetMedia] = []
+            for item in items {
+                if item.supportedContentTypes.contains(where: { $0.conforms(to: .movie) }) {
+                    if let movie = try? await item.loadTransferable(type: PickedMovie.self),
+                       let video = await PetMedia.video(from: movie.url) {
+                        media.append(video)
+                    }
+                } else if let data = try? await item.loadTransferable(type: Data.self),
+                          let jpeg = UIImage(data: data)?.downscaledJPEG() {
+                    media.append(.photo(jpeg))
+                }
+            }
+            importing = false
+            libraryItems = []
+            if !media.isEmpty { finish(with: media) }
         }
     }
 
-    private func finish(with data: Data) {
-        onPhoto(data)
+    private func finish(with media: [PetMedia]) {
+        onMedia(media)
         dismiss()
     }
 
@@ -231,21 +315,33 @@ struct PetCameraView: View {
     }
 }
 
-/// Las cuatro esquinas del marco, como en un visor.
+/// Las cuatro esquinas del marco, con la curva redondeada como la del recuadro.
 private struct CornerBrackets: Shape {
-    var length: CGFloat = 28
+    var length: CGFloat = 34
+    var radius: CGFloat = 22
 
     func path(in rect: CGRect) -> Path {
         var path = Path()
-        let corners: [(CGPoint, CGFloat, CGFloat)] = [
-            (CGPoint(x: rect.minX, y: rect.minY), 1, 1), (CGPoint(x: rect.maxX, y: rect.minY), -1, 1),
-            (CGPoint(x: rect.minX, y: rect.maxY), 1, -1), (CGPoint(x: rect.maxX, y: rect.maxY), -1, -1),
-        ]
-        for (point, dx, dy) in corners {
-            path.move(to: CGPoint(x: point.x, y: point.y + dy * length))
-            path.addLine(to: point)
-            path.addLine(to: CGPoint(x: point.x + dx * length, y: point.y))
-        }
+        // Arriba a la izquierda
+        path.move(to: CGPoint(x: rect.minX, y: rect.minY + length))
+        path.addLine(to: CGPoint(x: rect.minX, y: rect.minY + radius))
+        path.addQuadCurve(to: CGPoint(x: rect.minX + radius, y: rect.minY), control: CGPoint(x: rect.minX, y: rect.minY))
+        path.addLine(to: CGPoint(x: rect.minX + length, y: rect.minY))
+        // Arriba a la derecha
+        path.move(to: CGPoint(x: rect.maxX - length, y: rect.minY))
+        path.addLine(to: CGPoint(x: rect.maxX - radius, y: rect.minY))
+        path.addQuadCurve(to: CGPoint(x: rect.maxX, y: rect.minY + radius), control: CGPoint(x: rect.maxX, y: rect.minY))
+        path.addLine(to: CGPoint(x: rect.maxX, y: rect.minY + length))
+        // Abajo a la derecha
+        path.move(to: CGPoint(x: rect.maxX, y: rect.maxY - length))
+        path.addLine(to: CGPoint(x: rect.maxX, y: rect.maxY - radius))
+        path.addQuadCurve(to: CGPoint(x: rect.maxX - radius, y: rect.maxY), control: CGPoint(x: rect.maxX, y: rect.maxY))
+        path.addLine(to: CGPoint(x: rect.maxX - length, y: rect.maxY))
+        // Abajo a la izquierda
+        path.move(to: CGPoint(x: rect.minX + length, y: rect.maxY))
+        path.addLine(to: CGPoint(x: rect.minX + radius, y: rect.maxY))
+        path.addQuadCurve(to: CGPoint(x: rect.minX, y: rect.maxY - radius), control: CGPoint(x: rect.minX, y: rect.maxY))
+        path.addLine(to: CGPoint(x: rect.minX, y: rect.maxY - length))
         return path
     }
 }

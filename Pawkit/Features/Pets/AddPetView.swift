@@ -18,8 +18,9 @@ struct AddPetView: View {
     @State private var weight = ""
     @State private var isNeutered = false
     @State private var microchip = ""
-    @State private var photoItem: PhotosPickerItem?
-    @State private var photo: Data?
+    @State private var media: [PetMedia] = []
+    @State private var libraryItems: [PhotosPickerItem] = []
+    @State private var importing = false
     @State private var showsCamera = false
     @State private var editsBirthDate = false
     @FocusState private var focused: Field?
@@ -31,11 +32,13 @@ struct AddPetView: View {
     private static let usesPounds = Locale.current.measurementSystem == .us
 
     private var trimmedName: String { name.trimmingCharacters(in: .whitespaces) }
+    /// Nombre y al menos una foto o video.
+    private var canSave: Bool { !trimmedName.isEmpty && !media.isEmpty }
 
     var body: some View {
         ScrollView {
             VStack(spacing: 18) {
-                photoPicker
+                mediaSection
                     .padding(.top, 4)
 
                 SettingsCard {
@@ -94,74 +97,145 @@ struct AddPetView: View {
         .navigationTitle("New pet")
         .navigationBarTitleDisplayMode(.inline)
         .toolbar(.visible, for: .navigationBar)
-        .onChange(of: photoItem) { loadPhoto() }
         // El visor ocupa toda la pantalla, como una página más (no es un modal).
         .navigationDestination(isPresented: $showsCamera) {
-            PetCameraView { data in withAnimation(.snappy) { photo = data } }
+            PetCameraView(remaining: PetMedia.maxCount - media.count) { new in
+                withAnimation(.snappy) { media.append(contentsOf: new.prefix(PetMedia.maxCount - media.count)) }
+            }
         }
         .sheet(isPresented: $editsBirthDate) { birthDateSheet }
     }
 
     // MARK: - Foto
 
-    /// Al tocar la foto: tomarla con el visor, elegirla de la galería o quitarla.
-    private var photoPicker: some View {
-        Menu {
-            Button("Take photo", systemImage: "camera") { showsCamera = true }
-            PhotosPicker(selection: $photoItem, matching: .images) {
-                Label("Choose from library", systemImage: "photo.on.rectangle")
+    /// De 1 a 10 fotos o videos en miniaturas, como la tira de la tarjeta de la mascota. El
+    /// primero es la portada; el mosaico "+" abre el visor o la galería.
+    private var mediaSection: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            HStack(alignment: .firstTextBaseline) {
+                Text("Photos & videos")
+                    .font(.headline)
+                Spacer()
+                Text(verbatim: "\(media.count)/\(PetMedia.maxCount)")
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
             }
-            if photo != nil {
-                Button("Remove photo", systemImage: "trash", role: .destructive) {
-                    withAnimation(.snappy) { photo = nil }
+            ScrollView(.horizontal) {
+                HStack(spacing: 10) {
+                    ForEach(Array(media.enumerated()), id: \.element.id) { index, item in
+                        mediaTile(item, isCover: index == 0)
+                    }
+                    if media.count < PetMedia.maxCount { addTile }
                 }
+                .padding(.vertical, 4)
             }
-        } label: {
-            ZStack {
-                if let photo, let image = UIImage(data: photo) {
-                    Image(uiImage: image)
-                        .resizable()
-                        .scaledToFill()
-                        .allowsHitTesting(false)
-                } else {
-                    Circle()
-                        .fill(Theme.greenLight)
-                    Image(systemName: species.symbol)
-                        .font(.system(size: 34))
-                        .foregroundStyle(Theme.green)
-                }
-            }
-            .frame(width: 104, height: 104)
-            .clipShape(Circle())
-            .cardStyle(in: Circle(), border: .white, borderWidth: 3)
-            .overlay(alignment: .bottomTrailing) {
-                IconlyImage(.camera, style: .bold, size: 16)
-                    .foregroundStyle(.white)
-                    .frame(width: 32, height: 32)
-                    .background(Theme.green, in: Circle())
-                    .overlay(Circle().strokeBorder(.white, lineWidth: 2))
-            }
-            .contentShape(Circle())
+            .scrollClipDisabled()
+            Text("Add 1 to 10 photos or videos. The first one is the cover.")
+                .font(.caption)
+                .foregroundStyle(.secondary)
         }
-        .buttonStyle(.plain)
-        .accessibilityLabel(Text(photo == nil ? "Add photo" : "Change photo"))
-        .frame(maxWidth: .infinity)
-        .overlay(alignment: .bottom) {
-            Text(photo == nil ? "Add photo" : "Change photo")
-                .font(.caption.weight(.semibold))
-                .foregroundStyle(Theme.green)
-                .offset(y: 22)
-        }
-        .padding(.bottom, 20)
+        .onChange(of: libraryItems) { loadFromLibrary() }
     }
 
-    /// Reduce la foto para no guardar imágenes enormes.
-    private func loadPhoto() {
-        guard let photoItem else { return }
+    private static let tileSize: CGFloat = 96
+    private static let tileShape = RoundedRectangle(cornerRadius: 20, style: .continuous)
+
+    private func mediaTile(_ item: PetMedia, isCover: Bool) -> some View {
+        Color.clear
+            .frame(width: Self.tileSize, height: Self.tileSize)
+            .overlay {
+                if let image = UIImage(data: item.image) {
+                    Image(uiImage: image).resizable().scaledToFill().allowsHitTesting(false)
+                }
+            }
+            .overlay {
+                if item.kind == .video {
+                    Image(systemName: "play.fill")
+                        .font(.footnote)
+                        .foregroundStyle(.white)
+                        .frame(width: 30, height: 30)
+                        .background(.black.opacity(0.4), in: Circle())
+                }
+            }
+            .overlay(alignment: .bottomLeading) {
+                if isCover {
+                    Text("Cover")
+                        .font(.caption2.weight(.bold))
+                        .foregroundStyle(.white)
+                        .padding(.horizontal, 7)
+                        .padding(.vertical, 3)
+                        .background(Theme.green, in: Capsule())
+                        .padding(6)
+                }
+            }
+            .clipShape(Self.tileShape)
+            .overlay(Self.tileShape.strokeBorder(.white.opacity(0.7), lineWidth: 1))
+            .cardStyle(in: Self.tileShape)
+            .overlay(alignment: .topTrailing) {
+                Button {
+                    item.deleteFile()
+                    withAnimation(.snappy) { media.removeAll { $0.id == item.id } }
+                } label: {
+                    Image(systemName: "xmark")
+                        .font(.caption2.weight(.bold))
+                        .foregroundStyle(.white)
+                        .frame(width: 22, height: 22)
+                        .background(.black.opacity(0.55), in: Circle())
+                }
+                .buttonStyle(.plain)
+                .padding(6)
+                .accessibilityLabel(Text("Remove"))
+            }
+            .accessibilityElement(children: .contain)
+            .accessibilityLabel(Text(item.kind == .video ? "Video" : "Photo"))
+    }
+
+    private var addTile: some View {
+        Menu {
+            Button("Take photo or video", systemImage: "camera") { showsCamera = true }
+            PhotosPicker(selection: $libraryItems, maxSelectionCount: PetMedia.maxCount - media.count,
+                         matching: .any(of: [.images, .videos])) {
+                Label("Choose from library", systemImage: "photo.on.rectangle")
+            }
+        } label: {
+            VStack(spacing: 6) {
+                if importing {
+                    ProgressView()
+                } else {
+                    Image(systemName: "plus")
+                        .font(.title3.weight(.semibold))
+                    Text("Add")
+                        .font(.caption.weight(.semibold))
+                }
+            }
+            .foregroundStyle(Theme.green)
+            .frame(width: Self.tileSize, height: Self.tileSize)
+            .background(Theme.greenLight.opacity(0.6), in: Self.tileShape)
+            .overlay(Self.tileShape.strokeBorder(Theme.green.opacity(0.5), style: StrokeStyle(lineWidth: 1.5, dash: [5, 4])))
+            .contentShape(Self.tileShape)
+        }
+        .buttonStyle(.plain)
+        .disabled(importing)
+    }
+
+    private func loadFromLibrary() {
+        let items = libraryItems
+        guard !items.isEmpty else { return }
+        importing = true
         Task {
-            guard let data = try? await photoItem.loadTransferable(type: Data.self),
-                  let image = UIImage(data: data) else { return }
-            withAnimation(.snappy) { photo = image.downscaledJPEG() }
+            for item in items where media.count < PetMedia.maxCount {
+                if item.supportedContentTypes.contains(where: { $0.conforms(to: .movie) }) {
+                    if let movie = try? await item.loadTransferable(type: PickedMovie.self),
+                       let video = await PetMedia.video(from: movie.url) {
+                        withAnimation(.snappy) { media.append(video) }
+                    }
+                } else if let data = try? await item.loadTransferable(type: Data.self),
+                          let jpeg = UIImage(data: data)?.downscaledJPEG() {
+                    withAnimation(.snappy) { media.append(.photo(jpeg)) }
+                }
+            }
+            importing = false
+            libraryItems = []
         }
     }
 
@@ -314,13 +388,13 @@ struct AddPetView: View {
         Button(action: save) {
             Text("Save pet")
                 .font(.headline)
-                .foregroundStyle(trimmedName.isEmpty ? Color.secondary : .white)
+                .foregroundStyle(canSave ? .white : Color.secondary)
                 .frame(maxWidth: .infinity, minHeight: 50)
-                .background(trimmedName.isEmpty ? AnyShapeStyle(Color(.systemGray5)) : AnyShapeStyle(Theme.green),
+                .background(canSave ? AnyShapeStyle(Theme.green) : AnyShapeStyle(Color(.systemGray5)),
                             in: Capsule())
         }
         .buttonStyle(.plain)
-        .disabled(trimmedName.isEmpty)
+        .disabled(!canSave)
     }
 
     private func save() {
@@ -331,7 +405,7 @@ struct AddPetView: View {
                       breed: breed.trimmingCharacters(in: .whitespaces),
                       birthDate: hasBirthDate ? birthDate : .now,
                       sex: sex, weightKg: kilos, isNeutered: isNeutered,
-                      microchip: microchip.trimmingCharacters(in: .whitespaces), photo: photo))
+                      microchip: microchip.trimmingCharacters(in: .whitespaces), media: media))
         dismiss()
     }
 }

@@ -4,6 +4,8 @@
 <dict>
 	<key>NSCameraUsageDescription</key>
 	<string>Pawkit uses the camera so you can take photos of your pets.</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>Pawkit uses the microphone to record sound in your pets' videos.</string>
 	<key>UILaunchScreen</key>
 	<dict/>
 </dict>

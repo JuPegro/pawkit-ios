@@ -18,6 +18,24 @@
           }
         }
       }
+    },
+    "NSMicrophoneUsageDescription": {
+      "comment": "Permiso de micrófono para el sonido de los videos de las mascotas.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pawkit uses the microphone to record sound in your pets' videos."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pawkit usa el micrófono para grabar el sonido de los videos de tus mascotas."
+          }
+        }
+      }
     }
   },
   "version": "1.0"

@@ -50,12 +50,15 @@ struct Pet: Identifiable, Hashable, Codable {
     var weightKg: Double?
     var isNeutered = false
     var microchip = ""
-    /// Foto ya reducida (JPEG), para la tarjeta y el avatar de la mascota.
-    var photo: Data?
+    /// De 1 a 10 fotos o videos; el primero es la portada.
+    var media: [PetMedia] = []
+
+    /// Portada para el avatar y las tarjetas: la foto (o la portada del video) del primero.
+    var photo: Data? { media.first?.image }
 
     init(id: UUID = UUID(), name: String, species: Species, otherSpecies: String = "", breed: String,
          birthDate: Date, sex: PetSex? = nil, weightKg: Double? = nil, isNeutered: Bool = false, microchip: String = "",
-         photo: Data? = nil) {
+         media: [PetMedia] = []) {
         self.id = id
         self.name = name
         self.species = species
@@ -66,7 +69,7 @@ struct Pet: Identifiable, Hashable, Codable {
         self.weightKg = weightKg
         self.isNeutered = isNeutered
         self.microchip = microchip
-        self.photo = photo
+        self.media = media
     }
 
     func age(at date: Date = .now, calendar: Calendar = .current) -> Int {

@@ -463,6 +463,16 @@
         }
       }
     },
+    "Add 1 to 10 photos or videos. The first one is the cover.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Agrega de 1 a 10 fotos o videos. La primera es la portada."
+          }
+        }
+      }
+    },
     "Add a name": {
       "localizations": {
         "es": {
@@ -1672,6 +1682,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "No se pudo guardar la evaluación"
+          }
+        }
+      }
+    },
+    "Cover": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Portada"
           }
         }
       }
@@ -3879,6 +3899,16 @@
         }
       }
     },
+    "Pet video": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Video de la mascota"
+          }
+        }
+      }
+    },
     "Pet's name": {
       "localizations": {
         "es": {
@@ -3935,6 +3965,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Foto"
+          }
+        }
+      }
+    },
+    "Photos & videos": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fotos y videos"
           }
         }
       }
@@ -4199,6 +4239,16 @@
         }
       }
     },
+    "Record video": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grabar video"
+          }
+        }
+      }
+    },
     "Recorded by": {
       "localizations": {
         "es": {
@@ -4219,6 +4269,16 @@
         }
       }
     },
+    "Recording %lld:%@": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grabando %lld:%@"
+          }
+        }
+      }
+    },
     "Red gold": {
       "localizations": {
         "es": {
@@ -4235,6 +4295,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Relación"
+          }
+        }
+      }
+    },
+    "Remove": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quitar"
           }
         }
       }
@@ -4819,6 +4889,16 @@
         }
       }
     },
+    "Stop recording": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Detener grabación"
+          }
+        }
+      }
+    },
     "Sunny breaks": {
       "localizations": {
         "es": {
@@ -4865,6 +4945,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tomar foto"
+          }
+        }
+      }
+    },
+    "Take photo or video": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tomar foto o video"
           }
         }
       }
@@ -5095,6 +5185,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Usar foto"
+          }
+        }
+      }
+    },
+    "Use video": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Usar video"
           }
         }
       }
@@ -5349,12 +5449,12 @@
         }
       }
     },
-    "You can still choose a photo from your library.": {
+    "You can still choose photos and videos from your library.": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Igual puedes elegir una foto de tu galería."
+            "value": "Igual puedes elegir fotos y videos de tu galería."
           }
         }
       }

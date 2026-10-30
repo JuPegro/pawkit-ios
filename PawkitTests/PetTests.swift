@@ -52,3 +52,15 @@ struct UserProfileTests {
         #expect(UserProfile.avatarInitials(name: " ", email: "") == "JP")
     }
 }
+
+struct PetMediaTests {
+    @Test func coverIsTheFirstMedia() throws {
+        let first = PetMedia.photo(Data([1, 2, 3]))
+        let second = PetMedia.photo(Data([4]))
+        let pet = Pet(name: "Luna", species: .dog, breed: "", birthDate: .now, media: [first, second])
+        #expect(pet.photo == Data([1, 2, 3]))
+        #expect(PetMedia.maxCount == 10)
+        let restored = try JSONDecoder().decode(Pet.self, from: JSONEncoder().encode(pet))
+        #expect(restored.media.map(\.id) == [first.id, second.id])
+    }
+}

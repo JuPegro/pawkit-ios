@@ -2,43 +2,47 @@ import AVFoundation
 import Observation
 import UIKit
 
-/// Cámara para fotos de mascotas: pide permiso, maneja la sesión, el flash, el cambio de
-/// cámara y la captura.
+/// Cámara para fotos y videos de mascotas: pide permisos, maneja la sesión, el flash, el cambio
+/// de cámara, la captura y la grabación.
 @MainActor
 @Observable
 final class PetCamera: NSObject {
     enum Status { case unknown, ready, denied, unavailable }
+    enum Mode { case photo, video }
 
     private(set) var status = Status.unknown
     private(set) var position = AVCaptureDevice.Position.back
+    var mode = Mode.photo
     var flashOn = false
-    /// Última foto tomada, a la espera de "Usar foto" o "Repetir".
-    var captured: UIImage?
+    private(set) var isRecording = false
+    private(set) var recordingStart: Date?
+    /// Lo último que se tomó, a la espera de "Usar" o "Repetir".
+    var captured: PetMedia?
+
+    /// Duración máxima de un video.
+    static let maxVideoSeconds: Double = 60
 
     let session = AVCaptureSession()
-    private let output = AVCapturePhotoOutput()
+    private let photoOutput = AVCapturePhotoOutput()
+    private let movieOutput = AVCaptureMovieFileOutput()
     private let queue = DispatchQueue(label: "pawkit.camera")
     private var input: AVCaptureDeviceInput?
 
     var hasFlash: Bool { input?.device.hasFlash ?? false }
 
-    /// Pide permiso la primera vez y arranca la sesión.
+    /// Pide permiso de cámara la primera vez y arranca la sesión.
     func start() async {
-        switch AVCaptureDevice.authorizationStatus(for: .video) {
-        case .authorized: break
-        case .notDetermined:
-            guard await AVCaptureDevice.requestAccess(for: .video) else { status = .denied; return }
-        default:
-            status = .denied
-            return
-        }
-        guard configure(position: position) else { status = .unavailable; return }
-        status = .ready
+        let status = AVCaptureDevice.authorizationStatus(for: .video)
+        let granted = status == .notDetermined ? await AVCaptureDevice.requestAccess(for: .video) : status == .authorized
+        guard granted else { self.status = .denied; return }
+        guard configure(position: position) else { self.status = .unavailable; return }
+        self.status = .ready
         let session = session
         queue.async { session.startRunning() }
     }
 
     func stop() {
+        if isRecording { movieOutput.stopRecording() }
         let session = session
         queue.async { session.stopRunning() }
     }
@@ -50,10 +54,44 @@ final class PetCamera: NSObject {
 
     func capture() {
         let settings = AVCapturePhotoSettings()
-        if hasFlash, output.supportedFlashModes.contains(.on) {
+        if hasFlash, photoOutput.supportedFlashModes.contains(.on) {
             settings.flashMode = flashOn ? .on : .off
         }
-        output.capturePhoto(with: settings, delegate: self)
+        photoOutput.capturePhoto(with: settings, delegate: self)
+    }
+
+    /// Empieza o termina la grabación. El micrófono se pide la primera vez que se graba.
+    func toggleRecording() async {
+        if isRecording {
+            movieOutput.stopRecording()
+            return
+        }
+        if AVCaptureDevice.authorizationStatus(for: .audio) == .notDetermined {
+            _ = await AVCaptureDevice.requestAccess(for: .audio)
+        }
+        addMicrophoneIfAllowed()
+        setTorch(flashOn)
+        let url = URL.temporaryDirectory.appending(path: "\(UUID().uuidString).mov")
+        movieOutput.maxRecordedDuration = CMTime(seconds: Self.maxVideoSeconds, preferredTimescale: 600)
+        movieOutput.startRecording(to: url, recordingDelegate: self)
+        isRecording = true
+        recordingStart = .now
+    }
+
+    private func setTorch(_ on: Bool) {
+        guard let device = input?.device, device.hasTorch, (try? device.lockForConfiguration()) != nil else { return }
+        device.torchMode = on ? .on : .off
+        device.unlockForConfiguration()
+    }
+
+    private func addMicrophoneIfAllowed() {
+        guard AVCaptureDevice.authorizationStatus(for: .audio) == .authorized,
+              !session.inputs.contains(where: { ($0 as? AVCaptureDeviceInput)?.device.hasMediaType(.audio) == true }),
+              let mic = AVCaptureDevice.default(for: .audio),
+              let micInput = try? AVCaptureDeviceInput(device: mic) else { return }
+        session.beginConfiguration()
+        if session.canAddInput(micInput) { session.addInput(micInput) }
+        session.commitConfiguration()
     }
 
     @discardableResult
@@ -62,7 +100,7 @@ final class PetCamera: NSObject {
               let newInput = try? AVCaptureDeviceInput(device: device) else { return false }
         session.beginConfiguration()
         defer { session.commitConfiguration() }
-        session.sessionPreset = .photo
+        session.sessionPreset = .high
         if let input { session.removeInput(input) }
         guard session.canAddInput(newInput) else {
             if let input { session.addInput(input) }
@@ -70,17 +108,35 @@ final class PetCamera: NSObject {
         }
         session.addInput(newInput)
         input = newInput
-        if !session.outputs.contains(output), session.canAddOutput(output) {
+        for output in [photoOutput, movieOutput] as [AVCaptureOutput]
+        where !session.outputs.contains(output) && session.canAddOutput(output) {
             session.addOutput(output)
         }
         return true
+    }
+
+    private func finishRecording(at url: URL?) async {
+        isRecording = false
+        recordingStart = nil
+        setTorch(false)
+        guard let url, let video = await PetMedia.video(from: url) else { return }
+        captured = video
     }
 }
 
 extension PetCamera: AVCapturePhotoCaptureDelegate {
     nonisolated func photoOutput(_ output: AVCapturePhotoOutput, didFinishProcessingPhoto photo: AVCapturePhoto,
                                  error: Error?) {
-        guard error == nil, let data = photo.fileDataRepresentation(), let image = UIImage(data: data) else { return }
-        Task { @MainActor in self.captured = image }
+        guard error == nil, let data = photo.fileDataRepresentation(),
+              let jpeg = UIImage(data: data)?.downscaledJPEG() else { return }
+        Task { @MainActor in self.captured = .photo(jpeg) }
+    }
+}
+
+extension PetCamera: AVCaptureFileOutputRecordingDelegate {
+    nonisolated func fileOutput(_ output: AVCaptureFileOutput, didFinishRecordingTo outputFileURL: URL,
+                                from connections: [AVCaptureConnection], error: Error?) {
+        // Llegar al máximo de duración también termina con "error", pero el video sirve.
+        Task { @MainActor in await self.finishRecording(at: outputFileURL) }
     }
 }
