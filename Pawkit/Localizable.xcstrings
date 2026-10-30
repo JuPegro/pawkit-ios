@@ -483,16 +483,6 @@
         }
       }
     },
-    "Add a phone number so your vet can confirm appointments by text.": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Agrega un número de teléfono para que tu veterinario confirme tus citas por mensaje."
-          }
-        }
-      }
-    },
     "Add a plan or next review": {
       "localizations": {
         "es": {
@@ -1089,16 +1079,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Reservar"
-          }
-        }
-      }
-    },
-    "Book visits faster": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Reserva visitas más rápido"
           }
         }
       }
@@ -1796,12 +1776,32 @@
         }
       }
     },
+    "Delete %@?": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Eliminar a %@?"
+          }
+        }
+      }
+    },
     "Delete account": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
             "value": "Eliminar cuenta"
+          }
+        }
+      }
+    },
+    "Delete pet": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eliminar mascota"
           }
         }
       }
@@ -1996,6 +1996,16 @@
         }
       }
     },
+    "Edit": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Editar"
+          }
+        }
+      }
+    },
     "Edit assessment": {
       "localizations": {
         "es": {
@@ -2012,6 +2022,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Editar co-dueño"
+          }
+        }
+      }
+    },
+    "Edit pet": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Editar mascota"
           }
         }
       }
@@ -3409,6 +3429,16 @@
         }
       }
     },
+    "No": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No"
+          }
+        }
+      }
+    },
     "No Pawkit account with that phone or email. We'll save them so you can invite them later.": {
       "localizations": {
         "es": {
@@ -4429,6 +4459,16 @@
         }
       }
     },
+    "Save changes": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guardar cambios"
+          }
+        }
+      }
+    },
     "Save pet": {
       "localizations": {
         "es": {
@@ -5435,6 +5475,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Juguete de madera para gatos"
+          }
+        }
+      }
+    },
+    "Yes": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sí"
           }
         }
       }

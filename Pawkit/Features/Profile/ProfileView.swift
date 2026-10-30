@@ -9,7 +9,6 @@ struct ProfileView: View {
     @AppStorage("signInProvider", store: .standard) private var signInProvider = ""
     @AppStorage(UserProfile.nameKey) private var name = ""
     @AppStorage(UserProfile.emailKey) private var email = ""
-    @AppStorage(UserProfile.phoneKey) private var phone = ""
     @AppStorage(CoOwnerList.key) private var coOwners = CoOwnerList()
 
     @State private var confirmsSignOut = false
@@ -22,7 +21,6 @@ struct ProfileView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 14) {
                 accountCard
-                if phone.isEmpty { phoneCard }
                 HStack(spacing: 14) {
                     petsTile
                     coOwnersTile
@@ -97,58 +95,6 @@ struct ProfileView: View {
             case nil: Text("Personal information")
             }
         }
-    }
-
-    // MARK: - Teléfono
-
-    private var phoneCard: some View {
-        card {
-            VStack(alignment: .leading, spacing: 14) {
-                HStack(alignment: .top, spacing: 12) {
-                    VStack(alignment: .leading, spacing: 4) {
-                        Text("Book visits faster")
-                            .font(.subheadline.weight(.semibold))
-                        Text("Add a phone number so your vet can confirm appointments by text.")
-                            .font(.footnote)
-                            .foregroundStyle(.secondary)
-                            .fixedSize(horizontal: false, vertical: true)
-                    }
-                    Spacer(minLength: 0)
-                    phoneArt
-                }
-                NavigationLink(value: SettingsPage.personalInfo) {
-                    Text("Add phone")
-                        .font(.subheadline.weight(.semibold))
-                        .foregroundStyle(.white)
-                        .frame(maxWidth: .infinity)
-                        .padding(.vertical, 10)
-                        .background(Theme.green, in: Capsule())
-                }
-                .buttonStyle(.plain)
-            }
-            .padding(14)
-        }
-    }
-
-    /// Teléfono pequeño con un mensaje, en los verdes de la marca.
-    private var phoneArt: some View {
-        RoundedRectangle(cornerRadius: 7, style: .continuous)
-            .fill(LinearGradient(colors: [Theme.green, Theme.greenDark], startPoint: .top, endPoint: .bottom))
-            .frame(width: 30, height: 54)
-            .overlay {
-                IconlyImage(.chat, style: .bold, size: 15)
-                    .foregroundStyle(.white)
-            }
-            .overlay(alignment: .topTrailing) {
-                Circle()
-                    .fill(Theme.greenLight)
-                    .overlay(Circle().strokeBorder(Theme.green, lineWidth: 1.5))
-                    .frame(width: 8, height: 8)
-                    .offset(x: 2, y: -2)
-            }
-            .rotationEffect(.degrees(8))
-            .padding(.trailing, 6)
-            .accessibilityHidden(true)
     }
 
     // MARK: - Mascotas y seguidos

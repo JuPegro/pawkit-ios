@@ -17,11 +17,21 @@ struct MyPetsSection: View {
                 .padding(.top, 24)
             } else {
                 ForEach(store.pets) { pet in
-                    PetRow(pet: pet)
+                    NavigationLink(value: SettingsPage.petDetail(pet.id)) {
+                        HStack {
+                            PetRow(pet: pet)
+                            Spacer()
+                            Image(systemName: "chevron.right")
+                                .font(.caption.weight(.bold))
+                                .foregroundStyle(.primary)
+                        }
                         .padding(14)
                         .frame(maxWidth: .infinity, alignment: .leading)
                         .background(Color(.systemBackground))
                         .cardStyle(cornerRadius: 20)
+                        .contentShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
+                    }
+                    .buttonStyle(.plain)
                         .contextMenu {
                             Button("Delete", systemImage: "trash", role: .destructive) {
                                 withAnimation { store.remove(pet) }

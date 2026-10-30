@@ -8,6 +8,15 @@ struct AddPetView: View {
     @Environment(PetStore.self) private var store
     @Environment(\.dismiss) private var dismiss
 
+    /// Con una mascota, el formulario la edita (llega lleno y guarda los cambios).
+    private let editingID: Pet.ID?
+    @State private var loaded = false
+    @State private var confirmsDelete = false
+
+    init(editing id: Pet.ID? = nil) {
+        editingID = id
+    }
+
     @State private var name = ""
     @State private var species: Species = .dog
     @State private var otherSpecies = ""
@@ -89,13 +98,15 @@ struct AddPetView: View {
 
                 saveButton
                     .padding(.top, 8)
+                deleteButton
             }
             .padding(16)
         }
         .background(Color(.systemGroupedBackground))
         .scrollDismissesKeyboard(.interactively)
         .reservesTabBarSpace()
-        .navigationTitle("New pet")
+        .navigationTitle(editingID == nil ? "New pet" : "Edit pet")
+        .onAppear(perform: loadForEditing)
         .navigationBarTitleDisplayMode(.inline)
         .toolbar(.visible, for: .navigationBar)
         // El visor ocupa toda la pantalla, como una página más (no es un modal).
@@ -389,7 +400,7 @@ struct AddPetView: View {
     /// Al final del formulario, no flotando.
     private var saveButton: some View {
         Button(action: save) {
-            Text("Save pet")
+            Text(editingID == nil ? "Save pet" : "Save changes")
                 .font(.headline)
                 .foregroundStyle(canSave ? .white : Color.secondary)
                 .frame(maxWidth: .infinity, minHeight: 50)
@@ -400,15 +411,62 @@ struct AddPetView: View {
         .disabled(!canSave)
     }
 
+    /// Solo al editar: eliminar la mascota, con confirmación anclada al botón.
+    @ViewBuilder private var deleteButton: some View {
+        if editingID != nil {
+            Button { confirmsDelete = true } label: {
+                Text("Delete pet")
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(.red)
+                    .frame(maxWidth: .infinity, minHeight: 44)
+            }
+            .buttonStyle(.plain)
+            .confirmationDialog("Delete \(name)?", isPresented: $confirmsDelete, titleVisibility: .visible) {
+                Button("Delete pet", role: .destructive, action: delete)
+            } message: {
+                Text("This can't be undone.")
+            }
+        }
+    }
+
     private func save() {
         let number = Double(weight.replacingOccurrences(of: ",", with: "."))
         let kilos = number.map { Self.usesPounds ? $0 * 0.453_592 : $0 }
-        store.add(Pet(name: trimmedName, species: species,
+        let pet = Pet(id: editingID ?? UUID(), name: trimmedName, species: species,
                       otherSpecies: species == .other ? otherSpecies.trimmingCharacters(in: .whitespaces) : "",
                       breed: breed.trimmingCharacters(in: .whitespaces),
                       birthDate: hasBirthDate ? birthDate : .now,
                       sex: sex, weightKg: kilos, isNeutered: isNeutered,
-                      microchip: microchip.trimmingCharacters(in: .whitespaces), media: media))
+                      microchip: microchip.trimmingCharacters(in: .whitespaces), media: media)
+        if editingID == nil { store.add(pet) } else { store.update(pet) }
+        dismiss()
+    }
+
+    /// Llena el formulario con la mascota que se edita (una sola vez).
+    private func loadForEditing() {
+        guard !loaded, let editingID, let pet = store.pets.first(where: { $0.id == editingID }) else { return }
+        loaded = true
+        name = pet.name
+        species = pet.species
+        otherSpecies = pet.otherSpecies
+        breed = pet.breed
+        sex = pet.sex
+        birthDate = pet.birthDate
+        hasBirthDate = true
+        if let kilos = pet.weightKg {
+            let value = Self.usesPounds ? kilos / 0.453_592 : kilos
+            weight = value.formatted(.number.precision(.fractionLength(0...1)))
+        }
+        isNeutered = pet.isNeutered
+        microchip = pet.microchip
+        media = pet.media
+    }
+
+    private func delete() {
+        guard let editingID, let pet = store.pets.first(where: { $0.id == editingID }) else { return }
+        pet.media.forEach { $0.deleteFile() }
+        store.remove(pet)
+        // Fuera del formulario y de la ficha, que ya no existe.
         dismiss()
     }
 }

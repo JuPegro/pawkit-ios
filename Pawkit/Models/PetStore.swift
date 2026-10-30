@@ -20,6 +20,11 @@ final class PetStore {
     func remove(_ pet: Pet) {
         pets.removeAll { $0.id == pet.id }
     }
+
+    func update(_ pet: Pet) {
+        guard let index = pets.firstIndex(where: { $0.id == pet.id }) else { return }
+        pets[index] = pet
+    }
 }
 
 extension PetStore {

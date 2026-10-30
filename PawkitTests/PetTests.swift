@@ -64,3 +64,17 @@ struct PetMediaTests {
         #expect(restored.media.map(\.id) == [first.id, second.id])
     }
 }
+
+struct PetStoreEditTests {
+    @Test func updateReplacesThePetWithTheSameID() {
+        let store = PetStore()
+        var pet = Pet(name: "Luna", species: .dog, breed: "", birthDate: .now)
+        store.add(pet)
+        pet.name = "Luna Mía"
+        pet.isNeutered = true
+        store.update(pet)
+        #expect(store.pets.count == 1)
+        #expect(store.pets.first?.name == "Luna Mía")
+        #expect(store.pets.first?.isNeutered == true)
+    }
+}
