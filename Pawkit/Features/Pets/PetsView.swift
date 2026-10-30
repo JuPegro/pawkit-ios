@@ -17,7 +17,8 @@ struct PetsView: View {
     @State private var segment: PetsSegment = .forYou
     @State private var searchText = ""
     @State private var isAddingPet = false
-    @State private var showsProfile = false
+    /// Ruta de navegación: el avatar empuja el Perfil y, desde él, sus páginas.
+    @State private var path = NavigationPath()
     @State private var openedPost: FeedPost.ID?
     @Namespace private var segmentIndicator
 
@@ -43,7 +44,7 @@ struct PetsView: View {
     }
 
     var body: some View {
-        NavigationStack {
+        NavigationStack(path: $path) {
             ScrollView {
                 VStack(spacing: 14) {
                     switch segment {
@@ -94,7 +95,7 @@ struct PetsView: View {
                     if let video = slide.video { LoopingVideoCache.shared.preload(video) }
                 }
             }
-            .navigationDestination(isPresented: $showsProfile) { ProfileView() }
+            .navigationDestination(for: SettingsPage.self) { $0.destination }
             .navigationDestination(item: $openedPost) { id in
                 if case .post(let post)? = FeedCatalog.items.first(where: { $0.id == id }),
                    let pet = post.pet, let profile = pet.profile {
@@ -111,7 +112,7 @@ struct PetsView: View {
 
     private var header: some View {
         HStack(spacing: 8) {
-            Button { showsProfile = true } label: { UserAvatar() }
+            Button { path.append(SettingsPage.profile) } label: { UserAvatar() }
                 .buttonStyle(.plain)
 
             HStack(spacing: 8) {

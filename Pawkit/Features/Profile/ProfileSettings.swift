@@ -1,8 +1,9 @@
 import SwiftUI
 
-/// Páginas de ajustes que se abren desde el Perfil.
+/// El Perfil y sus páginas de ajustes. Todo se abre por valor (en la ruta del NavigationStack):
+/// mezclar `navigationDestination(isPresented:)` con enlaces por valor dejaba los enlaces sin efecto.
 enum SettingsPage: Hashable {
-    case personalInfo, security, notifications, connections, privacy, language, support
+    case profile, personalInfo, security, notifications, connections, privacy, language, support
     #if DEBUG
     case development
     #endif
@@ -11,6 +12,7 @@ enum SettingsPage: Hashable {
 extension SettingsPage {
     @ViewBuilder var destination: some View {
         switch self {
+        case .profile: ProfileView()
         case .personalInfo: PersonalInfoView()
         case .security: SignInSecurityView()
         case .notifications: NotificationSettingsView()

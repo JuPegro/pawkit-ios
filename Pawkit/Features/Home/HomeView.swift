@@ -17,7 +17,8 @@ struct HomeView: View {
     #else
     @State private var showsAnatomy = false
     #endif
-    @State private var showsProfile = false
+    /// Ruta de navegación: el avatar empuja el Perfil y, desde él, sus páginas.
+    @State private var path = NavigationPath()
 
     private var query: String { searchText.trimmingCharacters(in: .whitespaces) }
 
@@ -62,7 +63,7 @@ struct HomeView: View {
     }
 
     var body: some View {
-        NavigationStack {
+        NavigationStack(path: $path) {
             ZStack {
                 mainContent
 
@@ -73,7 +74,7 @@ struct HomeView: View {
                 }
             }
             .navigationDestination(item: $openedProduct) { ProductDetailView(product: $0) }
-            .navigationDestination(isPresented: $showsProfile) { ProfileView() }
+            .navigationDestination(for: SettingsPage.self) { $0.destination }
             .fullScreenCover(isPresented: $showsAnatomy) {
                 AnatomyView()
             }
@@ -117,7 +118,7 @@ struct HomeView: View {
             // un menú con las dos opciones.
             if showsBodyAnalysis {
                 Menu {
-                    Button("Profile", systemImage: "person") { showsProfile = true }
+                    Button("Profile", systemImage: "person") { path.append(SettingsPage.profile) }
                     Button {
                         showsAnatomy = true
                     } label: {
@@ -127,7 +128,7 @@ struct HomeView: View {
                     UserAvatar(size: 38)
                 }
             } else {
-                Button { showsProfile = true } label: { UserAvatar(size: 38) }
+                Button { path.append(SettingsPage.profile) } label: { UserAvatar(size: 38) }
                     .buttonStyle(.plain)
             }
             Spacer()

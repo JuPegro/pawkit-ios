@@ -64,7 +64,6 @@ struct ProfileView: View {
         .toolbarBackground(.hidden, for: .navigationBar)
         .navigationBarTitleDisplayMode(.inline)
         .navigationDestination(item: $openedProduct) { ProductDetailView(product: $0) }
-        .navigationDestination(for: SettingsPage.self) { $0.destination }
         .sheet(isPresented: $isAddingPet) { AddPetView() }
         .confirmationDialog("Sign out of Pawkit?", isPresented: $confirmsSignOut, titleVisibility: .visible) {
             Button("Sign out", role: .destructive) {
@@ -86,7 +85,7 @@ struct ProfileView: View {
         NavigationLink(value: SettingsPage.personalInfo) {
             card {
                 HStack(spacing: 12) {
-                    UserAvatar(size: 36)
+                    UserAvatar(size: 40)
                     VStack(alignment: .leading, spacing: 2) {
                         Group {
                             if name.isEmpty { Text("Add your name") } else { Text(verbatim: name) }
@@ -104,7 +103,7 @@ struct ProfileView: View {
                         .foregroundStyle(.primary)
                 }
                 .padding(.horizontal, 14)
-                .padding(.vertical, 10)
+                .padding(.vertical, 14)
             }
         }
         .buttonStyle(.plain)
