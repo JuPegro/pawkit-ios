@@ -3,7 +3,8 @@ import SwiftUI
 /// Fondo de marca (login y splash). Forma → degradado → desenfoque: un arco blanco sobre
 /// franjas verdes, desenfocado.
 struct PawkitGradientBackground: View {
-    private static let greens: [Color] = [
+    /// Verdes de la marca (también se usan en otros degradados de la app).
+    static let greens: [Color] = [
         Color(red: 0.62, green: 0.86, blue: 0.80),
         Color(red: 0.80, green: 0.94, blue: 0.84),
         Color(red: 0.86, green: 0.95, blue: 0.68),

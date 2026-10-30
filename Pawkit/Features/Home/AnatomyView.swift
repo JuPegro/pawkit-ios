@@ -254,12 +254,17 @@ struct AnatomyCanvas: View {
                             laterality: target.laterality == .unspecified ? nil : target.laterality)?.status ?? .notAssessed
                         let selected = zone.region == selectedRegion && (selectedLaterality == .unspecified || selectedLaterality == target.laterality)
                         if selected || status != .notAssessed {
+                            // Degradado de la marca teñido por debajo del sombreado (multiply) y
+                            // recortado a la propia región: el desenfoque no se sale del borde.
                             AnatomyZoneShape(zone: zone)
-                                .fill(LinearGradient(colors: selected ? [Theme.green.opacity(0.30), Theme.green.opacity(0.48), Theme.greenDark.opacity(0.32)]
-                                      : [status.color.opacity(0.18), status.color.opacity(0.34)],
-                                      startPoint: .topLeading, endPoint: .bottomTrailing))
+                                .fill(selected
+                                      ? LinearGradient(colors: PawkitGradientBackground.greens,
+                                                       startPoint: .topLeading, endPoint: .bottomTrailing)
+                                      : LinearGradient(colors: [status.color.opacity(0.18), status.color.opacity(0.34)],
+                                                       startPoint: .topLeading, endPoint: .bottomTrailing))
+                                .blur(radius: 6)
+                                .mask(AnatomyZoneShape(zone: zone))
                                 .blendMode(.multiply)
-                                .blur(radius: 5)
                         }
                     }
                 }
