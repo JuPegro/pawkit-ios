@@ -44,16 +44,16 @@ struct HomeService: Identifiable {
 enum HomeCatalog {
     static let services: [HomeService] = [
         HomeService(category: .checkup, name: "Complete check-up", provider: "Dr. Ana Reyes",
-                    rating: 4.9, reviews: 583, distanceKm: 0.6, price: 30, photo: "max-portrait"),
+                    rating: 4.9, reviews: 583, distanceKm: 0.6, price: 30, photo: "service-checkup"),
         HomeService(category: .grooming, name: "Professional grooming", provider: "Happy Tails",
-                    rating: 4.8, reviews: 412, distanceKm: 1.2, price: 25, photo: "milo-brush"),
+                    rating: 4.8, reviews: 412, distanceKm: 1.2, price: 25, photo: "service-grooming"),
         HomeService(category: .walking, name: "Friendly dog walking", provider: "Carlos Méndez",
-                    rating: 4.8, reviews: 326, distanceKm: 1.6, price: 18, photo: "lola-harness"),
+                    rating: 4.8, reviews: 326, distanceKm: 1.6, price: 18, photo: "service-walking"),
         HomeService(category: .vaccines, name: "Puppy vaccine plan", provider: "VetPlus Piantini",
-                    rating: 4.7, reviews: 211, distanceKm: 2.3, price: 40, photo: "lola-portrait"),
+                    rating: 4.7, reviews: 211, distanceKm: 2.3, price: 40, photo: "service-vaccines"),
         HomeService(category: .daycare, name: "Pet daycare", provider: "Casa Peluda",
-                    rating: 4.6, reviews: 154, distanceKm: 3.1, price: 15, photo: "max-smile"),
+                    rating: 4.6, reviews: 154, distanceKm: 3.1, price: 15, photo: "service-daycare"),
         HomeService(category: .checkup, name: "Exotic pet check-up", provider: "Exotic Vet Naco",
-                    rating: 4.9, reviews: 98, distanceKm: 4.0, price: 35, photo: "kiwi-02"),
+                    rating: 4.9, reviews: 98, distanceKm: 4.0, price: 35, photo: "service-exotic"),
     ]
 }
