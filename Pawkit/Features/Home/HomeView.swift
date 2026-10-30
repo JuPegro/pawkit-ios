@@ -17,6 +17,8 @@ struct HomeView: View {
         NavigationStack(path: $path) {
             ScrollView {
                 VStack(alignment: .leading, spacing: 0) {
+                    header
+                        .padding(.bottom, 18)
                     petsBanner
                         .padding(.bottom, 20)
                     visits
@@ -27,12 +29,12 @@ struct HomeView: View {
                         .padding(.bottom, 32)
                     reminders
                 }
-                .padding(.horizontal, 20)
-                .padding(.top, 8)
+                .padding(.horizontal, 16)
+                .padding(.top, 4)
                 .padding(.bottom, 16)
             }
             .scrollIndicators(.hidden)
-            .background(Color(.systemGroupedBackground))
+            .background { BrandBackdrop().ignoresSafeArea() }
             .reservesTabBarSpace()
             .toolbar(.hidden, for: .navigationBar)
             .tabBarRoot(pushed: !path.isEmpty)
@@ -43,6 +45,27 @@ struct HomeView: View {
     private func tagStyle(for name: String) -> (fill: Color, text: Color) {
         let index = store.pets.firstIndex { $0.name == name } ?? (name == HomeAgenda.fallbackNames.1 ? 1 : 0)
         return Self.tagStyles[index % Self.tagStyles.count]
+    }
+
+    // MARK: - Encabezado
+
+    /// El mismo de la Tienda y Mascotas: avatar (abre el Perfil), logo y notificaciones.
+    private var header: some View {
+        HStack {
+            Button { path.append(SettingsPage.profile) } label: { UserAvatar(size: 38) }
+                .buttonStyle(.plain)
+            Spacer()
+            PawkitLogo(size: 30, dotColor: .white, showsMark: false,
+                       outline: AnyShapeStyle(LinearGradient(colors: [Theme.green, Theme.greenDark],
+                                                             startPoint: .top, endPoint: .bottom)))
+            Spacer()
+            IconlyImage(.notification, style: .bold, size: 20)
+                .foregroundStyle(.primary)
+                .frame(width: 38, height: 38)
+                .background(Color(.systemBackground))
+                .cardStyle(in: Circle(), border: .white, borderWidth: 1.5)
+                .accessibilityLabel(Text("Notifications"))
+        }
     }
 
     // MARK: - Mascotas
