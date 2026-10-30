@@ -50,10 +50,7 @@ struct ProfileView: View {
                     }
                     if !recentlyViewed.products.isEmpty { recentlyViewedSection }
                     settingsSection
-                    Text("Pawkit \(appVersion)")
-                        .font(.footnote)
-                        .foregroundStyle(.tertiary)
-                        .frame(maxWidth: .infinity)
+                    footer
                 }
                 .padding(.horizontal, 16)
                 .padding(.top, 12)
@@ -292,73 +289,95 @@ struct ProfileView: View {
 
     // MARK: - Ajustes
 
+    /// Una sola tarjeta con íconos sólidos y flechas; cerrar sesión va aparte, como texto.
     private var settingsSection: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            Text("Settings")
-                .font(.title2.weight(.bold))
+        VStack(spacing: 28) {
             card {
                 VStack(spacing: 0) {
-                    Toggle(isOn: $notificationsEnabled) { rowLabel(.notification, "Notifications") }
-                        .tint(Theme.green)
-                        .padding(.horizontal, 16)
-                        .padding(.vertical, 11)
+                    row("Personal information", icon: IconlyImage(.user, style: .bold, size: 22)) {
+                        isEditing = true
+                    }
                     divider
-                    row(.location, "Language", value: currentLanguage) {
+                    Toggle(isOn: $notificationsEnabled) {
+                        rowLabel("Notifications", icon: IconlyImage(.notification, style: .bold, size: 22))
+                    }
+                    .tint(Theme.green)
+                    .padding(.horizontal, 18)
+                    .frame(minHeight: 58)
+                    divider
+                    row("Language", value: currentLanguage,
+                        icon: Image(systemName: "globe.americas.fill").font(.system(size: 20))) {
                         if let url = URL(string: UIApplication.openSettingsURLString) { openURL(url) }
                     }
                     divider
-                    row(.chat, "Help & support") { openURL(Self.supportEmail) }
-                    divider
-                    row(.ticketStar, "Terms of Service") { openURL(LegalLinks.terms) }
-                    divider
-                    row(.shieldDone, "Privacy Policy") { openURL(LegalLinks.privacy) }
+                    row("Help & support", icon: IconlyImage(.chat, style: .bold, size: 22)) {
+                        openURL(Self.supportEmail)
+                    }
                 }
             }
-            Button(role: .destructive) { confirmsSignOut = true } label: {
-                card {
-                    Text("Sign out")
-                        .font(.headline)
-                        .foregroundStyle(.red)
-                        .frame(maxWidth: .infinity)
-                        .padding(.vertical, 16)
-                }
+            Button { confirmsSignOut = true } label: {
+                Label("Sign out", systemImage: "rectangle.portrait.and.arrow.right")
+                    .font(.headline)
+                    .foregroundStyle(.primary)
+                    .padding(.horizontal, 24)
+                    .padding(.vertical, 10)
+                    .contentShape(Capsule())
             }
             .buttonStyle(.plain)
         }
-        .padding(.top, 6)
+        .padding(.top, 10)
     }
 
     private var divider: some View {
-        Divider().padding(.leading, 52)
+        Divider().padding(.horizontal, 18)
     }
 
-    private func rowLabel(_ icon: Iconly, _ title: LocalizedStringKey) -> some View {
-        HStack(spacing: 14) {
-            IconlyImage(icon, size: 22)
-                .foregroundStyle(Theme.green)
+    private func rowLabel<Icon: View>(_ title: LocalizedStringKey, icon: Icon) -> some View {
+        HStack(spacing: 16) {
+            icon
+                .foregroundStyle(.primary)
+                .frame(width: 24)
             Text(title)
                 .foregroundStyle(.primary)
         }
     }
 
-    private func row(_ icon: Iconly, _ title: LocalizedStringKey, value: String? = nil,
-                     action: @escaping () -> Void) -> some View {
+    private func row<Icon: View>(_ title: LocalizedStringKey, value: String? = nil, icon: Icon,
+                                 action: @escaping () -> Void) -> some View {
         Button(action: action) {
             HStack {
-                rowLabel(icon, title)
+                rowLabel(title, icon: icon)
                 Spacer()
                 if let value {
                     Text(verbatim: value)
                         .foregroundStyle(.secondary)
                 }
-                IconlyImage(.chevronRight, size: 16)
-                    .foregroundStyle(.tertiary)
+                Image(systemName: "chevron.right")
+                    .font(.subheadline.weight(.bold))
+                    .foregroundStyle(.primary)
             }
-            .padding(.horizontal, 16)
-            .padding(.vertical, 15)
+            .padding(.horizontal, 18)
+            .frame(minHeight: 58)
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
+    }
+
+    /// Versión y enlaces legales subrayados.
+    private var footer: some View {
+        VStack(spacing: 12) {
+            Text("Version \(appVersion) (\(buildNumber))")
+            HStack(spacing: 24) {
+                Link("Terms of Service", destination: LegalLinks.terms)
+                Link("Privacy Policy", destination: LegalLinks.privacy)
+            }
+            .underline()
+        }
+        .font(.footnote)
+        .foregroundStyle(.secondary)
+        .tint(.secondary)
+        .frame(maxWidth: .infinity)
+        .padding(.top, 8)
     }
 
     // MARK: - Datos
@@ -370,6 +389,10 @@ struct ProfileView: View {
 
     private var appVersion: String {
         Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "1.0"
+    }
+
+    private var buildNumber: String {
+        Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? "1"
     }
 }
 

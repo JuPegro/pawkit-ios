@@ -3123,9 +3123,6 @@
         }
       }
     },
-    "Pawkit %@": {
-      "shouldTranslate": false
-    },
     "Perfect for indoor life": {
       "localizations": {
         "es": {
@@ -3582,16 +3579,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Servicios"
-          }
-        }
-      }
-    },
-    "Settings": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ajustes"
           }
         }
       }
@@ -4072,6 +4059,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Vacunas"
+          }
+        }
+      }
+    },
+    "Version %@ (%@)": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Versión %1$@ (%2$@)"
           }
         }
       }
