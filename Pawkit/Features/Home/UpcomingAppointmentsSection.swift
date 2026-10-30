@@ -8,17 +8,9 @@ struct UpcomingAppointmentsSection: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
             HStack(spacing: 12) {
-                HStack(spacing: 8) {
-                    Image(systemName: "calendar")
-                        .font(.system(size: 14, weight: .semibold))
-                        .foregroundStyle(Theme.greenDark)
-                        .frame(width: 30, height: 30)
-                        .background(Theme.greenLight, in: RoundedRectangle(cornerRadius: 9))
-                        .accessibilityHidden(true)
-                    Text("Upcoming appointments")
-                        .font(.headline)
-                        .accessibilityAddTraits(.isHeader)
-                }
+                Text("Upcoming appointments")
+                    .font(.headline)
+                    .accessibilityAddTraits(.isHeader)
                 Spacer(minLength: 8)
                 Button(action: onSeeAll) {
                     HStack(spacing: 4) {
