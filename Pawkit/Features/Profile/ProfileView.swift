@@ -182,8 +182,8 @@ struct ProfileView: View {
     }
 
     private var petsTile: some View {
-        // Sin mascotas, la tarjeta abre el formulario para agregar la primera.
-        NavigationLink(value: SettingsPage.addPet) {
+        // Sin mascotas abre el formulario para agregar la primera; con mascotas, su lista.
+        NavigationLink(value: pets.pets.isEmpty ? SettingsPage.addPet : SettingsPage.myPets) {
             tile("My Pets", detail: pets.pets.isEmpty ? Text("Add your first pet") : Text("\(pets.pets.count) pets")) {
                 ZStack(alignment: .leading) {
                     if pets.pets.isEmpty {
@@ -203,7 +203,6 @@ struct ProfileView: View {
             }
         }
         .buttonStyle(.plain)
-        .disabled(!pets.pets.isEmpty)
     }
 
     /// Personas con las que comparte sus mascotas; se gestionan en Información personal.

@@ -3,7 +3,8 @@ import SwiftUI
 /// Segmento "My Pets": las mascotas del usuario y el botón para agregar una.
 struct MyPetsSection: View {
     @Environment(PetStore.self) private var store
-    let onAdd: () -> Void
+    /// Sin acción, "Agregar mascota" abre el formulario por navegación.
+    var onAdd: (() -> Void)?
 
     var body: some View {
         VStack(spacing: 12) {
@@ -29,16 +30,25 @@ struct MyPetsSection: View {
                 }
             }
 
-            Button(action: onAdd) {
-                Label("Add pet", systemImage: "plus")
-                    .font(.headline)
-                    .foregroundStyle(.white)
-                    .frame(maxWidth: .infinity)
-                    .padding(.vertical, 14)
-                    .background(Theme.green, in: Capsule())
+            if let onAdd {
+                Button(action: onAdd) { addLabel }
+                    .buttonStyle(.plain)
+            } else {
+                NavigationLink(value: SettingsPage.addPet) { addLabel }
+                    .buttonStyle(.plain)
             }
-            .buttonStyle(.plain)
         }
+    }
+}
+
+extension MyPetsSection {
+    fileprivate var addLabel: some View {
+        Label("Add pet", systemImage: "plus")
+            .font(.headline)
+            .foregroundStyle(.white)
+            .frame(maxWidth: .infinity)
+            .padding(.vertical, 14)
+            .background(Theme.green, in: Capsule())
     }
 }
 
