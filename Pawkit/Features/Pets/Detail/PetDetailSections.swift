@@ -189,7 +189,7 @@ struct GallerySection: View {
                             .padding(14)
                     }
             case .photo(let name):
-                Color.clear.overlay { Image(name).resizable().scaledToFill() }
+                Color.clear.overlay { Image(name).resizable().scaledToFill().allowsHitTesting(false) }
             }
         }
         .frame(height: 440)
@@ -231,7 +231,7 @@ struct GallerySection: View {
         Color.clear
             .overlay {
                 if let poster = UIImage(named: "\(video)-poster.jpg") {
-                    Image(uiImage: poster).resizable().scaledToFill()
+                    Image(uiImage: poster).resizable().scaledToFill().allowsHitTesting(false)
                 }
             }
             .clipShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
@@ -246,7 +246,7 @@ struct GallerySection: View {
             .overlay {
                 Image(name)
                     .resizable()
-                    .scaledToFill()
+                    .scaledToFill().allowsHitTesting(false)
             }
             .clipShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
             .contentShape(RoundedRectangle(cornerRadius: 22, style: .continuous))

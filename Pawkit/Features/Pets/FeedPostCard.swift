@@ -155,10 +155,10 @@ struct FeedPostCard: View {
                 .overlay {
                     switch item {
                     case .photo(let name):
-                        Image(name).resizable().scaledToFill()
+                        Image(name).resizable().scaledToFill().allowsHitTesting(false)
                     case .video(let video):
                         if let poster = UIImage(named: "\(video)-poster.jpg") {
-                            Image(uiImage: poster).resizable().scaledToFill()
+                            Image(uiImage: poster).resizable().scaledToFill().allowsHitTesting(false)
                         }
                         Image(systemName: "play.fill")
                             .font(.title3)
@@ -170,6 +170,7 @@ struct FeedPostCard: View {
                 .clipShape(RoundedRectangle(cornerRadius: 24, style: .continuous))
                 .overlay(RoundedRectangle(cornerRadius: 24, style: .continuous)
                     .strokeBorder(.white.opacity(0.7), lineWidth: 1))
+                .contentShape(RoundedRectangle(cornerRadius: 24, style: .continuous))
         }
         .buttonStyle(.plain)
         .accessibilityLabel(Text(item.isVideo ? "Video" : "Photo"))
@@ -277,7 +278,7 @@ private struct FeedSlideView: View {
         if let video = slide.video {
             LoopingVideoView(resource: video, isPlaying: isPlaying)
         } else if let photo = slide.photo {
-            Color.clear.overlay { Image(photo).resizable().scaledToFill() }.clipped()
+            Color.clear.overlay { Image(photo).resizable().scaledToFill().allowsHitTesting(false) }.clipped()
         } else {
             illustration
         }

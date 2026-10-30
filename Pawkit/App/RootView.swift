@@ -19,6 +19,11 @@ struct RootView: View {
                         // El cambio de pestaña es instantáneo; solo la barra anima su indicador.
                         .animation(nil, value: selection)
                         .allowsHitTesting(isSelected)
+                        // `allowsHitTesting` no frena a los campos de texto nativos: un campo
+                        // invisible de otra pestaña se quedaba con el toque y el foco. La pestaña
+                        // activa va arriba y las demás quedan desactivadas.
+                        .disabled(!isSelected)
+                        .zIndex(isSelected ? 1 : 0)
                         .accessibilityHidden(!isSelected)
                         .environment(\.isTabActive, isSelected)
                 }

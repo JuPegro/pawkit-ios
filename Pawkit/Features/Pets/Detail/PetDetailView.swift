@@ -164,7 +164,7 @@ struct PetDetailView: View {
                                      isPlaying: heroOnScreen && isTabActive && scenePhase == .active)
                 } else if let photo = profile.photos.first {
                     // La foto rellena sin imponer su ancho (una foto horizontal ensancharía la página).
-                    Color.clear.overlay { Image(photo).resizable().scaledToFill() }
+                    Color.clear.overlay { Image(photo).resizable().scaledToFill().allowsHitTesting(false) }
                 }
             }
             .frame(height: Self.heroHeight)

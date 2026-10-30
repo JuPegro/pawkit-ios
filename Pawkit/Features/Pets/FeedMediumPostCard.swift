@@ -47,7 +47,7 @@ struct FeedMediumPostCard: View {
         if let video = post.slides.compactMap(\.video).first {
             LoopingVideoView(resource: video, isPlaying: isOnScreen && isTabActive && scenePhase == .active)
         } else if let photo = post.pet?.profile?.photos.first {
-            Color.clear.overlay { Image(photo).resizable().scaledToFill() }.clipped()
+            Color.clear.overlay { Image(photo).resizable().scaledToFill().allowsHitTesting(false) }.clipped()
         } else {
             LinearGradient(colors: post.slides.first?.colors ?? [Theme.green],
                            startPoint: .topLeading, endPoint: .bottomTrailing)

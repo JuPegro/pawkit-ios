@@ -154,7 +154,8 @@ struct ProductImage: View {
         Color.clear
             .overlay {
                 if let photo = product.photo {
-                    Image(photo).resizable().scaledToFill()
+                    // Sin toque: la foto rellena más allá del recuadro y taparía lo de alrededor.
+                    Image(photo).resizable().scaledToFill().allowsHitTesting(false)
                 } else {
                     ZStack {
                         product.tint.opacity(0.12)
