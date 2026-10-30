@@ -9,7 +9,7 @@ extension View {
     ) -> some View {
         clipShape(shape)
             .overlay(shape.strokeBorder(border, lineWidth: borderWidth))
-            .shadow(color: .black.opacity(0.06), radius: 12, y: 4)
+            .shadow(color: .black.opacity(0.03), radius: 10, y: 3)
     }
 
     func cardStyle(cornerRadius: CGFloat) -> some View {

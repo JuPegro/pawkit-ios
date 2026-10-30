@@ -309,7 +309,7 @@ struct ProfileView: View {
                 settingsLink(.support, "Support", symbol: "questionmark.bubble.fill")
             }
             Button { confirmsSignOut = true } label: {
-                Label("Sign out", systemImage: "rectangle.portrait.and.arrow.right")
+                Text("Sign out")
                     .font(.subheadline.weight(.semibold))
                     .foregroundStyle(.primary)
                     .padding(.horizontal, 24)
