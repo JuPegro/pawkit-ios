@@ -93,7 +93,8 @@ struct PetsView: View {
                 if case .post(let post)? = FeedCatalog.items.first(where: { $0.id == id }),
                    let pet = post.pet, let profile = pet.profile {
                     PetDetailView(pet: pet, profile: profile,
-                                  coverVideo: post.slides.compactMap(\.video).first)
+                                  coverVideo: post.slides.compactMap(\.video).first,
+                                  postVideos: post.slides.compactMap(\.video))
                 }
             }
             .sheet(isPresented: $isAddingPet) {

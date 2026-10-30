@@ -98,41 +98,83 @@ struct OverviewSection: View {
 
 struct GallerySection: View {
     let profile: AdoptionProfile
+    /// Otros videos de la mascota (los de su publicación) que también van en la galería.
+    var extraVideos: [String] = []
 
     @State private var videoOnScreen = false
     @State private var viewerStart: MediaViewer.Start?
     @Environment(\.isTabActive) private var isTabActive
     @Environment(\.scenePhase) private var scenePhase
 
-    /// Lo mismo que muestra la galería, en el mismo orden, para el visor a pantalla completa.
+    /// Miniaturas visibles: como máximo 5 (mínimo 4); el resto se ve en el visor.
+    private static let maxTiles = 5
+
+    /// Todas las fotos y videos, en el orden del visor. Las primeras 5 llenan las miniaturas.
     private var media: [GalleryMedia] {
         var items = profile.photos.prefix(3).map(GalleryMedia.photo)
         if let video = profile.playVideo { items.append(.video(video)) }
         items += profile.photos.dropFirst(3).map(GalleryMedia.photo)
+        for video in extraVideos where !items.contains(.video(video)) {
+            items.append(.video(video))
+        }
         return items
     }
 
     var body: some View {
+        let media = media
+        let hidden = media.count - Self.maxTiles
         VStack(spacing: 10) {
-            HStack(spacing: 10) {
-                photo(profile.photos[0])
+            if media.count >= 3 {
+                HStack(spacing: 10) {
+                    tile(media, 0)
+                        .frame(height: 320)
+                    VStack(spacing: 10) {
+                        tile(media, 1)
+                        tile(media, 2)
+                    }
                     .frame(height: 320)
-                    .onTapGesture { open(.photo(profile.photos[0])) }
-                VStack(spacing: 10) {
-                    photo(profile.photos[1])
-                        .onTapGesture { open(.photo(profile.photos[1])) }
-                    photo(profile.photos[2])
-                        .onTapGesture { open(.photo(profile.photos[2])) }
                 }
-                .frame(height: 320)
             }
 
-            if let video = profile.playVideo {
+            if media.count > 3 {
+                featured(media[3], in: media)
+            }
+
+            if media.count > 4 {
+                tile(media, 4, cornerRadius: 28)
+                    .frame(height: 230)
+                    .overlay {
+                        if hidden > 0 {
+                            ZStack {
+                                Color.black.opacity(0.45)
+                                Text(verbatim: "+\(hidden)")
+                                    .font(.system(size: 44, weight: .bold, design: .rounded))
+                            }
+                            .allowsHitTesting(false)
+                        }
+                    }
+                    .overlay(alignment: .bottomLeading) {
+                        if hidden <= 0 { caption(profile.lastPhotoCaption) }
+                    }
+                    .clipShape(RoundedRectangle(cornerRadius: 28, style: .continuous))
+                    .accessibilityLabel(hidden > 0 ? Text("\(hidden) more") : Text("Photo"))
+            }
+        }
+        .foregroundStyle(.white)
+        .fullScreenCover(item: $viewerStart) { start in
+            MediaViewer(media: media, index: start.index)
+        }
+    }
+
+    /// Pieza grande de la galería: si es video se reproduce; si es foto, se ve fija.
+    @ViewBuilder
+    private func featured(_ item: GalleryMedia, in media: [GalleryMedia]) -> some View {
+        Group {
+            switch item {
+            case .video(let video):
                 LoopingVideoView(resource: video,
                                  isPlaying: videoOnScreen && isTabActive && scenePhase == .active
                                      && viewerStart == nil)
-                    .frame(height: 440)
-                    .frame(maxWidth: .infinity)
                     .overlay(alignment: .topLeading) {
                         Text("Video")
                             .font(.caption.weight(.bold))
@@ -143,32 +185,57 @@ struct GallerySection: View {
                             .background(.black.opacity(0.45), in: Capsule())
                             .padding(14)
                     }
-                    .overlay(alignment: .bottomLeading) {
-                        caption(profile.playCaption)
-                    }
-                    .clipShape(RoundedRectangle(cornerRadius: 28, style: .continuous))
-                    .tracksOnScreen($videoOnScreen, threshold: 0.4)
-                    .contentShape(Rectangle())
-                    .onTapGesture { open(.video(video)) }
+            case .photo(let name):
+                Color.clear.overlay { Image(name).resizable().scaledToFill() }
             }
-
-            photo(profile.photos[3])
-                .frame(height: 230)
-                .overlay(alignment: .bottomLeading) {
-                    caption(profile.lastPhotoCaption)
-                }
-                .clipShape(RoundedRectangle(cornerRadius: 28, style: .continuous))
-                .onTapGesture { open(.photo(profile.photos[3])) }
         }
-        .foregroundStyle(.white)
-        .fullScreenCover(item: $viewerStart) { start in
-            MediaViewer(media: media, index: start.index)
+        .frame(height: 440)
+        .frame(maxWidth: .infinity)
+        .overlay(alignment: .bottomLeading) {
+            caption(profile.playCaption)
         }
+        .clipShape(RoundedRectangle(cornerRadius: 28, style: .continuous))
+        .tracksOnScreen($videoOnScreen, threshold: 0.4)
+        .contentShape(Rectangle())
+        .onTapGesture { open(at: 3) }
     }
 
-    private func open(_ item: GalleryMedia) {
-        guard let index = media.firstIndex(of: item) else { return }
+    /// Miniatura: foto, o la portada de un video con un ícono de reproducir.
+    private func tile(_ media: [GalleryMedia], _ index: Int, cornerRadius: CGFloat = 22) -> some View {
+        Group {
+            switch media[index] {
+            case .photo(let name):
+                photo(name)
+            case .video(let video):
+                photo(posterName: video)
+                    .overlay {
+                        Image(systemName: "play.fill")
+                            .font(.title3)
+                            .frame(width: 44, height: 44)
+                            .background(.black.opacity(0.4), in: Circle())
+                    }
+            }
+        }
+        .clipShape(RoundedRectangle(cornerRadius: cornerRadius, style: .continuous))
+        .onTapGesture { open(at: index) }
+    }
+
+    private func open(at index: Int) {
         viewerStart = MediaViewer.Start(index: index)
+    }
+
+    private func photo(posterName video: String) -> some View {
+        Color.clear
+            .overlay {
+                if let poster = UIImage(named: "\(video)-poster.jpg") {
+                    Image(uiImage: poster).resizable().scaledToFill()
+                }
+            }
+            .clipShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
+            .contentShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
+            .accessibilityElement()
+            .accessibilityLabel(Text("Video"))
+            .accessibilityAddTraits(.isButton)
     }
 
     private func photo(_ name: String) -> some View {

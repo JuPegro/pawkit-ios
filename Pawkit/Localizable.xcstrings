@@ -77,6 +77,16 @@
         }
       }
     },
+    "%lld more": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld más"
+          }
+        }
+      }
+    },
     "%lld of %lld current": {
       "localizations": {
         "es": {

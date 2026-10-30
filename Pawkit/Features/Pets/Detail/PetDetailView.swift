@@ -34,6 +34,8 @@ struct PetDetailView: View {
     let pet: FeedPet
     let profile: AdoptionProfile
     let coverVideo: String?
+    /// Todos los videos de la publicación, para la galería.
+    var postVideos: [String] = []
 
     @State private var isSaved = false
     @State private var applicationStarted = false
@@ -90,7 +92,7 @@ struct PetDetailView: View {
                     VStack(spacing: 28) {
                         OverviewSection(pet: pet, profile: profile)
                             .id(Section.overview)
-                        GallerySection(profile: profile)
+                        GallerySection(profile: profile, extraVideos: postVideos)
                             .id(Section.gallery)
                         VStack(spacing: 16) {
                             AccordionGroup {
