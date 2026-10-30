@@ -18,7 +18,15 @@ extension SettingsPage {
         case .petDetail(let id): MyPetDetailView(petID: id)
         case .editPet(let id): AddPetView(editing: id)
         case .myPets:
-            SettingsScreen(title: "My Pets") { MyPetsSection() }
+            SettingsScreen(title: "My Pets") { MyPetsSection(showsAddButton: false) }
+                .toolbar {
+                    ToolbarItem(placement: .topBarTrailing) {
+                        NavigationLink(value: SettingsPage.addPet) {
+                            Image(systemName: "plus")
+                        }
+                        .accessibilityLabel(Text("Add pet"))
+                    }
+                }
         case .security: SignInSecurityView()
         case .notifications: NotificationSettingsView()
         case .connections: ConnectionsView()
