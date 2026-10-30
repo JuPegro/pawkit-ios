@@ -733,6 +733,16 @@
         }
       }
     },
+    "Allow Pawkit to use the camera in Settings.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Permite que Pawkit use la cámara en Ajustes."
+          }
+        }
+      }
+    },
     "Allow notifications": {
       "localizations": {
         "es": {
@@ -1196,6 +1206,26 @@
         }
       }
     },
+    "Camera access is off": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El acceso a la cámara está desactivado"
+          }
+        }
+      }
+    },
+    "Camera not available": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cámara no disponible"
+          }
+        }
+      }
+    },
     "Cancel": {
       "localizations": {
         "es": {
@@ -1326,6 +1356,16 @@
         }
       }
     },
+    "Center your pet in the frame. Hold steady.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Centra a tu mascota en el marco. Mantén el teléfono quieto."
+          }
+        }
+      }
+    },
     "Change photo": {
       "localizations": {
         "es": {
@@ -1352,6 +1392,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Hijo o hija"
+          }
+        }
+      }
+    },
+    "Choose from library": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elegir de la galería"
           }
         }
       }
@@ -2146,6 +2196,16 @@
         }
       }
     },
+    "Flash": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Flash"
+          }
+        }
+      }
+    },
     "Flea shampoo 500 ml": {
       "localizations": {
         "es": {
@@ -2919,6 +2979,16 @@
         }
       }
     },
+    "Looks good?": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Se ve bien?"
+          }
+        }
+      }
+    },
     "Loves a nap in the grass": {
       "localizations": {
         "es": {
@@ -3599,6 +3669,16 @@
         }
       }
     },
+    "Open Settings": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abrir Ajustes"
+          }
+        }
+      }
+    },
     "Open profile": {
       "localizations": {
         "es": {
@@ -3785,6 +3865,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Guardería"
+          }
+        }
+      }
+    },
+    "Pet photo": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Foto de la mascota"
           }
         }
       }
@@ -4205,6 +4295,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Restablecer datos del perfil"
+          }
+        }
+      }
+    },
+    "Retake": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Repetir"
           }
         }
       }
@@ -4739,12 +4839,32 @@
         }
       }
     },
+    "Switch camera": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cambiar cámara"
+          }
+        }
+      }
+    },
     "Tail": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
             "value": "Cola"
+          }
+        }
+      }
+    },
+    "Take photo": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tomar foto"
           }
         }
       }
@@ -4965,6 +5085,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "De cabeza"
+          }
+        }
+      }
+    },
+    "Use photo": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Usar foto"
           }
         }
       }
@@ -5215,6 +5345,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ya puedes ayudar a cuidar sus mascotas."
+          }
+        }
+      }
+    },
+    "You can still choose a photo from your library.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Igual puedes elegir una foto de tu galería."
           }
         }
       }

@@ -20,6 +20,7 @@ struct AddPetView: View {
     @State private var microchip = ""
     @State private var photoItem: PhotosPickerItem?
     @State private var photo: Data?
+    @State private var showsCamera = false
     @State private var editsBirthDate = false
     @FocusState private var focused: Field?
 
@@ -94,13 +95,28 @@ struct AddPetView: View {
         .navigationBarTitleDisplayMode(.inline)
         .toolbar(.visible, for: .navigationBar)
         .onChange(of: photoItem) { loadPhoto() }
+        // El visor ocupa toda la pantalla, como una página más (no es un modal).
+        .navigationDestination(isPresented: $showsCamera) {
+            PetCameraView { data in withAnimation(.snappy) { photo = data } }
+        }
         .sheet(isPresented: $editsBirthDate) { birthDateSheet }
     }
 
     // MARK: - Foto
 
+    /// Al tocar la foto: tomarla con el visor, elegirla de la galería o quitarla.
     private var photoPicker: some View {
-        PhotosPicker(selection: $photoItem, matching: .images) {
+        Menu {
+            Button("Take photo", systemImage: "camera") { showsCamera = true }
+            PhotosPicker(selection: $photoItem, matching: .images) {
+                Label("Choose from library", systemImage: "photo.on.rectangle")
+            }
+            if photo != nil {
+                Button("Remove photo", systemImage: "trash", role: .destructive) {
+                    withAnimation(.snappy) { photo = nil }
+                }
+            }
+        } label: {
             ZStack {
                 if let photo, let image = UIImage(data: photo) {
                     Image(uiImage: image)
