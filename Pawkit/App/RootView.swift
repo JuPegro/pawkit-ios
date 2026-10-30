@@ -39,7 +39,7 @@ struct RootView: View {
     @ViewBuilder
     private func content(for tab: AppTab) -> some View {
         switch tab {
-        case .home: ShopHomeView()
+        case .home: HomeView()
         case .pets: PetsView()
         case .appointments: AppointmentsView()
         case .profile: ProfileView()

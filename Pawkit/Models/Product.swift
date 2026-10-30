@@ -17,38 +17,7 @@ struct Product: Identifiable, Hashable {
     }
 }
 
-struct Coupon: Identifiable, Hashable {
-    let id = UUID()
-    let discount: Decimal
-    let minimumOrder: Decimal
-}
-
-enum ShopCategory: String, CaseIterable, Identifiable {
-    case explore, sale, dogs, cats, birds, health, toys
-
-    var id: String { rawValue }
-
-    var title: LocalizedStringResource {
-        switch self {
-        case .explore: "Explore"
-        case .sale: "11.11 Sale"
-        case .dogs: "Dogs"
-        case .cats: "Cats"
-        case .birds: "Birds"
-        case .health: "Health"
-        case .toys: "Toys"
-        }
-    }
-}
-
 enum ShopCatalog {
-    static let coupons = [
-        Coupon(discount: 300, minimumOrder: 1_500),
-        Coupon(discount: 600, minimumOrder: 3_000),
-        Coupon(discount: 1_200, minimumOrder: 6_000),
-        Coupon(discount: 2_000, minimumOrder: 10_000),
-    ]
-
     static let deals = [
         Product(name: String(localized: "Premium adult dog food 15 kg"), price: 3_450, originalPrice: 4_900,
                 rating: 4.8, sold: 1_240, symbol: "dog.fill", tint: .orange),

@@ -197,26 +197,6 @@
         }
       }
     },
-    "11.11 Sale": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ofertas 11.11"
-          }
-        }
-      }
-    },
-    "3 for RD$499": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "3 por RD$499"
-          }
-        }
-      }
-    },
     "A large cage and daily time out of it": {
       "localizations": {
         "es": {
@@ -273,16 +253,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Agrega tu primera mascota para tener su historial en un solo lugar."
-          }
-        }
-      }
-    },
-    "Adopt": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Adopta"
           }
         }
       }
@@ -487,16 +457,6 @@
         }
       }
     },
-    "Birds": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Aves"
-          }
-        }
-      }
-    },
     "Birth date": {
       "localizations": {
         "es": {
@@ -533,6 +493,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Pareja de conejos unidos"
+          }
+        }
+      }
+    },
+    "Book now": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reservar"
           }
         }
       }
@@ -787,16 +757,6 @@
         }
       }
     },
-    "Claim all: %@": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Reclamar todos: %@"
-          }
-        }
-      }
-    },
     "Clean": {
       "localizations": {
         "es": {
@@ -867,6 +827,16 @@
         }
       }
     },
+    "Complete check-up": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chequeo completo"
+          }
+        }
+      }
+    },
     "Conditions on file": {
       "localizations": {
         "es": {
@@ -903,16 +873,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Hora del sofá"
-          }
-        }
-      }
-    },
-    "Coupons claimed!": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "¡Cupones reclamados!"
           }
         }
       }
@@ -1017,12 +977,12 @@
         }
       }
     },
-    "Dog food": {
+    "Dog walking": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Alimento para perros"
+            "value": "Paseos"
           }
         }
       }
@@ -1147,12 +1107,12 @@
         }
       }
     },
-    "Explore": {
+    "Exotic pet check-up": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Explorar"
+            "value": "Consulta de mascotas exóticas"
           }
         }
       }
@@ -1277,22 +1237,12 @@
         }
       }
     },
-    "Free shipping": {
+    "Friendly dog walking": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Envío gratis"
-          }
-        }
-      }
-    },
-    "From RD$1,500": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Desde RD$1,500"
+            "value": "Paseos para tu perro"
           }
         }
       }
@@ -1333,6 +1283,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Toma los premios de tu mano con cuidado"
+          }
+        }
+      }
+    },
+    "Get 20% off": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "20% de descuento"
           }
         }
       }
@@ -1393,6 +1353,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Plumas verdes, frente azul"
+          }
+        }
+      }
+    },
+    "Grooming": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grooming"
           }
         }
       }
@@ -1757,16 +1727,6 @@
         }
       }
     },
-    "Low prices": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Precios bajos"
-          }
-        }
-      }
-    },
     "Maine Coon mix": {
       "localizations": {
         "es": {
@@ -1843,6 +1803,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Conoce a %1$@, un %2$@ que busca hogar en %3$@. Lo encontré en Pawkit."
+          }
+        }
+      }
+    },
+    "Menu": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Menú"
           }
         }
       }
@@ -2047,6 +2017,16 @@
         }
       }
     },
+    "New": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nuevo"
+          }
+        }
+      }
+    },
     "New pet": {
       "localizations": {
         "es": {
@@ -2127,22 +2107,22 @@
         }
       }
     },
-    "OFF": {
+    "Notifications": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "OFF"
+            "value": "Notificaciones"
           }
         }
       }
     },
-    "On orders from RD$500": {
+    "On your first vet visit": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "En pedidos desde RD$500"
+            "value": "En tu primera consulta"
           }
         }
       }
@@ -2257,22 +2237,22 @@
         }
       }
     },
+    "Pet daycare": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guardería"
+          }
+        }
+      }
+    },
     "Pets": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
             "value": "Mascotas"
-          }
-        }
-      }
-    },
-    "Pharmacy": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Farmacia"
           }
         }
       }
@@ -2327,16 +2307,6 @@
         }
       }
     },
-    "Points": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Puntos"
-          }
-        }
-      }
-    },
     "Polyomavirus (avian)": {
       "localizations": {
         "es": {
@@ -2367,6 +2337,16 @@
         }
       }
     },
+    "Professional grooming": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grooming profesional"
+          }
+        }
+      }
+    },
     "Profile": {
       "localizations": {
         "es": {
@@ -2387,12 +2367,12 @@
         }
       }
     },
-    "RD$100 gift": {
+    "Puppy vaccine plan": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "RD$100 de regalo"
+            "value": "Plan de vacunas para cachorros"
           }
         }
       }
@@ -2447,32 +2427,12 @@
         }
       }
     },
-    "Sale starts: Nov 1, 00:00": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "La venta empieza: 1 nov, 00:00"
-          }
-        }
-      }
-    },
     "Save": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
             "value": "Guardar"
-          }
-        }
-      }
-    },
-    "Save on food ›": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ahorra en alimento ›"
           }
         }
       }
@@ -2497,6 +2457,16 @@
         }
       }
     },
+    "Scan": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escanear"
+          }
+        }
+      }
+    },
     "Screens on windows and balconies": {
       "localizations": {
         "es": {
@@ -2513,6 +2483,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Buscar"
+          }
+        }
+      }
+    },
+    "Search for a service": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buscar un servicio"
           }
         }
       }
@@ -2757,32 +2737,12 @@
         }
       }
     },
-    "Today's deals": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ofertas del día"
-          }
-        }
-      }
-    },
     "Total": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
             "value": "Total"
-          }
-        }
-      }
-    },
-    "Toys": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Juguetes"
           }
         }
       }
@@ -2827,32 +2787,12 @@
         }
       }
     },
-    "UP TO": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "HASTA"
-          }
-        }
-      }
-    },
     "Upside down": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
             "value": "De cabeza"
-          }
-        }
-      }
-    },
-    "Use": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Usar"
           }
         }
       }
@@ -2897,16 +2837,6 @@
         }
       }
     },
-    "Vet chat": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Consulta"
-          }
-        }
-      }
-    },
     "Vet check-up": {
       "localizations": {
         "es": {
@@ -2923,6 +2853,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Video"
+          }
+        }
+      }
+    },
+    "View all": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ver todo"
           }
         }
       }
@@ -3027,32 +2967,22 @@
         }
       }
     },
+    "by %@": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "por %@"
+          }
+        }
+      }
+    },
     "more": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
             "value": "más"
-          }
-        }
-      }
-    },
-    "orders %@+": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "pedidos %@+"
-          }
-        }
-      }
-    },
-    "· %@ sold": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "· %@ vendidos"
           }
         }
       }
