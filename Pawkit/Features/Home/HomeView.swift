@@ -6,6 +6,7 @@ import SwiftUI
 struct HomeView: View {
     @Environment(PetStore.self) private var store
     @State private var path = NavigationPath()
+    @AppStorage(UserProfile.nameKey) private var fullName = ""
 
     /// Etiqueta de cada mascota: verde claro y menta, alternados.
     private static let tagStyles: [(fill: Color, text: Color)] = [
@@ -18,7 +19,9 @@ struct HomeView: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 0) {
                     header
-                        .padding(.bottom, 18)
+                        .padding(.bottom, 16)
+                    greeting
+                        .padding(.bottom, 16)
                     petsBanner
                         .padding(.bottom, 20)
                     visits
@@ -65,6 +68,20 @@ struct HomeView: View {
                 .background(Color(.systemBackground))
                 .cardStyle(in: Circle(), border: .white, borderWidth: 1.5)
                 .accessibilityLabel(Text("Notifications"))
+        }
+    }
+
+    /// "Hola, Juan" con el primer nombre del perfil y una línea debajo.
+    private var greeting: some View {
+        let firstName = UserProfile.splitName(fullName).first
+        return VStack(alignment: .leading, spacing: 2) {
+            Group {
+                if firstName.isEmpty { Text("Hi") } else { Text("Hi, \(firstName)") }
+            }
+            .font(.title3.weight(.semibold))
+            Text("Everything your pets need")
+                .font(.subheadline)
+                .foregroundStyle(.secondary)
         }
     }
 

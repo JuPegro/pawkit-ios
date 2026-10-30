@@ -2136,6 +2136,16 @@
         }
       }
     },
+    "Everything your pets need": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Todo lo que tus mascotas necesitan"
+          }
+        }
+      }
+    },
     "Exotic pet check-up": {
       "localizations": {
         "es": {
@@ -2692,6 +2702,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Aquí con Sofía, voluntaria del refugio"
+          }
+        }
+      }
+    },
+    "Hi": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hola"
+          }
+        }
+      }
+    },
+    "Hi, %@": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hola, %@"
           }
         }
       }
