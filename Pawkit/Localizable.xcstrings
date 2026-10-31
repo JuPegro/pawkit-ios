@@ -6492,6 +6492,16 @@
         }
       }
     },
+    "Your %@ for %@ is confirmed.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tu %1$@ de %2$@ está confirmado."
+          }
+        }
+      }
+    },
     "Your cart is empty": {
       "localizations": {
         "es": {
@@ -6528,6 +6538,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tu veterinario usa estos datos para contactarte sobre tus citas."
+          }
+        }
+      }
+    },
+    "annual check-up": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "chequeo anual"
           }
         }
       }

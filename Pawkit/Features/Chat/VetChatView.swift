@@ -40,6 +40,17 @@ struct ChatUpdate: Identifiable, Equatable {
     var seen = true
     /// Mensaje de estado de la veterinaria: la mascota pasó a esta etapa.
     var stage: CareStage?
+    /// Confirmación de la cita que envía la clínica.
+    var confirmation: VisitConfirmation?
+}
+
+/// Cita confirmada por la clínica: dónde, para quién y cuándo.
+struct VisitConfirmation: Equatable {
+    let clinic: String
+    let address: String
+    let distance: String
+    let visit: String
+    let date: Date
 }
 
 /// Etapas de la mascota en la clínica durante la cita.
@@ -114,7 +125,13 @@ struct VetChatView: View {
                     }
                     ForEach(visibleUpdates) { update in
                         Group {
-                            if let stage = update.stage { statusMessage(stage, date: update.date) } else { card(update) }
+                            if let confirmation = update.confirmation {
+                                confirmationCard(confirmation, sent: update.date)
+                            } else if let stage = update.stage {
+                                statusMessage(stage, date: update.date)
+                            } else {
+                                card(update)
+                            }
                         }
                         .id(update.id)
                     }
@@ -201,6 +218,43 @@ struct VetChatView: View {
     }
 
     // MARK: - Publicaciones
+
+    /// Confirmación de la cita, como la de la referencia: clínica, dirección, mensaje y fecha.
+    private func confirmationCard(_ confirmation: VisitConfirmation, sent: Date) -> some View {
+        VStack(alignment: .leading, spacing: 10) {
+            HStack(spacing: 10) {
+                Image(systemName: "cross.case.fill")
+                    .font(.system(size: 18))
+                    .foregroundStyle(.white)
+                    .frame(width: 42, height: 42)
+                    .background(LinearGradient(colors: [Theme.green, Theme.greenDark],
+                                               startPoint: .topLeading, endPoint: .bottomTrailing), in: Circle())
+                    .accessibilityHidden(true)
+                VStack(alignment: .leading, spacing: 1) {
+                    Text(verbatim: confirmation.clinic)
+                        .font(.subheadline.weight(.semibold))
+                    Text(verbatim: "\(confirmation.address) · \(confirmation.distance)")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                }
+            }
+            Text("Your \(Text(verbatim: confirmation.visit)) for \(Text(verbatim: petName)) is confirmed.")
+                .font(.subheadline)
+                .fixedSize(horizontal: false, vertical: true)
+            HStack(alignment: .firstTextBaseline) {
+                Text(confirmation.date, format: .dateTime.weekday(.wide).month(.wide).day().hour().minute())
+                    .font(.footnote.weight(.semibold))
+                Spacer(minLength: 8)
+                Text(sent, format: .dateTime.hour().minute())
+                    .font(.caption2)
+                    .foregroundStyle(.secondary)
+            }
+        }
+        .padding(14)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(Theme.greenLight.opacity(0.75), in: RoundedRectangle(cornerRadius: 20, style: .continuous))
+        .accessibilityElement(children: .combine)
+    }
 
     /// Aviso de la veterinaria cuando la mascota cambia de etapa, centrado y discreto.
     private func statusMessage(_ stage: CareStage, date: Date) -> some View {
@@ -655,6 +709,9 @@ struct VetChatView: View {
         func ago(_ minutes: Double) -> Date { now.addingTimeInterval(-minutes * 60) }
         let report = ChatSamples.labReport(for: petName)
         var items = [
+            ChatUpdate(author: vet, date: ago(60 * 26), confirmation: VisitConfirmation(
+                clinic: "Pawkit Animal Hospital", address: "Av. Winston Churchill 95", distance: "1.2 km",
+                visit: String(localized: "annual check-up"), date: ago(195))),
             ChatUpdate(author: vet, date: ago(190), stage: .checkedIn),
             ChatUpdate(author: vet,
                        text: String(localized: "\(petName) checked in and is calm. We'll start the exam shortly."),
