@@ -59,6 +59,8 @@ struct BookAppointmentView: View {
     @State private var day: Date?
     @State private var time: Int?
     @State private var booked = false
+    /// Alto del contenido del paso: la hoja mide eso (más el botón), no toda la pantalla.
+    @State private var contentHeight: CGFloat = 460
 
     private static let hours = [8, 9, 10, 11, 13, 14, 15, 16, 17, 18, 19, 20]
 
@@ -102,7 +104,12 @@ struct BookAppointmentView: View {
             .padding(.top, 14)
             .animation(.snappy, value: step)
             .animation(.snappy, value: booked)
+            .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { height in
+                withAnimation(.snappy) { contentHeight = height }
+            }
         }
+        // Alto justo: el contenido, el botón de abajo y la agarradera.
+        .presentationDetents([.height(contentHeight + (booked ? 24 : 96))])
         .scrollIndicators(.hidden)
         .background(Color(.systemGroupedBackground))
         .safeAreaInset(edge: .bottom, spacing: 0) { if !booked { bottomButton } }

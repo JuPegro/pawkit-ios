@@ -84,7 +84,6 @@ struct HomeView: View {
                     showsBooking = false
                     path.append(SettingsPage.chat(vet: "Dr. Ana Reyes", petName: petName))
                 }
-                .presentationDetents([.large])
                 .presentationDragIndicator(.visible)
                 .presentationCornerRadius(36)
             }
