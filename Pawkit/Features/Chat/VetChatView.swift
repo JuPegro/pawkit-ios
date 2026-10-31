@@ -1,4 +1,5 @@
 import AVKit
+import PDFKit
 import PhotosUI
 import QuickLook
 import SwiftUI
@@ -9,6 +10,21 @@ enum ChatContent: Equatable {
     case video(PetMedia)
     case document(url: URL, name: String, size: Int64)
     case audio(url: URL, duration: TimeInterval)
+    case diagnosis(Diagnosis)
+}
+
+/// Diagnóstico que envía el veterinario: qué tiene, qué encontró, el plan y los medicamentos.
+struct Diagnosis: Equatable {
+    struct Medication: Equatable {
+        let name: String
+        let dose: String
+    }
+
+    let title: String
+    let findings: [String]
+    let plan: String
+    let medications: [Medication]
+    var followUp: Date?
 }
 
 /// Publicación del hilo de una cita: un avance del veterinario o algo que subió el dueño.
@@ -330,58 +346,15 @@ struct VetChatView: View {
             .buttonStyle(.plain)
             .accessibilityLabel(Text("Video"))
         case .document(let url, let name, let size):
-            Button { previewDocument = url } label: {
-                HStack(spacing: 12) {
-                    Image(systemName: "doc.text.fill")
-                        .font(.title3)
-                        .foregroundStyle(Theme.green)
-                        .frame(width: 44, height: 44)
-                        .background(Theme.greenLight, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
-                    VStack(alignment: .leading, spacing: 2) {
-                        Text(verbatim: name)
-                            .font(.subheadline.weight(.semibold))
-                            .foregroundStyle(.primary)
-                            .lineLimit(1)
-                        Text(Int64(size), format: .byteCount(style: .file))
-                            .font(.caption)
-                            .foregroundStyle(.secondary)
-                    }
-                    Spacer()
-                    Image(systemName: "chevron.right")
-                        .font(.caption.weight(.bold))
-                        .foregroundStyle(.secondary)
-                }
-                .padding(12)
-                .background(Color(.secondarySystemBackground), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
-                .padding(.horizontal, 14)
-            }
-            .buttonStyle(.plain)
+            DocumentPreview(url: url, name: name, size: size) { previewDocument = url }
+                .padding(.horizontal, 10)
         case .audio(let url, let duration):
-            Button { player.toggle(url) } label: {
-                HStack(spacing: 12) {
-                    Image(systemName: player.playingURL == url ? "pause.fill" : "play.fill")
-                        .font(.subheadline)
-                        .foregroundStyle(.white)
-                        .frame(width: 38, height: 38)
-                        .background(Theme.green, in: Circle())
-                    HStack(spacing: 3) {
-                        ForEach(0..<24, id: \.self) { index in
-                            Capsule()
-                                .fill(Theme.green.opacity(0.7))
-                                .frame(width: 3, height: CGFloat([8, 14, 20, 12, 18, 10, 22, 16, 9][index % 9]))
-                        }
-                    }
-                    Spacer()
-                    Text(Duration.seconds(duration), format: .time(pattern: .minuteSecond))
-                        .font(.caption.monospacedDigit())
-                        .foregroundStyle(.secondary)
-                }
-                .padding(12)
-                .background(Color(.secondarySystemBackground), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+            VoiceNoteView(url: url, duration: duration, player: player)
                 .padding(.horizontal, 14)
-            }
-            .buttonStyle(.plain)
-            .accessibilityLabel(Text("Voice note"))
+                .padding(.top, 2)
+        case .diagnosis(let diagnosis):
+            DiagnosisView(diagnosis: diagnosis)
+                .padding(.horizontal, 14)
         }
     }
 
@@ -489,49 +462,261 @@ struct VetChatView: View {
 
     // MARK: - Ejemplo
 
-    /// Avances de ejemplo del veterinario sobre la mascota de la cita.
+    /// Avances de ejemplo: estados, foto, video, nota de voz, informe PDF, diagnóstico y algún
+    /// mensaje del dueño, para ver todos los tipos en el hilo.
     private func loadDemo() {
         guard updates.isEmpty else { return }
         let now = Date.now
         func ago(_ minutes: Double) -> Date { now.addingTimeInterval(-minutes * 60) }
+        let report = ChatSamples.labReport(for: petName)
         var items = [
-            ChatUpdate(author: vet, date: ago(181), stage: .checkedIn),
+            ChatUpdate(author: vet, date: ago(190), stage: .checkedIn),
             ChatUpdate(author: vet,
                        text: String(localized: "\(petName) checked in and is calm. We'll start the exam shortly."),
-                       date: ago(180)),
+                       date: ago(188)),
+            ChatUpdate(author: nil, text: String(localized: "Thank you! He hasn't eaten much since yesterday."),
+                       date: ago(185)),
+            ChatUpdate(author: vet, date: ago(150), stage: .exam),
             ChatUpdate(author: "Dr. Luis Mejía",
                        text: String(localized: "Blood test results are in. Everything looks within the normal range."),
-                       attachment: Self.demoReport(for: petName).map { .document(url: $0.url, name: $0.name, size: $0.size) },
+                       attachment: report.map { .document(url: $0.url, name: $0.name, size: $0.size) },
                        date: ago(120)),
-            ChatUpdate(author: vet, date: ago(60), stage: .treatment),
-            ChatUpdate(author: vet, date: ago(5), stage: .recovery),
+            ChatUpdate(author: vet,
+                       text: String(localized: "Here's what we found and the plan."),
+                       attachment: .diagnosis(Diagnosis(
+                           title: String(localized: "Mild gastritis"),
+                           findings: [String(localized: "Slight dehydration"),
+                                      String(localized: "Tender stomach on palpation"),
+                                      String(localized: "Normal temperature (38.6 °C)")],
+                           plan: String(localized: "IV fluids today, soft food for 5 days and a recheck next week."),
+                           medications: [.init(name: "Maropitant", dose: String(localized: "1 tablet daily · 3 days")),
+                                         .init(name: "Omeprazole", dose: String(localized: "½ tablet before breakfast · 5 days"))],
+                           followUp: Calendar.current.date(byAdding: .day, value: 7, to: now))),
+                       date: ago(95)),
+            ChatUpdate(author: vet, date: ago(70), stage: .treatment),
         ]
+        if let voice = ChatSamples.voiceNote() {
+            items.append(ChatUpdate(author: vet, attachment: .audio(url: voice, duration: 9), date: ago(40)))
+        }
+        items.append(ChatUpdate(author: vet, date: ago(6), stage: .recovery))
         var recovery = ChatUpdate(author: vet,
                                   text: String(localized: "\(petName) is feeling better. Still in recovery and under supervision. We're giving pain relief and soft food."),
                                   date: ago(4), reaction: "❤️")
         if let photo = pet?.photo { recovery.attachment = .photo(photo) }
         items.append(recovery)
         updates = items
-    }
-
-    /// PDF de ejemplo con resultados, para mostrar cómo se ve un documento del veterinario.
-    private static func demoReport(for petName: String) -> (url: URL, name: String, size: Int64)? {
-        let name = String(localized: "Blood test – \(petName).pdf")
-        let url = URL.temporaryDirectory.appending(path: name)
-        let renderer = UIGraphicsPDFRenderer(bounds: CGRect(x: 0, y: 0, width: 612, height: 792))
-        try? renderer.writePDF(to: url) { context in
-            context.beginPage()
-            let title = String(localized: "Blood test results – \(petName)") as NSString
-            title.draw(at: CGPoint(x: 48, y: 56), withAttributes: [.font: UIFont.boldSystemFont(ofSize: 22)])
-            let body = String(localized: "All values within the normal range.") as NSString
-            body.draw(at: CGPoint(x: 48, y: 100), withAttributes: [.font: UIFont.systemFont(ofSize: 15)])
+        // El video se copia del paquete y se le saca la portada en segundo plano.
+        Task {
+            let resource = pet?.species == .dog ? "max-play" : "milo-play"
+            guard let video = await ChatSamples.video(named: resource) else { return }
+            let clip = ChatUpdate(author: vet, text: String(localized: "A short video from this morning's walk around the ward."),
+                                  attachment: .video(video), date: ago(25))
+            withAnimation(.snappy) {
+                let index = updates.firstIndex { $0.date > clip.date } ?? updates.endIndex
+                updates.insert(clip, at: index)
+            }
         }
-        let size = (try? FileManager.default.attributesOfItem(atPath: url.path)[.size] as? Int64) ?? 0
-        return size > 0 ? (url, name, size) : nil
     }
 }
 
 #Preview {
     NavigationStack { VetChatView(vet: "Dr. Ana Reyes", petName: "Milo") }
         .environment(PetStore.preview)
+}
+
+// MARK: - Piezas del hilo
+
+/// Nota de voz como en WhatsApp: reproducir, onda que se llena con el avance, tiempo y velocidad.
+private struct VoiceNoteView: View {
+    let url: URL
+    let duration: TimeInterval
+    let player: VoicePlayer
+
+    private static let bars: [CGFloat] = [6, 10, 16, 12, 20, 14, 8, 18, 22, 12, 9, 16, 24, 14, 10, 18, 12, 8, 14, 20, 10, 16, 12, 7, 11, 15]
+
+    var body: some View {
+        TimelineView(.animation(minimumInterval: 0.1, paused: player.playingURL != url)) { _ in
+            let progress = player.progress(of: url)
+            let isPlaying = player.playingURL == url
+            HStack(spacing: 10) {
+                Button { player.toggle(url) } label: {
+                    Image(systemName: isPlaying ? "pause.fill" : "play.fill")
+                        .font(.system(size: 16, weight: .bold))
+                        .foregroundStyle(.white)
+                        .frame(width: 40, height: 40)
+                        .background(Theme.green, in: Circle())
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel(Text(isPlaying ? "Pause" : "Play"))
+
+                VStack(alignment: .leading, spacing: 4) {
+                    HStack(alignment: .center, spacing: 2.5) {
+                        ForEach(Self.bars.indices, id: \.self) { index in
+                            let played = Double(index) / Double(Self.bars.count) < progress
+                            Capsule()
+                                .fill(played ? Theme.green : Color(.systemGray3))
+                                .frame(width: 3, height: Self.bars[index])
+                        }
+                    }
+                    .frame(height: 24)
+                    Text(Duration.seconds(isPlaying ? player.elapsed(of: url) : duration),
+                         format: .time(pattern: .minuteSecond))
+                        .font(.caption2.monospacedDigit())
+                        .foregroundStyle(.secondary)
+                }
+
+                Button(action: player.cycleRate) {
+                    Text(verbatim: player.rate == 1 ? "1×" : (player.rate == 1.5 ? "1.5×" : "2×"))
+                        .font(.caption.weight(.bold))
+                        .foregroundStyle(Theme.greenDark)
+                        .frame(width: 38, height: 26)
+                        .background(Theme.greenLight, in: Capsule())
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel(Text("Playback speed"))
+            }
+        }
+        .accessibilityElement(children: .contain)
+        .accessibilityLabel(Text("Voice note"))
+    }
+}
+
+/// Documento como vista previa: la primera página del PDF y debajo nombre, páginas y tamaño.
+private struct DocumentPreview: View {
+    let url: URL
+    let name: String
+    let size: Int64
+    let open: () -> Void
+
+    @State private var thumbnail: UIImage?
+    @State private var pages = 0
+
+    var body: some View {
+        Button(action: open) {
+            VStack(alignment: .leading, spacing: 0) {
+                Color(.secondarySystemBackground)
+                    .frame(height: 150)
+                    .overlay(alignment: .top) {
+                        if let thumbnail {
+                            Image(uiImage: thumbnail)
+                                .resizable()
+                                .scaledToFill()
+                                .frame(height: 150, alignment: .top)
+                                .clipped()
+                        } else {
+                            Image(systemName: "doc.richtext").font(.largeTitle).foregroundStyle(.tertiary)
+                                .frame(maxHeight: .infinity)
+                        }
+                    }
+                    .clipped()
+                HStack(spacing: 10) {
+                    Text(verbatim: url.pathExtension.uppercased())
+                        .font(.caption2.weight(.heavy))
+                        .foregroundStyle(.white)
+                        .frame(width: 34, height: 34)
+                        .background(Color(red: 0.86, green: 0.27, blue: 0.22),
+                                    in: RoundedRectangle(cornerRadius: 8, style: .continuous))
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(verbatim: name)
+                            .font(.subheadline.weight(.semibold))
+                            .lineLimit(1)
+                        Group {
+                            if pages > 0 {
+                                Text("\(pages) pages · \(Text(size, format: .byteCount(style: .file)))")
+                            } else {
+                                Text(size, format: .byteCount(style: .file))
+                            }
+                        }
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                    }
+                    Spacer(minLength: 0)
+                }
+                .padding(10)
+                .background(Color(.tertiarySystemBackground))
+            }
+            .foregroundStyle(.primary)
+            .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
+            .overlay(RoundedRectangle(cornerRadius: 14, style: .continuous)
+                .strokeBorder(Color(.systemGray4).opacity(0.7), lineWidth: 1))
+        }
+        .buttonStyle(.plain)
+        .frame(width: 270)
+        .task {
+            guard let document = PDFDocument(url: url) else { return }
+            pages = document.pageCount
+            thumbnail = document.page(at: 0)?.thumbnail(of: CGSize(width: 540, height: 700), for: .mediaBox)
+        }
+    }
+}
+
+/// Tarjeta del diagnóstico: título, hallazgos, plan, medicamentos y control.
+private struct DiagnosisView: View {
+    let diagnosis: Diagnosis
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            HStack(spacing: 8) {
+                Image(systemName: "stethoscope")
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(Theme.green)
+                    .frame(width: 32, height: 32)
+                    .background(Theme.greenLight, in: Circle())
+                VStack(alignment: .leading, spacing: 1) {
+                    Text("Diagnosis")
+                        .font(.caption2.weight(.bold))
+                        .textCase(.uppercase)
+                        .foregroundStyle(.secondary)
+                    Text(verbatim: diagnosis.title)
+                        .font(.headline)
+                }
+            }
+            section("Findings") {
+                ForEach(diagnosis.findings, id: \.self) { finding in
+                    Label {
+                        Text(verbatim: finding)
+                    } icon: {
+                        Circle().fill(Theme.green).frame(width: 5, height: 5)
+                    }
+                    .font(.footnote)
+                }
+            }
+            section("Plan") {
+                Text(verbatim: diagnosis.plan).font(.footnote)
+            }
+            section("Medications") {
+                ForEach(diagnosis.medications, id: \.name) { med in
+                    HStack(alignment: .firstTextBaseline) {
+                        Image(systemName: "pills").font(.caption).foregroundStyle(Theme.green)
+                        VStack(alignment: .leading, spacing: 1) {
+                            Text(verbatim: med.name).font(.footnote.weight(.semibold))
+                            Text(verbatim: med.dose).font(.caption).foregroundStyle(.secondary)
+                        }
+                    }
+                }
+            }
+            if let followUp = diagnosis.followUp {
+                Label {
+                    Text("Recheck \(Text(followUp, format: .dateTime.weekday(.wide).day().month(.abbreviated)))")
+                } icon: {
+                    IconlyImage(.calendar, style: .bold, size: 14)
+                }
+                .font(.footnote.weight(.semibold))
+                .foregroundStyle(Theme.greenDark)
+                .padding(.horizontal, 10)
+                .padding(.vertical, 6)
+                .background(Theme.greenLight, in: Capsule())
+            }
+        }
+        .padding(12)
+        .frame(width: 262, alignment: .leading)
+        .background(Color(.secondarySystemBackground), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+    }
+
+    private func section<Content: View>(_ title: LocalizedStringKey, @ViewBuilder content: () -> Content) -> some View {
+        VStack(alignment: .leading, spacing: 4) {
+            Text(title).font(.caption.weight(.semibold)).foregroundStyle(.secondary)
+            content()
+        }
+    }
 }
