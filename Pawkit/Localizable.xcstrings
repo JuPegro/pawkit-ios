@@ -7,6 +7,9 @@
     " ": {
       "shouldTranslate": false
     },
+    "%@ %@": {
+      "shouldTranslate": false
+    },
     "%@ %@ since last month": {
       "localizations": {
         "es": {
@@ -47,22 +50,22 @@
         }
       }
     },
+    "%@ is %@": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ %2$@"
+          }
+        }
+      }
+    },
     "%@ is feeling better. Still in recovery and under supervision. We're giving pain relief and soft food.": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
             "value": "%@ se siente mejor. Sigue en recuperación y bajo supervisión. Le damos analgésicos y comida blanda."
-          }
-        }
-      }
-    },
-    "%@ is now in %@": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%1$@ pasó a %2$@"
           }
         }
       }
@@ -6115,12 +6118,32 @@
         }
       }
     },
+    "being examined": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "está en examen"
+          }
+        }
+      }
+    },
     "by %@": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
             "value": "por %@"
+          }
+        }
+      }
+    },
+    "checked in": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ingresó"
           }
         }
       }
@@ -6176,12 +6199,42 @@
         }
       }
     },
+    "in treatment": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "está en tratamiento"
+          }
+        }
+      }
+    },
     "more": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
             "value": "más"
+          }
+        }
+      }
+    },
+    "ready for pickup": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "está listo para recoger"
+          }
+        }
+      }
+    },
+    "recovering": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "se está recuperando"
           }
         }
       }

@@ -39,6 +39,18 @@ enum CareStage: Int, CaseIterable {
         case .ready: "Ready"
         }
     }
+
+    /// Frase del aviso de estado, con la etapa resaltada.
+    func message(for pet: String) -> Text {
+        let name = Text(verbatim: pet)
+        return switch self {
+        case .checkedIn: Text("\(name) \(Text("checked in").fontWeight(.semibold))")
+        case .exam: Text("\(name) is \(Text("being examined").fontWeight(.semibold))")
+        case .treatment: Text("\(name) is \(Text("in treatment").fontWeight(.semibold))")
+        case .recovery: Text("\(name) is \(Text("recovering").fontWeight(.semibold))")
+        case .ready: Text("\(name) is \(Text("ready for pickup").fontWeight(.semibold))")
+        }
+    }
 }
 
 /// Hilo de una cita, como Gemma Vet: el veterinario publica avances de la mascota (foto, video,
@@ -146,7 +158,7 @@ struct VetChatView: View {
     private func statusMessage(_ stage: CareStage, date: Date) -> some View {
         HStack(spacing: 6) {
             Circle().fill(Theme.green).frame(width: 7, height: 7)
-            Text("\(Text(verbatim: petName)) is now in \(Text(stage.title).fontWeight(.semibold))")
+            stage.message(for: petName)
                 .foregroundStyle(Theme.greenDark)
             Text(verbatim: "·").foregroundStyle(.tertiary)
             Text(date, format: .relative(presentation: .named))
@@ -171,28 +183,30 @@ struct VetChatView: View {
             } else {
                 authorAvatar(update.author ?? "")
             }
-            VStack(alignment: .leading, spacing: 0) {
-                if let author = update.author {
-                    Text(verbatim: author)
-                        .font(.caption.weight(.semibold))
-                        .foregroundStyle(Theme.greenDark)
-                        .padding(.horizontal, 14)
-                        .padding(.top, 10)
-                        .padding(.bottom, update.attachment == nil ? 2 : 10)
-                }
-                if let attachment = update.attachment {
-                    attachmentView(attachment)
-                        .padding(.top, mine ? 4 : 0)
-                }
-                if let text = update.text {
-                    Text(verbatim: text)
-                        .font(.subheadline)
-                        .fixedSize(horizontal: false, vertical: true)
-                        .padding(.horizontal, 14)
-                        .padding(.top, update.attachment == nil && mine ? 10 : 8)
+            // La hora va a la derecha sin estirar la burbuja: la burbuja mide lo que su contenido.
+            VStack(alignment: .trailing, spacing: 0) {
+                VStack(alignment: .leading, spacing: 0) {
+                    if let author = update.author {
+                        Text(verbatim: author)
+                            .font(.caption.weight(.semibold))
+                            .foregroundStyle(Theme.greenDark)
+                            .padding(.horizontal, 14)
+                            .padding(.top, 10)
+                            .padding(.bottom, update.attachment == nil ? 2 : 10)
+                    }
+                    if let attachment = update.attachment {
+                        attachmentView(attachment)
+                            .padding(.top, mine ? 4 : 0)
+                    }
+                    if let text = update.text {
+                        Text(verbatim: text)
+                            .font(.subheadline)
+                            .fixedSize(horizontal: false, vertical: true)
+                            .padding(.horizontal, 14)
+                            .padding(.top, update.attachment == nil && mine ? 10 : 8)
+                    }
                 }
                 HStack(spacing: 4) {
-                    Spacer(minLength: 0)
                     Text(update.date, format: .dateTime.hour().minute())
                         .font(.caption2)
                     if mine {
@@ -204,13 +218,12 @@ struct VetChatView: View {
                     }
                 }
                 .opacity(0.6)
-                .padding(.horizontal, 14)
+                .padding(.leading, 14)
+                .padding(.trailing, mine ? 12 : 14)
                 .padding(.top, 4)
-                .padding(.bottom, 8)
+                .padding(.bottom, 9)
             }
             .foregroundStyle(mine ? Color.white : .primary)
-            .frame(maxWidth: 290, alignment: .leading)
-            .fixedSize(horizontal: update.attachment == nil, vertical: false)
             .background(mine ? AnyShapeStyle(Theme.green) : AnyShapeStyle(Color(.systemBackground)), in: shape)
             .clipShape(shape)
             .cardStyle(in: shape, border: mine ? .clear : Color(.systemGray4).opacity(0.7))
@@ -240,6 +253,8 @@ struct VetChatView: View {
             .overlay(alignment: mine ? .topTrailing : .topLeading) {
                 if reacting == update.id { reactionBar(for: update).offset(y: -50) }
             }
+            // Después del fondo: la burbuja abraza su contenido y solo se limita el ancho máximo.
+            .frame(maxWidth: 290, alignment: mine ? .trailing : .leading)
             if !mine { Spacer(minLength: 24) }
         }
         .zIndex(reacting == update.id ? 1 : 0)
