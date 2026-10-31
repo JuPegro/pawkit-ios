@@ -77,6 +77,9 @@ struct VetChatView: View {
     let petName: String
 
     @Environment(PetStore.self) private var store
+    /// El hilo es grupal: veterinarios, el dueño y sus co-dueños.
+    @AppStorage(CoOwnerList.key) private var coOwnerList = CoOwnerList()
+    @State private var showsMembers = false
     @State private var updates: [ChatUpdate] = []
     @State private var draft = ""
     /// Publicación con la barra de reacciones abierta.
@@ -119,6 +122,10 @@ struct VetChatView: View {
             }
         }
         .background(Color(.systemGroupedBackground))
+        .safeAreaInset(edge: .top, spacing: 0) {
+            if showsMembers { membersStrip.transition(.move(edge: .top).combined(with: .opacity)) }
+        }
+        .animation(.snappy, value: showsMembers)
         .safeAreaInset(edge: .bottom, spacing: 0) { composer }
         .navigationBarTitleDisplayMode(.inline)
         .toolbar(.visible, for: .navigationBar)
@@ -128,15 +135,21 @@ struct VetChatView: View {
                     Text(verbatim: petName)
                         .font(.subheadline.weight(.semibold))
                         .foregroundStyle(.primary)
-                    Text("With \(vet)")
+                    Button { showsMembers.toggle() } label: {
+                        HStack(spacing: 3) {
+                            Text("\(vet) · \(members.count) members")
+                            Image(systemName: "chevron.down")
+                                .font(.system(size: 8, weight: .bold))
+                                .rotationEffect(.degrees(showsMembers ? 180 : 0))
+                        }
                         .font(.caption)
                         .foregroundStyle(.secondary)
+                    }
+                    .buttonStyle(.plain)
                 }
             }
             ToolbarItem(placement: .topBarTrailing) {
-                if let pet {
-                    PetAvatar(pet: pet, size: 36)
-                }
+                authorAvatar(vet, size: 36)
             }
         }
         .onAppear(perform: loadDemo)
@@ -203,10 +216,21 @@ struct VetChatView: View {
             VStack(alignment: .trailing, spacing: 0) {
                 VStack(alignment: .leading, spacing: 0) {
                     if let author = update.author {
-                        Text(verbatim: author)
-                            .font(.caption.weight(.semibold))
-                            .foregroundStyle(Theme.greenDark)
-                            .padding(.horizontal, 14)
+                        HStack(spacing: 6) {
+                            Text(verbatim: author)
+                                .font(.caption.weight(.semibold))
+                                .foregroundStyle(color(of: author))
+                            if isVet(author) {
+                                Text("Vet")
+                                    .font(.system(size: 9, weight: .bold))
+                                    .textCase(.uppercase)
+                                    .foregroundStyle(Theme.greenDark)
+                                    .padding(.horizontal, 5)
+                                    .padding(.vertical, 1.5)
+                                    .background(Theme.greenLight, in: Capsule())
+                            }
+                        }
+                        .padding(.horizontal, 14)
                             .padding(.top, 10)
                             .padding(.bottom, update.attachment == nil ? 2 : 10)
                     }
@@ -278,14 +302,73 @@ struct VetChatView: View {
         .transition(.move(edge: .bottom).combined(with: .opacity))
     }
 
-    private func authorAvatar(_ name: String) -> some View {
-        Text(verbatim: UserProfile.initials(from: name.replacingOccurrences(of: "Dr. ", with: "")))
-            .font(.caption2.weight(.bold))
-            .foregroundStyle(.white)
-            .frame(width: 30, height: 30)
-            .background(LinearGradient(colors: [Theme.green, Theme.greenDark],
-                                       startPoint: .topLeading, endPoint: .bottomTrailing), in: Circle())
-            .accessibilityHidden(true)
+    /// Foto del veterinario si hay (de muestra, local), o sus iniciales; co-dueños con su color.
+    private func authorAvatar(_ name: String, size: CGFloat = 30) -> some View {
+        Group {
+            if let photo = Self.vetPhotos[name].flatMap({ UIImage(named: $0) }) {
+                Image(uiImage: photo).resizable().scaledToFill()
+            } else {
+                Text(verbatim: UserProfile.initials(from: name.replacingOccurrences(of: "Dr. ", with: "")))
+                    .font(.system(size: size * 0.36, weight: .bold))
+                    .foregroundStyle(.white)
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    .background(isVet(name)
+                                ? AnyShapeStyle(LinearGradient(colors: [Theme.green, Theme.greenDark],
+                                                               startPoint: .topLeading, endPoint: .bottomTrailing))
+                                : AnyShapeStyle(color(of: name).gradient))
+            }
+        }
+        .frame(width: size, height: size)
+        .clipShape(Circle())
+        .accessibilityHidden(true)
+    }
+
+    /// Fotos de los veterinarios de ejemplo (assets locales, sin subir al repo).
+    private static let vetPhotos = ["Dr. Ana Reyes": "service-checkup"]
+
+    // MARK: - Integrantes
+
+    /// Co-dueños en el grupo (como mucho 3 en el ejemplo).
+    private var coOwners: [CoOwner] { Array(coOwnerList.items.prefix(3)) }
+
+    private var vets: [String] { [vet, "Dr. Luis Mejía"] }
+
+    /// Veterinarios, tú y los co-dueños.
+    private var members: [String] { vets + [String(localized: "You")] + coOwners.map(\.name) }
+
+    private func isVet(_ name: String) -> Bool { name.hasPrefix("Dr.") }
+
+    /// Veterinarios en verde oscuro; cada co-dueño con su color.
+    private func color(of name: String) -> Color {
+        coOwners.first { $0.name == name }?.color ?? Theme.greenDark
+    }
+
+    private var membersStrip: some View {
+        ScrollView(.horizontal) {
+            HStack(spacing: 14) {
+                ForEach(members, id: \.self) { name in
+                    VStack(spacing: 4) {
+                        if name == String(localized: "You") {
+                            UserAvatar(size: 40)
+                        } else {
+                            authorAvatar(name, size: 40)
+                        }
+                        Text(verbatim: name.replacingOccurrences(of: "Dr. ", with: ""))
+                            .font(.caption2.weight(.medium))
+                            .lineLimit(1)
+                        Text(isVet(name) ? "Vet" : (name == String(localized: "You") ? "Owner" : "Co-owner"))
+                            .font(.system(size: 9))
+                            .foregroundStyle(.secondary)
+                    }
+                    .frame(width: 64)
+                }
+            }
+            .padding(.horizontal, 16)
+            .padding(.vertical, 10)
+        }
+        .scrollIndicators(.hidden)
+        .background(Color(.systemBackground))
+        .overlay(alignment: .bottom) { Divider() }
     }
 
     /// Barra de emojis sobre la publicación; tocar el mismo otra vez lo quita.
@@ -495,6 +578,13 @@ struct VetChatView: View {
                        date: ago(95)),
             ChatUpdate(author: vet, date: ago(70), stage: .treatment),
         ]
+        let family = coOwners
+        if let first = family.first {
+            items.append(ChatUpdate(author: first.name,
+                                    text: String(localized: "Can he drink water normally?"), date: ago(65)))
+            items.append(ChatUpdate(author: vet,
+                                    text: String(localized: "Yes, small amounts every hour is perfect."), date: ago(62)))
+        }
         if let voice = ChatSamples.voiceNote() {
             items.append(ChatUpdate(author: vet, attachment: .audio(url: voice, duration: 9), date: ago(40)))
         }
@@ -504,6 +594,11 @@ struct VetChatView: View {
                                   date: ago(4), reaction: "❤️")
         if let photo = pet?.photo { recovery.attachment = .photo(photo) }
         items.append(recovery)
+        if family.count > 1 {
+            items.append(ChatUpdate(author: family[1].name,
+                                    text: String(localized: "Great news! I can pick him up after work."),
+                                    date: ago(3), reaction: "👍"))
+        }
         updates = items
         // El video se copia del paquete y se le saca la portada en segundo plano.
         Task {
