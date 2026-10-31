@@ -7,6 +7,7 @@ import SwiftUI
 struct HomeView: View {
     @Environment(PetStore.self) private var store
     @State private var path = NavigationPath()
+    @State private var showsBooking = false
     @State private var showsAppointments = false
     @AppStorage(UserProfile.nameKey) private var fullName = ""
 
@@ -77,6 +78,16 @@ struct HomeView: View {
             .toolbar(.hidden, for: .navigationBar)
             .tabBarRoot(pushed: !path.isEmpty)
             .navigationDestination(for: SettingsPage.self) { $0.destination }
+            // Reservar es una hoja, como la referencia; al terminar puede abrir el chat.
+            .sheet(isPresented: $showsBooking) {
+                BookAppointmentView { petName in
+                    showsBooking = false
+                    path.append(SettingsPage.chat(vet: "Dr. Ana Reyes", petName: petName))
+                }
+                .presentationDetents([.large])
+                .presentationDragIndicator(.visible)
+                .presentationCornerRadius(36)
+            }
             .sheet(isPresented: $showsAppointments) {
                 UpcomingAppointmentsView(visits: HomeAgenda.visits(for: store.pets), pets: store.pets)
             }
@@ -261,7 +272,7 @@ struct HomeView: View {
     // MARK: - Reservar y accesos
 
     private var bookCard: some View {
-        BookAppointmentCard { path.append(SettingsPage.book) }
+        BookAppointmentCard { showsBooking = true }
     }
 
     private var quickActions: some View {

@@ -3,7 +3,7 @@ import SwiftUI
 /// El Perfil y sus páginas de ajustes. Todo se abre por valor (en la ruta del NavigationStack):
 /// mezclar `navigationDestination(isPresented:)` con enlaces por valor dejaba los enlaces sin efecto.
 enum SettingsPage: Hashable {
-    case profile, personalInfo, addPet, myPets, book, chat(vet: String, petName: String), petDetail(Pet.ID), editPet(Pet.ID), security, notifications, connections, privacy, language, support
+    case profile, personalInfo, addPet, myPets, chat(vet: String, petName: String), petDetail(Pet.ID), editPet(Pet.ID), security, notifications, connections, privacy, language, support
     #if DEBUG
     case development
     #endif
@@ -15,7 +15,6 @@ extension SettingsPage {
         case .profile: ProfileView()
         case .personalInfo: PersonalInfoView()
         case .addPet: AddPetView()
-        case .book: BookAppointmentView()
         case .chat(let vet, let petName): VetChatView(vet: vet, petName: petName)
         case .petDetail(let id): MyPetDetailView(petID: id)
         case .editPet(let id): AddPetView(editing: id)

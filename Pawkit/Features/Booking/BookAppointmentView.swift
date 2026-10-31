@@ -16,9 +16,11 @@ struct Clinic: Identifiable, Hashable {
     ]
 }
 
-/// Reservar una cita en 3 pasos, como página (sin modal): mascotas y motivo, clínica, y fecha
-/// y hora. Al confirmar se puede abrir el chat de la cita.
+/// Reservar una cita en 3 pasos dentro de una hoja (como la referencia): mascotas y motivo,
+/// clínica, y fecha y hora. Al confirmar, `onOpenChat` cierra la hoja y abre el chat de la cita.
 struct BookAppointmentView: View {
+    var onOpenChat: (_ petName: String) -> Void = { _ in }
+
     enum Reason: CaseIterable, Hashable {
         case checkup, vaccination, concern
 
@@ -97,26 +99,30 @@ struct BookAppointmentView: View {
                 }
             }
             .padding(16)
+            .padding(.top, 14)
             .animation(.snappy, value: step)
             .animation(.snappy, value: booked)
         }
         .scrollIndicators(.hidden)
         .background(Color(.systemGroupedBackground))
         .safeAreaInset(edge: .bottom, spacing: 0) { if !booked { bottomButton } }
-        .navigationTitle("Book an appointment")
-        .navigationBarTitleDisplayMode(.inline)
-        .toolbar(.visible, for: .navigationBar)
-        .toolbar {
+        .overlay(alignment: .topLeading) {
             if step > 0, !booked {
-                ToolbarItem(placement: .topBarLeading) {
-                    Button { withAnimation(.snappy) { step -= 1 } } label: {
-                        Image(systemName: "chevron.left")
-                    }
-                    .accessibilityLabel(Text("Back"))
+                Button { withAnimation(.snappy) { step -= 1 } } label: {
+                    Image(systemName: "chevron.left")
+                        .font(.headline)
+                        .foregroundStyle(.primary)
+                        .frame(width: 40, height: 40)
+                        .background(Color(.systemBackground), in: Circle())
+                        .cardStyle(in: Circle())
                 }
+                .buttonStyle(.plain)
+                .padding(.leading, 16)
+                .padding(.top, 20)
+                .accessibilityLabel(Text("Back"))
+                .transition(.opacity)
             }
         }
-        .navigationBarBackButtonHidden(step > 0 && !booked)
         .onAppear {
             if selectedPets.isEmpty, let first = store.pets.first { selectedPets = [first.id] }
         }
@@ -352,7 +358,7 @@ struct BookAppointmentView: View {
             .background(Color(.systemBackground))
             .cardStyle(cornerRadius: 20)
             if let first = store.pets.first(where: { selectedPets.contains($0.id) }) {
-                NavigationLink(value: SettingsPage.chat(vet: "Dr. Ana Reyes", petName: first.name)) {
+                Button { onOpenChat(first.name) } label: {
                     Text("Open appointment chat")
                         .font(.headline)
                         .foregroundStyle(.white)
