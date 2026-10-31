@@ -80,6 +80,10 @@ struct VetChatView: View {
     /// El hilo es grupal: veterinarios, el dueño y sus co-dueños.
     @AppStorage(CoOwnerList.key) private var coOwnerList = CoOwnerList()
     @State private var showsMembers = false
+    @State private var isSearching = false
+    @State private var query = ""
+    @State private var showsGallery = false
+    @FocusState private var searchFocused: Bool
     @State private var updates: [ChatUpdate] = []
     @State private var draft = ""
     /// Publicación con la barra de reacciones abierta.
@@ -102,7 +106,13 @@ struct VetChatView: View {
         ScrollViewReader { proxy in
             ScrollView {
                 LazyVStack(spacing: 14) {
-                    ForEach(updates) { update in
+                    if isSearching, !trimmedQuery.isEmpty {
+                        Text("\(visibleUpdates.count) results")
+                            .font(.caption.weight(.semibold))
+                            .foregroundStyle(.secondary)
+                            .frame(maxWidth: .infinity)
+                    }
+                    ForEach(visibleUpdates) { update in
                         Group {
                             if let stage = update.stage { statusMessage(stage, date: update.date) } else { card(update) }
                         }
@@ -123,9 +133,18 @@ struct VetChatView: View {
         }
         .background(Color(.systemGroupedBackground))
         .safeAreaInset(edge: .top, spacing: 0) {
-            if showsMembers { membersStrip.transition(.move(edge: .top).combined(with: .opacity)) }
+            if isSearching {
+                searchBar.transition(.move(edge: .top).combined(with: .opacity))
+            } else if showsMembers {
+                membersStrip.transition(.move(edge: .top).combined(with: .opacity))
+            }
         }
         .animation(.snappy, value: showsMembers)
+        .animation(.snappy, value: isSearching)
+        .navigationDestination(isPresented: $showsGallery) {
+            ChatGalleryView(updates: updates, player: player,
+                            onOpenVideo: { playingVideo = $0 }, onOpenDocument: { previewDocument = $0 })
+        }
         .safeAreaInset(edge: .bottom, spacing: 0) { composer }
         .navigationBarTitleDisplayMode(.inline)
         .toolbar(.visible, for: .navigationBar)
@@ -239,7 +258,7 @@ struct VetChatView: View {
                             .padding(.top, mine ? 4 : 0)
                     }
                     if let text = update.text {
-                        Text(verbatim: text)
+                        highlighted(text)
                             .font(.subheadline)
                             .fixedSize(horizontal: false, vertical: true)
                             .padding(.horizontal, 14)
@@ -367,8 +386,91 @@ struct VetChatView: View {
             .padding(.vertical, 10)
         }
         .scrollIndicators(.hidden)
+        .safeAreaInset(edge: .bottom, spacing: 0) {
+            HStack(spacing: 10) {
+                stripAction("Search", symbol: "magnifyingglass") {
+                    showsMembers = false
+                    isSearching = true
+                    searchFocused = true
+                }
+                stripAction("Media, docs & audio", symbol: "photo.on.rectangle.angled", count: mediaCount) {
+                    showsGallery = true
+                }
+            }
+            .padding(.horizontal, 16)
+            .padding(.bottom, 10)
+        }
         .background(Color(.systemBackground))
         .overlay(alignment: .bottom) { Divider() }
+    }
+
+    private func stripAction(_ title: LocalizedStringKey, symbol: String, count: Int? = nil,
+                             action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            HStack(spacing: 6) {
+                Image(systemName: symbol).font(.footnote.weight(.semibold))
+                Text(title).font(.footnote.weight(.semibold))
+                if let count {
+                    Text(count, format: .number)
+                        .font(.caption2.weight(.bold))
+                        .foregroundStyle(.secondary)
+                }
+            }
+            .foregroundStyle(Theme.greenDark)
+            .frame(maxWidth: .infinity, minHeight: 36)
+            .background(Theme.greenLight.opacity(0.7), in: Capsule())
+        }
+        .buttonStyle(.plain)
+    }
+
+    // MARK: - Buscar
+
+    private var trimmedQuery: String { query.trimmingCharacters(in: .whitespaces) }
+
+    /// Con búsqueda, solo las publicaciones cuyo texto coincide (sin avisos de estado).
+    private var visibleUpdates: [ChatUpdate] {
+        guard isSearching, !trimmedQuery.isEmpty else { return updates }
+        return updates.filter { $0.stage == nil && ($0.text?.localizedCaseInsensitiveContains(trimmedQuery) ?? false) }
+    }
+
+    private var mediaCount: Int { updates.filter { $0.attachment != nil }.count }
+
+    private var searchBar: some View {
+        HStack(spacing: 10) {
+            HStack(spacing: 8) {
+                IconlyImage(.search, size: 16).foregroundStyle(.secondary)
+                TextField("Search messages", text: $query)
+                    .font(.subheadline)
+                    .focused($searchFocused)
+                    .submitLabel(.search)
+            }
+            .padding(.horizontal, 14)
+            .frame(height: 40)
+            .background(Color(.systemBackground), in: Capsule())
+            .cardStyle(in: Capsule())
+            Button("Cancel") {
+                query = ""
+                isSearching = false
+            }
+            .font(.subheadline.weight(.semibold))
+            .foregroundStyle(Theme.greenDark)
+        }
+        .padding(.horizontal, 16)
+        .padding(.vertical, 8)
+        .background(Color(.systemGroupedBackground))
+    }
+
+    /// El texto con lo buscado resaltado en verde.
+    private func highlighted(_ text: String) -> Text {
+        guard isSearching, !trimmedQuery.isEmpty else { return Text(verbatim: text) }
+        var attributed = AttributedString(text)
+        var searchStart = attributed.startIndex
+        while let range = attributed[searchStart...].range(of: trimmedQuery, options: [.caseInsensitive, .diacriticInsensitive]) {
+            attributed[range].backgroundColor = Theme.greenLight
+            attributed[range].foregroundColor = Theme.greenDark
+            searchStart = range.upperBound
+        }
+        return Text(attributed)
     }
 
     /// Barra de emojis sobre la publicación; tocar el mismo otra vez lo quita.
@@ -813,5 +915,191 @@ private struct DiagnosisView: View {
             Text(title).font(.caption.weight(.semibold)).foregroundStyle(.secondary)
             content()
         }
+    }
+}
+
+// MARK: - Multimedia
+
+/// Fotos y videos, documentos y audios del hilo, como "Multimedia, enlaces y documentos" de
+/// WhatsApp.
+struct ChatGalleryView: View {
+    let updates: [ChatUpdate]
+    let player: VoicePlayer
+    let onOpenVideo: (PetMedia) -> Void
+    let onOpenDocument: (URL) -> Void
+
+    private enum Tab: CaseIterable {
+        case media, docs, audio
+
+        var title: LocalizedStringResource {
+            switch self {
+            case .media: "Photos & videos"
+            case .docs: "Documents"
+            case .audio: "Audio"
+            }
+        }
+    }
+
+    private struct PhotoBox: Identifiable {
+        let id = UUID()
+        let data: Data
+    }
+
+    @State private var tab = Tab.media
+    @State private var openedPhoto: PhotoBox?
+
+    private var items: [(update: ChatUpdate, content: ChatContent)] {
+        updates.compactMap { update in update.attachment.map { (update, $0) } }.reversed()
+    }
+
+    var body: some View {
+        ScrollView {
+            VStack(spacing: 16) {
+                Picker("Type", selection: $tab) {
+                    ForEach(Tab.allCases, id: \.self) { Text($0.title).tag($0) }
+                }
+                .pickerStyle(.segmented)
+
+                switch tab {
+                case .media: mediaGrid
+                case .docs: docsList
+                case .audio: audioList
+                }
+            }
+            .padding(16)
+        }
+        .scrollIndicators(.hidden)
+        .background(Color(.systemGroupedBackground))
+        .navigationTitle("Media")
+        .navigationBarTitleDisplayMode(.inline)
+        .toolbar(.visible, for: .navigationBar)
+        .fullScreenCover(item: $openedPhoto) { box in
+            ZStack(alignment: .topTrailing) {
+                Color.black.ignoresSafeArea()
+                if let image = UIImage(data: box.data) {
+                    Image(uiImage: image).resizable().scaledToFit()
+                        .frame(maxWidth: .infinity, maxHeight: .infinity)
+                }
+                Button { openedPhoto = nil } label: {
+                    Image(systemName: "xmark").font(.headline).foregroundStyle(.white)
+                        .frame(width: 44, height: 44).glassBackground(in: Circle())
+                }
+                .padding()
+                .accessibilityLabel(Text("Close"))
+            }
+        }
+    }
+
+    private var mediaGrid: some View {
+        let media = items.filter {
+            switch $0.content {
+            case .photo, .video: true
+            default: false
+            }
+        }
+        return Group {
+            if media.isEmpty {
+                empty("No photos or videos yet")
+            } else {
+                LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 4), count: 3), spacing: 4) {
+                    ForEach(media, id: \.update.id) { item in
+                        Button {
+                            switch item.content {
+                            case .photo(let data): openedPhoto = PhotoBox(data: data)
+                            case .video(let video): onOpenVideo(video)
+                            default: break
+                            }
+                        } label: {
+                            Color.clear
+                                .aspectRatio(1, contentMode: .fit)
+                                .overlay { thumbnail(item.content) }
+                                .overlay(alignment: .bottomLeading) {
+                                    if case .video = item.content {
+                                        Image(systemName: "video.fill")
+                                            .font(.caption2)
+                                            .foregroundStyle(.white)
+                                            .padding(6)
+                                    }
+                                }
+                                .clipShape(RoundedRectangle(cornerRadius: 6, style: .continuous))
+                        }
+                        .buttonStyle(.plain)
+                    }
+                }
+            }
+        }
+    }
+
+    @ViewBuilder private func thumbnail(_ content: ChatContent) -> some View {
+        switch content {
+        case .photo(let data):
+            if let image = UIImage(data: data) { Image(uiImage: image).resizable().scaledToFill() }
+        case .video(let video):
+            if let image = UIImage(data: video.image) { Image(uiImage: image).resizable().scaledToFill() }
+        default:
+            EmptyView()
+        }
+    }
+
+    private var docsList: some View {
+        let docs = items.compactMap { item -> (update: ChatUpdate, url: URL, name: String, size: Int64)? in
+            if case .document(let url, let name, let size) = item.content { (item.update, url, name, size) } else { nil }
+        }
+        return VStack(spacing: 10) {
+            if docs.isEmpty { empty("No documents yet") }
+            ForEach(docs, id: \.update.id) { doc in
+                Button { onOpenDocument(doc.url) } label: {
+                    HStack(spacing: 12) {
+                        Text(verbatim: doc.url.pathExtension.uppercased())
+                            .font(.caption2.weight(.heavy))
+                            .foregroundStyle(.white)
+                            .frame(width: 40, height: 40)
+                            .background(Color(red: 0.86, green: 0.27, blue: 0.22),
+                                        in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text(verbatim: doc.name).font(.subheadline.weight(.semibold)).lineLimit(1)
+                            Text("\(Text(doc.size, format: .byteCount(style: .file))) · \(Text(doc.update.date, format: .dateTime.day().month(.abbreviated)))")
+                                .font(.caption)
+                                .foregroundStyle(.secondary)
+                        }
+                        Spacer()
+                    }
+                    .foregroundStyle(.primary)
+                    .padding(12)
+                    .background(Color(.systemBackground))
+                    .cardStyle(cornerRadius: 16)
+                }
+                .buttonStyle(.plain)
+            }
+        }
+    }
+
+    private var audioList: some View {
+        let notes = items.compactMap { item -> (update: ChatUpdate, url: URL, duration: TimeInterval)? in
+            if case .audio(let url, let duration) = item.content { (item.update, url, duration) } else { nil }
+        }
+        return VStack(spacing: 10) {
+            if notes.isEmpty { empty("No audio yet") }
+            ForEach(notes, id: \.update.id) { note in
+                VStack(alignment: .leading, spacing: 6) {
+                    Text("\(Text(verbatim: note.update.author ?? String(localized: "You"))) · \(Text(note.update.date, format: .dateTime.day().month(.abbreviated).hour().minute()))")
+                        .font(.caption.weight(.semibold))
+                        .foregroundStyle(.secondary)
+                    VoiceNoteView(url: note.url, duration: note.duration, player: player)
+                }
+                .padding(12)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .background(Color(.systemBackground))
+                .cardStyle(cornerRadius: 16)
+            }
+        }
+    }
+
+    private func empty(_ text: LocalizedStringKey) -> some View {
+        Text(text)
+            .font(.subheadline)
+            .foregroundStyle(.secondary)
+            .frame(maxWidth: .infinity)
+            .padding(.top, 60)
     }
 }

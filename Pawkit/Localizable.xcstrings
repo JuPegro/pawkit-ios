@@ -406,6 +406,46 @@
         }
       }
     },
+    "%lld results": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld result"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld results"
+                }
+              }
+            }
+          }
+        },
+        "es": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld resultado"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld resultados"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "%lld to watch · %@": {
       "localizations": {
         "es": {
@@ -1052,6 +1092,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Adjuntar"
+          }
+        }
+      }
+    },
+    "Audio": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Audios"
           }
         }
       }
@@ -2225,6 +2275,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Documento"
+          }
+        }
+      }
+    },
+    "Documents": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Documentos"
           }
         }
       }
@@ -3542,6 +3602,26 @@
         }
       }
     },
+    "Media": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Multimedia"
+          }
+        }
+      }
+    },
+    "Media, docs & audio": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Multimedia"
+          }
+        }
+      }
+    },
     "Medications": {
       "localizations": {
         "es": {
@@ -3932,6 +4012,26 @@
         }
       }
     },
+    "No audio yet": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aún no hay audios"
+          }
+        }
+      }
+    },
+    "No documents yet": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aún no hay documentos"
+          }
+        }
+      }
+    },
     "No findings": {
       "localizations": {
         "es": {
@@ -3948,6 +4048,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sin mascotas"
+          }
+        }
+      }
+    },
+    "No photos or videos yet": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aún no hay fotos ni videos"
           }
         }
       }
@@ -5152,6 +5262,16 @@
         }
       }
     },
+    "Search messages": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buscar mensajes"
+          }
+        }
+      }
+    },
     "Search products": {
       "localizations": {
         "es": {
@@ -5918,6 +6038,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Recortados"
+          }
+        }
+      }
+    },
+    "Type": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tipo"
           }
         }
       }
