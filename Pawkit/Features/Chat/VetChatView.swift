@@ -19,7 +19,8 @@ struct ChatUpdate: Identifiable, Equatable {
     var text: String?
     var attachment: ChatContent?
     let date: Date
-    var liked = false
+    /// Reacción del dueño (emoji), como en WhatsApp.
+    var reaction: String?
     var seen = true
     /// Mensaje de estado de la veterinaria: la mascota pasó a esta etapa.
     var stage: CareStage?
@@ -50,6 +51,10 @@ struct VetChatView: View {
     @Environment(PetStore.self) private var store
     @State private var updates: [ChatUpdate] = []
     @State private var draft = ""
+    /// Publicación con la barra de reacciones abierta.
+    @State private var reacting: ChatUpdate.ID?
+
+    private static let reactions = ["❤️", "👍", "😂", "😮", "😢", "🙏"]
 
     @State private var photoItems: [PhotosPickerItem] = []
     @State private var picksMedia = false
@@ -78,6 +83,9 @@ struct VetChatView: View {
             }
             .scrollIndicators(.hidden)
             .scrollDismissesKeyboard(.interactively)
+            .simultaneousGesture(TapGesture().onEnded {
+                if reacting != nil { withAnimation(.snappy) { reacting = nil } }
+            })
             .onChange(of: updates.count) {
                 withAnimation(.snappy) { proxy.scrollTo(updates.last?.id, anchor: .bottom) }
             }
@@ -163,6 +171,13 @@ struct VetChatView: View {
                 Text(update.date, format: .relative(presentation: .named))
                     .font(.footnote)
                     .foregroundStyle(.secondary)
+                Spacer()
+                Image(systemName: "checkmark")
+                    .overlay(Image(systemName: "checkmark").offset(x: 5))
+                    .font(.caption2.weight(.semibold))
+                    .foregroundStyle(update.seen ? Theme.green : Color.secondary.opacity(0.5))
+                    .padding(.trailing, 5)
+                    .accessibilityLabel(Text(update.seen ? "Seen" : "Sent"))
             }
             .padding(.horizontal, 14)
             .padding(.top, 12)
@@ -181,31 +196,69 @@ struct VetChatView: View {
                     .padding(.top, update.attachment == nil ? 6 : 12)
             }
 
-            HStack {
-                Button {
-                    withAnimation(.snappy) { toggleLike(update) }
-                } label: {
-                    IconlyImage(.heart, style: update.liked ? .bold : .light, size: 19)
-                        .foregroundStyle(update.liked ? .red : .secondary)
-                }
-                .buttonStyle(.plain)
-                .accessibilityLabel(Text(update.liked ? "Liked" : "Like"))
-                .sensoryFeedback(.selection, trigger: update.liked)
-                Spacer()
-                Image(systemName: "checkmark")
-                    .overlay(Image(systemName: "checkmark").offset(x: 5))
-                    .font(.caption.weight(.semibold))
-                    .foregroundStyle(update.seen ? Theme.green : Color.secondary.opacity(0.5))
-                    .accessibilityLabel(Text(update.seen ? "Seen" : "Sent"))
-            }
-            .padding(.horizontal, 14)
-            .padding(.vertical, 10)
+            Color.clear.frame(height: 14)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(Color(.systemBackground))
         .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
         .cardStyle(cornerRadius: 20)
+        .contentShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
+        // Como WhatsApp: doble toque = ❤️, mantener presionado = elegir reacción.
+        .onTapGesture(count: 2) { react(update, with: "❤️") }
+        .onLongPressGesture(minimumDuration: 0.35) {
+            withAnimation(.spring(duration: 0.3, bounce: 0.3)) { reacting = update.id }
+        }
+        .sensoryFeedback(.impact(weight: .light), trigger: reacting == update.id)
+        .overlay(alignment: .bottomTrailing) {
+            if let reaction = update.reaction {
+                Button { withAnimation(.spring(duration: 0.3, bounce: 0.3)) { reacting = update.id } } label: {
+                    Text(verbatim: reaction)
+                        .font(.system(size: 15))
+                        .padding(.horizontal, 7)
+                        .padding(.vertical, 3)
+                        .background(Color(.systemBackground), in: Capsule())
+                        .cardStyle(in: Capsule())
+                }
+                .buttonStyle(.plain)
+                .offset(x: -14, y: 12)
+                .transition(.scale.combined(with: .opacity))
+                .accessibilityLabel(Text("Reaction \(reaction)"))
+            }
+        }
+        .overlay(alignment: .topLeading) {
+            if reacting == update.id { reactionBar(for: update).offset(x: 10, y: -24) }
+        }
+        .zIndex(reacting == update.id ? 1 : 0)
+        .padding(.bottom, update.reaction == nil ? 0 : 8)
         .transition(.move(edge: .bottom).combined(with: .opacity))
+    }
+
+    /// Barra de emojis sobre la publicación; tocar el mismo otra vez lo quita.
+    private func reactionBar(for update: ChatUpdate) -> some View {
+        HStack(spacing: 4) {
+            ForEach(Self.reactions, id: \.self) { emoji in
+                Button { react(update, with: emoji) } label: {
+                    Text(verbatim: emoji)
+                        .font(.system(size: 26))
+                        .frame(width: 40, height: 40)
+                        .background(update.reaction == emoji ? Theme.greenLight : .clear, in: Circle())
+                }
+                .buttonStyle(.plain)
+            }
+        }
+        .padding(.horizontal, 6)
+        .padding(.vertical, 4)
+        .background(Color(.systemBackground), in: Capsule())
+        .cardStyle(in: Capsule())
+        .transition(.scale(scale: 0.6, anchor: .bottomLeading).combined(with: .opacity))
+    }
+
+    private func react(_ update: ChatUpdate, with emoji: String) {
+        guard let index = updates.firstIndex(where: { $0.id == update.id }) else { return }
+        withAnimation(.spring(duration: 0.3, bounce: 0.35)) {
+            updates[index].reaction = updates[index].reaction == emoji ? nil : emoji
+            reacting = nil
+        }
     }
 
     @ViewBuilder private func attachmentView(_ attachment: ChatContent) -> some View {
@@ -291,11 +344,6 @@ struct VetChatView: View {
             .buttonStyle(.plain)
             .accessibilityLabel(Text("Voice note"))
         }
-    }
-
-    private func toggleLike(_ update: ChatUpdate) {
-        guard let index = updates.firstIndex(where: { $0.id == update.id }) else { return }
-        updates[index].liked.toggle()
     }
 
     // MARK: - Escribir
@@ -421,7 +469,7 @@ struct VetChatView: View {
         ]
         var recovery = ChatUpdate(author: vet,
                                   text: String(localized: "\(petName) is feeling better. Still in recovery and under supervision. We're giving pain relief and soft food."),
-                                  date: ago(4), liked: true)
+                                  date: ago(4), reaction: "❤️")
         if let photo = pet?.photo { recovery.attachment = .photo(photo) }
         items.append(recovery)
         updates = items

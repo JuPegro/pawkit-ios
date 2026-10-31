@@ -4529,6 +4529,16 @@
         }
       }
     },
+    "Reaction %@": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reacción %@"
+          }
+        }
+      }
+    },
     "Ready": {
       "localizations": {
         "es": {
