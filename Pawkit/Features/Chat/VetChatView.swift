@@ -3,117 +3,52 @@ import PhotosUI
 import QuickLook
 import SwiftUI
 
-/// Lo que puede llevar un mensaje del chat.
+/// Lo que puede llevar una publicación del hilo.
 enum ChatContent: Equatable {
-    case text(String)
     case photo(Data)
     case video(PetMedia)
     case document(url: URL, name: String, size: Int64)
     case audio(url: URL, duration: TimeInterval)
-    /// Evaluación del veterinario: prioridad y siguiente paso.
-    case triage(TriageSummary)
-    /// Tarjeta de la cita, con su estado.
-    case appointment(AppointmentCard)
 }
 
-struct ChatMessage: Identifiable, Equatable {
+/// Publicación del hilo de una cita: un avance del veterinario o algo que subió el dueño.
+struct ChatUpdate: Identifiable, Equatable {
     let id = UUID()
-    let fromVet: Bool
-    var content: ChatContent
+    /// nil = el dueño (tú).
+    let author: String?
+    var text: String?
+    var attachment: ChatContent?
     let date: Date
+    var liked = false
+    var seen = true
 }
 
-struct TriageSummary: Equatable {
-    enum Priority { case routine, soon, urgent }
-    let petName: String
-    let reason: VisitReason
-    let priority: Priority
-    let attachments: Int
-}
-
-struct AppointmentCard: Equatable {
-    enum Status { case pending, confirmed }
-    let petName: String
-    let vet: String
-    let reason: VisitReason
-    let date: Date
-    var status: Status
-}
-
-enum VisitReason: CaseIterable, Equatable {
-    case checkup, vaccines, sick, injury, skin, followUp
+/// Etapas de la mascota en la clínica durante la cita.
+enum CareStage: Int, CaseIterable {
+    case checkedIn, exam, treatment, recovery, ready
 
     var title: LocalizedStringResource {
         switch self {
-        case .checkup: "Check-up"
-        case .vaccines: "Vaccines"
-        case .sick: "Feeling sick"
-        case .injury: "Injury"
-        case .skin: "Skin or ears"
-        case .followUp: "Follow-up"
+        case .checkedIn: "Checked in"
+        case .exam: "Exam"
+        case .treatment: "Treatment"
+        case .recovery: "Recovery"
+        case .ready: "Ready"
         }
     }
-
-    var symbol: String {
-        switch self {
-        case .checkup: "stethoscope"
-        case .vaccines: "syringe"
-        case .sick: "thermometer.medium"
-        case .injury: "bandage"
-        case .skin: "ear"
-        case .followUp: "arrow.triangle.2.circlepath"
-        }
-    }
-
-    /// Motivos en los que el veterinario pide detalles, fotos o videos.
-    var needsDetails: Bool { [.sick, .injury, .skin].contains(self) }
 }
 
-/// Chat con el veterinario que arma la cita paso a paso: mascota, motivo, síntomas con fotos,
-/// videos, documentos o notas de voz, desde cuándo, evaluación de prioridad, horario y la
-/// tarjeta de la cita con su estado. Las respuestas del veterinario son guiadas (sin servidor).
+/// Hilo de una cita, como Gemma Vet: el veterinario publica avances de la mascota (foto, video,
+/// documento o nota de voz con texto) y el dueño reacciona, responde y sube lo suyo. Arriba, la
+/// etapa en la que está la mascota. Los avances son de ejemplo hasta tener servidor.
 struct VetChatView: View {
     let vet: String
     let petName: String
 
-    enum Step: Int, CaseIterable {
-        case pet, reason, details, duration, schedule, done
-
-        var title: LocalizedStringResource {
-            switch self {
-            case .pet: "Pet"
-            case .reason: "Reason"
-            case .details: "Details"
-            case .duration: "Timing"
-            case .schedule: "Schedule"
-            case .done: "Booked"
-            }
-        }
-    }
-
-    /// Desde cuándo pasa lo que se consulta.
-    private enum Onset: CaseIterable {
-        case today, fewDays, overWeek
-
-        var title: LocalizedStringResource {
-            switch self {
-            case .today: "Since today"
-            case .fewDays: "A few days"
-            case .overWeek: "Over a week"
-            }
-        }
-    }
-
     @Environment(PetStore.self) private var store
-    @AppStorage(UserProfile.nameKey) private var fullName = ""
-
-    @State private var messages: [ChatMessage] = []
-    @State private var step = Step.pet
-    @State private var vetTyping = false
+    @State private var updates: [ChatUpdate] = []
+    @State private var stage = CareStage.recovery
     @State private var draft = ""
-    @State private var chosenPet = ""
-    @State private var reason: VisitReason?
-    @State private var attachments = 0
 
     @State private var photoItems: [PhotosPickerItem] = []
     @State private var picksMedia = false
@@ -123,69 +58,55 @@ struct VetChatView: View {
     @State private var playingVideo: PetMedia?
     @State private var previewDocument: URL?
 
+    private var pet: Pet? { store.pets.first { $0.name == petName } }
     private var trimmedDraft: String { draft.trimmingCharacters(in: .whitespacesAndNewlines) }
 
     var body: some View {
         ScrollViewReader { proxy in
             ScrollView {
-                VStack(spacing: 12) {
-                    dayPill
-                    ForEach(messages) { message in
-                        bubble(message).id(message.id)
-                    }
-                    if vetTyping {
-                        typingIndicator.id("typing")
+                LazyVStack(spacing: 14) {
+                    ForEach(updates) { update in
+                        card(update).id(update.id)
                     }
                 }
                 .padding(.horizontal, 16)
-                .padding(.bottom, 12)
+                .padding(.vertical, 12)
             }
             .scrollIndicators(.hidden)
             .scrollDismissesKeyboard(.interactively)
-            .onChange(of: messages.count) { scrollToEnd(proxy) }
-            .onChange(of: vetTyping) { scrollToEnd(proxy) }
+            .onChange(of: updates.count) {
+                withAnimation(.snappy) { proxy.scrollTo(updates.last?.id, anchor: .bottom) }
+            }
         }
         .background(Color(.systemGroupedBackground))
-        .safeAreaInset(edge: .top, spacing: 0) { progressBar }
-        .safeAreaInset(edge: .bottom, spacing: 0) {
-            VStack(spacing: 10) {
-                quickReplies
-                composer
-            }
-            .padding(.top, 8)
-            .padding(.bottom, 8)
-            .background(Color(.systemGroupedBackground).opacity(0.96))
-        }
+        .safeAreaInset(edge: .top, spacing: 0) { statusBar }
+        .safeAreaInset(edge: .bottom, spacing: 0) { composer }
         .navigationBarTitleDisplayMode(.inline)
         .toolbar(.visible, for: .navigationBar)
         .toolbar {
             ToolbarItem(placement: .principal) {
                 VStack(spacing: 1) {
-                    Text(verbatim: vet)
+                    Text(verbatim: petName)
                         .font(.subheadline.weight(.semibold))
                         .foregroundStyle(.primary)
-                    Text(vetTyping ? "Typing…" : "Online")
+                    Text("With \(vet)")
                         .font(.caption)
-                        .foregroundStyle(Theme.green)
+                        .foregroundStyle(.secondary)
                 }
             }
             ToolbarItem(placement: .topBarTrailing) {
-                Text(verbatim: UserProfile.initials(from: vet.replacingOccurrences(of: "Dr. ", with: "")))
-                    .font(.caption.weight(.bold))
-                    .foregroundStyle(.white)
-                    .frame(width: 36, height: 36)
-                    .background(LinearGradient(colors: [Theme.green, Theme.greenDark],
-                                               startPoint: .topLeading, endPoint: .bottomTrailing), in: Circle())
-                    .accessibilityLabel(Text(verbatim: vet))
+                if let pet {
+                    PetAvatar(pet: pet, size: 36)
+                }
             }
         }
-        .onAppear(perform: start)
+        .onAppear(perform: loadDemo)
         .photosPicker(isPresented: $picksMedia, selection: $photoItems, maxSelectionCount: 5,
                       matching: .any(of: [.images, .videos]))
         .onChange(of: photoItems) { sendLibraryItems() }
         .fileImporter(isPresented: $importsDocument, allowedContentTypes: ChatFiles.documentTypes) { result in
             if case .success(let url) = result, let doc = ChatFiles.importDocument(url) {
-                sendFromUser(.document(url: doc.url, name: doc.name, size: doc.size))
+                post(attachment: .document(url: doc.url, name: doc.name, size: doc.size))
             }
         }
         .quickLookPreview($previewDocument)
@@ -208,313 +129,193 @@ struct VetChatView: View {
         }
     }
 
-    private func scrollToEnd(_ proxy: ScrollViewProxy) {
-        withAnimation(.snappy) {
-            if vetTyping { proxy.scrollTo("typing", anchor: .bottom) } else { proxy.scrollTo(messages.last?.id, anchor: .bottom) }
-        }
-    }
-
     // MARK: - Estado
 
-    /// Pasos de la cita, del primero al último; el actual en verde.
-    private var progressBar: some View {
-        HStack(spacing: 6) {
-            ForEach(Step.allCases, id: \.self) { item in
-                VStack(spacing: 5) {
-                    Capsule()
-                        .fill(item.rawValue <= step.rawValue ? Theme.green : Color(.systemGray5))
-                        .frame(height: 4)
-                    Text(item.title)
-                        .font(.caption2.weight(item == step ? .bold : .medium))
-                        .foregroundStyle(item == step ? Theme.greenDark : .secondary)
-                        .lineLimit(1)
-                        .minimumScaleFactor(0.8)
+    /// Etapa actual de la mascota en la clínica; las ya pasadas en verde.
+    private var statusBar: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            HStack(spacing: 6) {
+                Circle().fill(Theme.green).frame(width: 8, height: 8)
+                Text("Status: \(Text(stage.title))")
+                    .font(.footnote.weight(.semibold))
+                    .foregroundStyle(Theme.greenDark)
+                Spacer()
+                if let last = updates.last {
+                    Text("Updated \(Text(last.date, format: .relative(presentation: .named)))")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
                 }
-                .frame(maxWidth: .infinity)
+            }
+            HStack(spacing: 6) {
+                ForEach(CareStage.allCases, id: \.self) { item in
+                    VStack(spacing: 5) {
+                        Capsule()
+                            .fill(item.rawValue <= stage.rawValue ? Theme.green : Color(.systemGray5))
+                            .frame(height: 4)
+                        Text(item.title)
+                            .font(.caption2.weight(item == stage ? .bold : .medium))
+                            .foregroundStyle(item == stage ? Theme.greenDark : .secondary)
+                            .lineLimit(1)
+                            .minimumScaleFactor(0.8)
+                    }
+                    .frame(maxWidth: .infinity)
+                }
             }
         }
         .padding(.horizontal, 16)
         .padding(.top, 6)
         .padding(.bottom, 10)
         .background(Color(.systemGroupedBackground))
-        .animation(.snappy, value: step)
-        .accessibilityElement(children: .ignore)
-        .accessibilityLabel(Text("Step \(step.rawValue + 1) of \(Step.allCases.count): \(Text(step.title))"))
+        .accessibilityElement(children: .combine)
     }
 
-    private var dayPill: some View {
-        Text("Today")
-            .font(.footnote.weight(.medium))
-            .foregroundStyle(.secondary)
-            .padding(.horizontal, 16)
-            .padding(.vertical, 6)
-            .background(Color(.systemBackground), in: Capsule())
-            .cardStyle(in: Capsule())
-            .padding(.top, 8)
-    }
+    // MARK: - Publicaciones
 
-    private var typingIndicator: some View {
-        HStack {
-            TimelineView(.animation(minimumInterval: 0.3)) { context in
-                let phase = Int(context.date.timeIntervalSinceReferenceDate / 0.3) % 3
-                HStack(spacing: 5) {
-                    ForEach(0..<3, id: \.self) { index in
-                        Circle()
-                            .fill(Color.secondary.opacity(index == phase ? 0.9 : 0.35))
-                            .frame(width: 7, height: 7)
+    private func card(_ update: ChatUpdate) -> some View {
+        VStack(alignment: .leading, spacing: 0) {
+            VStack(alignment: .leading, spacing: 2) {
+                Group {
+                    if let author = update.author {
+                        Text("Uploaded by \(Text(verbatim: author).fontWeight(.semibold))")
+                    } else {
+                        Text("Uploaded by \(Text("you").fontWeight(.semibold))")
                     }
                 }
+                .font(.footnote)
+                .foregroundStyle(.secondary)
+                Text(update.date, format: .relative(presentation: .named))
+                    .font(.footnote.weight(.semibold))
+                    .foregroundStyle(Theme.green)
             }
-            .padding(.horizontal, 16)
-            .padding(.vertical, 14)
-            .background(Color(.systemBackground), in: RoundedRectangle(cornerRadius: 22, style: .continuous))
-            .cardStyle(in: RoundedRectangle(cornerRadius: 22, style: .continuous))
-            Spacer()
-        }
-        .transition(.opacity)
-    }
+            .padding(14)
 
-    // MARK: - Mensajes
+            if let attachment = update.attachment {
+                attachmentView(attachment)
+            }
 
-    @ViewBuilder private func bubble(_ message: ChatMessage) -> some View {
-        switch message.content {
-        case .triage(let summary):
-            triageCard(summary)
-        case .appointment(let card):
-            appointmentCard(card)
-        default:
+            if let text = update.text {
+                Text(verbatim: text)
+                    .font(.subheadline)
+                    .foregroundStyle(.primary.opacity(0.85))
+                    .fixedSize(horizontal: false, vertical: true)
+                    .padding(.horizontal, 14)
+                    .padding(.top, 12)
+            }
+
             HStack {
-                if !message.fromVet { Spacer(minLength: 56) }
-                VStack(alignment: .leading, spacing: 8) {
-                    bubbleContent(message)
-                    Text(message.date, format: .dateTime.hour().minute())
-                        .font(.caption2)
-                        .opacity(0.65)
+                Button {
+                    withAnimation(.snappy) { toggleLike(update) }
+                } label: {
+                    IconlyImage(.heart, style: update.liked ? .bold : .light, size: 22)
+                        .foregroundStyle(update.liked ? .red : .secondary)
                 }
-                .foregroundStyle(message.fromVet ? Color.primary : .white)
-                .padding(.horizontal, 14)
-                .padding(.vertical, 12)
-                .background(message.fromVet ? AnyShapeStyle(Color(.systemBackground)) : AnyShapeStyle(Theme.green),
-                            in: RoundedRectangle(cornerRadius: 22, style: .continuous))
-                .cardStyle(in: RoundedRectangle(cornerRadius: 22, style: .continuous),
-                           border: message.fromVet ? Color(.systemGray4).opacity(0.7) : .clear)
-                if message.fromVet { Spacer(minLength: 56) }
+                .buttonStyle(.plain)
+                .accessibilityLabel(Text(update.liked ? "Liked" : "Like"))
+                .sensoryFeedback(.selection, trigger: update.liked)
+                Spacer()
+                Image(systemName: "checkmark")
+                    .overlay(Image(systemName: "checkmark").offset(x: 5))
+                    .font(.caption.weight(.semibold))
+                    .foregroundStyle(update.seen ? Theme.green : Color.secondary.opacity(0.5))
+                    .accessibilityLabel(Text(update.seen ? "Seen" : "Sent"))
             }
-            .transition(.move(edge: .bottom).combined(with: .opacity))
+            .padding(14)
         }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(Color(.systemBackground))
+        .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
+        .cardStyle(cornerRadius: 20)
+        .transition(.move(edge: .bottom).combined(with: .opacity))
     }
 
-    @ViewBuilder private func bubbleContent(_ message: ChatMessage) -> some View {
-        switch message.content {
-        case .text(let text):
-            Text(verbatim: text)
-                .font(.subheadline)
-                .fixedSize(horizontal: false, vertical: true)
+    @ViewBuilder private func attachmentView(_ attachment: ChatContent) -> some View {
+        switch attachment {
         case .photo(let data):
             if let image = UIImage(data: data) {
-                Image(uiImage: image)
-                    .resizable()
-                    .scaledToFill()
-                    .frame(width: 200, height: 200)
-                    .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+                Color.clear
+                    .frame(height: 220)
+                    .overlay { Image(uiImage: image).resizable().scaledToFill().allowsHitTesting(false) }
+                    .clipped()
             }
         case .video(let media):
             Button { playingVideo = media } label: {
-                ZStack {
-                    if let image = UIImage(data: media.image) {
-                        Image(uiImage: image).resizable().scaledToFill()
+                Color.clear
+                    .frame(height: 220)
+                    .overlay {
+                        if let image = UIImage(data: media.image) {
+                            Image(uiImage: image).resizable().scaledToFill()
+                        }
                     }
-                    Image(systemName: "play.fill")
-                        .font(.title3)
-                        .foregroundStyle(.white)
-                        .frame(width: 44, height: 44)
-                        .background(.black.opacity(0.4), in: Circle())
-                }
-                .frame(width: 200, height: 200)
-                .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+                    .overlay {
+                        Image(systemName: "play.fill")
+                            .font(.title3)
+                            .foregroundStyle(.white)
+                            .frame(width: 50, height: 50)
+                            .background(.black.opacity(0.4), in: Circle())
+                    }
+                    .clipped()
             }
             .buttonStyle(.plain)
             .accessibilityLabel(Text("Video"))
         case .document(let url, let name, let size):
             Button { previewDocument = url } label: {
-                HStack(spacing: 10) {
-                    Image(systemName: "doc.fill")
+                HStack(spacing: 12) {
+                    Image(systemName: "doc.text.fill")
                         .font(.title3)
-                        .frame(width: 40, height: 40)
-                        .background(.white.opacity(0.2), in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+                        .foregroundStyle(Theme.green)
+                        .frame(width: 44, height: 44)
+                        .background(Theme.greenLight, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
                     VStack(alignment: .leading, spacing: 2) {
                         Text(verbatim: name)
                             .font(.subheadline.weight(.semibold))
+                            .foregroundStyle(.primary)
                             .lineLimit(1)
                         Text(Int64(size), format: .byteCount(style: .file))
                             .font(.caption)
-                            .opacity(0.75)
+                            .foregroundStyle(.secondary)
                     }
+                    Spacer()
+                    Image(systemName: "chevron.right")
+                        .font(.caption.weight(.bold))
+                        .foregroundStyle(.secondary)
                 }
-                .frame(maxWidth: 220, alignment: .leading)
+                .padding(12)
+                .background(Color(.secondarySystemBackground), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+                .padding(.horizontal, 14)
             }
             .buttonStyle(.plain)
         case .audio(let url, let duration):
             Button { player.toggle(url) } label: {
-                HStack(spacing: 10) {
+                HStack(spacing: 12) {
                     Image(systemName: player.playingURL == url ? "pause.fill" : "play.fill")
                         .font(.subheadline)
-                        .frame(width: 34, height: 34)
-                        .background(.white.opacity(0.22), in: Circle())
-                    // Onda estática de la nota de voz.
+                        .foregroundStyle(.white)
+                        .frame(width: 38, height: 38)
+                        .background(Theme.green, in: Circle())
                     HStack(spacing: 3) {
-                        ForEach(0..<18, id: \.self) { index in
+                        ForEach(0..<24, id: \.self) { index in
                             Capsule()
+                                .fill(Theme.green.opacity(0.7))
                                 .frame(width: 3, height: CGFloat([8, 14, 20, 12, 18, 10, 22, 16, 9][index % 9]))
                         }
                     }
-                    .opacity(0.85)
+                    Spacer()
                     Text(Duration.seconds(duration), format: .time(pattern: .minuteSecond))
                         .font(.caption.monospacedDigit())
+                        .foregroundStyle(.secondary)
                 }
+                .padding(12)
+                .background(Color(.secondarySystemBackground), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+                .padding(.horizontal, 14)
             }
             .buttonStyle(.plain)
             .accessibilityLabel(Text("Voice note"))
-        case .triage, .appointment:
-            EmptyView()
         }
     }
 
-    private func triageCard(_ summary: TriageSummary) -> some View {
-        let (label, color): (LocalizedStringResource, Color) = switch summary.priority {
-        case .routine: ("Routine", Theme.green)
-        case .soon: ("See soon", .orange)
-        case .urgent: ("Urgent", .red)
-        }
-        return VStack(alignment: .leading, spacing: 10) {
-            HStack {
-                Label("Assessment", systemImage: "waveform.path.ecg")
-                    .font(.subheadline.weight(.semibold))
-                Spacer()
-                Text(label)
-                    .font(.caption.weight(.bold))
-                    .foregroundStyle(.white)
-                    .padding(.horizontal, 10)
-                    .padding(.vertical, 4)
-                    .background(color, in: Capsule())
-            }
-            Divider()
-            row("Pet", Text(verbatim: summary.petName))
-            row("Reason", Text(summary.reason.title))
-            row("Files shared", Text(summary.attachments, format: .number))
-        }
-        .padding(14)
-        .background(Color(.systemBackground))
-        .cardStyle(cornerRadius: 20)
-        .transition(.scale(scale: 0.95).combined(with: .opacity))
-    }
-
-    private func appointmentCard(_ card: AppointmentCard) -> some View {
-        VStack(alignment: .leading, spacing: 12) {
-            HStack {
-                IconlyImage(.calendar, style: .bold, size: 20)
-                    .foregroundStyle(Theme.green)
-                Text("Appointment")
-                    .font(.subheadline.weight(.semibold))
-                Spacer()
-                Label {
-                    Text(card.status == .pending ? "Pending" : "Confirmed")
-                } icon: {
-                    Image(systemName: card.status == .pending ? "clock" : "checkmark.circle.fill")
-                }
-                .font(.caption.weight(.bold))
-                .foregroundStyle(card.status == .pending ? Color.orange : Theme.greenDark)
-                .padding(.horizontal, 10)
-                .padding(.vertical, 4)
-                .background((card.status == .pending ? Color.orange : Theme.green).opacity(0.14), in: Capsule())
-                .contentTransition(.opacity)
-            }
-            Text(card.date, format: .dateTime.weekday(.wide).day().month(.wide).hour().minute())
-                .font(.headline)
-            Divider()
-            row("Pet", Text(verbatim: card.petName))
-            row("Reason", Text(card.reason.title))
-            row("Vet", Text(verbatim: card.vet))
-        }
-        .padding(14)
-        .background(Color(.systemBackground))
-        .cardStyle(cornerRadius: 20)
-        .transition(.scale(scale: 0.95).combined(with: .opacity))
-    }
-
-    private func row(_ label: LocalizedStringKey, _ value: Text) -> some View {
-        HStack {
-            Text(label).font(.footnote).foregroundStyle(.secondary)
-            Spacer()
-            value.font(.footnote.weight(.semibold))
-        }
-    }
-
-    // MARK: - Respuestas rápidas
-
-    private struct Reply: Identifiable {
-        let id = UUID()
-        let title: Text
-        var symbol: String?
-        var pet: Pet?
-        let action: () -> Void
-    }
-
-    private var replies: [Reply] {
-        guard !vetTyping else { return [] }
-        switch step {
-        case .pet:
-            let pets = store.pets
-            if pets.isEmpty {
-                return [Reply(title: Text(verbatim: petName)) { choosePet(petName) }]
-            }
-            return pets.map { pet in Reply(title: Text(verbatim: pet.name), pet: pet) { choosePet(pet.name) } }
-        case .reason:
-            return VisitReason.allCases.map { item in Reply(title: Text(item.title), symbol: item.symbol) { chooseReason(item) } }
-        case .details:
-            return [Reply(title: Text("That's everything"), symbol: "checkmark") { finishDetails() }]
-        case .duration:
-            return Onset.allCases.map { item in Reply(title: Text(item.title)) { chooseDuration(item) } }
-        case .schedule:
-            return Self.slots.map { slot in
-                Reply(title: Text(slot, format: .dateTime.weekday(.abbreviated).hour().minute())) { chooseSlot(slot) }
-            }
-        case .done:
-            return []
-        }
-    }
-
-    private var quickReplies: some View {
-        ScrollView(.horizontal) {
-            HStack(spacing: 8) {
-                ForEach(replies) { reply in
-                    Button(action: reply.action) {
-                        HStack(spacing: 6) {
-                            if let pet = reply.pet {
-                                PetAvatar(pet: pet, size: 24)
-                            } else if let symbol = reply.symbol {
-                                Image(systemName: symbol).font(.caption.weight(.semibold))
-                            }
-                            reply.title
-                        }
-                        .font(.subheadline.weight(.semibold))
-                        .foregroundStyle(Theme.greenDark)
-                        .padding(.leading, reply.pet == nil ? 14 : 6)
-                        .padding(.trailing, 14)
-                        .frame(height: 38)
-                        .background(Color(.systemBackground), in: Capsule())
-                        .cardStyle(in: Capsule(), border: Theme.green.opacity(0.45))
-                    }
-                    .buttonStyle(.plain)
-                }
-            }
-            .padding(.horizontal, 16)
-            .padding(.vertical, 2)
-        }
-        .scrollIndicators(.hidden)
-        .frame(height: replies.isEmpty ? 0 : 44)
-        .opacity(replies.isEmpty ? 0 : 1)
-        .animation(.snappy, value: step)
+    private func toggleLike(_ update: ChatUpdate) {
+        guard let index = updates.firstIndex(where: { $0.id == update.id }) else { return }
+        updates[index].liked.toggle()
     }
 
     // MARK: - Escribir
@@ -552,7 +353,7 @@ struct VetChatView: View {
                     .padding(.horizontal, 16)
                     .frame(minHeight: 46)
                 } else {
-                    TextField("Type a message", text: $draft, axis: .vertical)
+                    TextField("Write to \(vet)", text: $draft, axis: .vertical)
                         .font(.subheadline)
                         .lineLimit(1...4)
                         .padding(.horizontal, 16)
@@ -566,8 +367,7 @@ struct VetChatView: View {
             Button(action: primaryAction) {
                 Group {
                     if trimmedDraft.isEmpty {
-                        Image(systemName: recorder.isRecording ? "stop.fill" : "mic.fill")
-                            .font(.headline)
+                        Image(systemName: recorder.isRecording ? "stop.fill" : "mic.fill").font(.headline)
                     } else {
                         IconlyImage(.send, style: .bold, size: 20)
                     }
@@ -580,16 +380,24 @@ struct VetChatView: View {
             .accessibilityLabel(Text(trimmedDraft.isEmpty ? (recorder.isRecording ? "Stop recording" : "Record voice note") : "Send"))
         }
         .padding(.horizontal, 16)
+        .padding(.vertical, 8)
+        .background(Color(.systemGroupedBackground).opacity(0.96))
     }
 
     private func primaryAction() {
         if !trimmedDraft.isEmpty {
-            sendFromUser(.text(trimmedDraft))
+            post(text: trimmedDraft)
             draft = ""
         } else if recorder.isRecording {
-            if let note = recorder.stop() { sendFromUser(.audio(url: note.url, duration: note.duration)) }
+            if let note = recorder.stop() { post(attachment: .audio(url: note.url, duration: note.duration)) }
         } else {
             Task { _ = await recorder.start() }
+        }
+    }
+
+    private func post(text: String? = nil, attachment: ChatContent? = nil) {
+        withAnimation(.snappy) {
+            updates.append(ChatUpdate(author: nil, text: text, attachment: attachment, date: .now, seen: false))
         }
     }
 
@@ -602,116 +410,54 @@ struct VetChatView: View {
                 if item.supportedContentTypes.contains(where: { $0.conforms(to: .movie) }) {
                     if let movie = try? await item.loadTransferable(type: PickedMovie.self),
                        let video = await PetMedia.video(from: movie.url) {
-                        sendFromUser(.video(video))
+                        post(attachment: .video(video))
                     }
                 } else if let data = try? await item.loadTransferable(type: Data.self),
-                          let jpeg = UIImage(data: data)?.downscaledJPEG(maxSide: 800) {
-                    sendFromUser(.photo(jpeg))
+                          let jpeg = UIImage(data: data)?.downscaledJPEG(maxSide: 900) {
+                    post(attachment: .photo(jpeg))
                 }
             }
         }
     }
 
-    // MARK: - Conversación guiada
+    // MARK: - Ejemplo
 
-    private static var slots: [Date] {
-        let calendar = Calendar.current
-        let tomorrow = calendar.startOfDay(for: calendar.date(byAdding: .day, value: 1, to: .now) ?? .now)
-        return [(0, 9, 30), (0, 15, 0), (1, 11, 0), (2, 10, 30)].compactMap { day, hour, minute in
-            calendar.date(byAdding: DateComponents(day: day, hour: hour, minute: minute), to: tomorrow)
+    /// Avances de ejemplo del veterinario sobre la mascota de la cita.
+    private func loadDemo() {
+        guard updates.isEmpty else { return }
+        let now = Date.now
+        func ago(_ minutes: Double) -> Date { now.addingTimeInterval(-minutes * 60) }
+        var items = [
+            ChatUpdate(author: vet,
+                       text: String(localized: "\(petName) checked in and is calm. We'll start the exam shortly."),
+                       date: ago(180)),
+            ChatUpdate(author: "Dr. Luis Mejía",
+                       text: String(localized: "Blood test results are in. Everything looks within the normal range."),
+                       attachment: Self.demoReport(for: petName).map { .document(url: $0.url, name: $0.name, size: $0.size) },
+                       date: ago(120)),
+        ]
+        var recovery = ChatUpdate(author: vet,
+                                  text: String(localized: "\(petName) is feeling better. Still in recovery and under supervision. We're giving pain relief and soft food."),
+                                  date: ago(4), liked: true)
+        if let photo = pet?.photo { recovery.attachment = .photo(photo) }
+        items.append(recovery)
+        updates = items
+    }
+
+    /// PDF de ejemplo con resultados, para mostrar cómo se ve un documento del veterinario.
+    private static func demoReport(for petName: String) -> (url: URL, name: String, size: Int64)? {
+        let name = String(localized: "Blood test – \(petName).pdf")
+        let url = URL.temporaryDirectory.appending(path: name)
+        let renderer = UIGraphicsPDFRenderer(bounds: CGRect(x: 0, y: 0, width: 612, height: 792))
+        try? renderer.writePDF(to: url) { context in
+            context.beginPage()
+            let title = String(localized: "Blood test results – \(petName)") as NSString
+            title.draw(at: CGPoint(x: 48, y: 56), withAttributes: [.font: UIFont.boldSystemFont(ofSize: 22)])
+            let body = String(localized: "All values within the normal range.") as NSString
+            body.draw(at: CGPoint(x: 48, y: 100), withAttributes: [.font: UIFont.systemFont(ofSize: 15)])
         }
-    }
-
-    private func start() {
-        guard messages.isEmpty else { return }
-        chosenPet = petName
-        let name = UserProfile.splitName(fullName).first
-        let greeting = name.isEmpty
-            ? String(localized: "Hi! I'm here to help you book a visit. Which pet is this for?")
-            : String(localized: "Hi \(name)! I'm here to help you book a visit. Which pet is this for?")
-        messages = [ChatMessage(fromVet: true, content: .text(greeting), date: .now)]
-    }
-
-    private func sendFromUser(_ content: ChatContent) {
-        withAnimation(.snappy) { messages.append(ChatMessage(fromVet: false, content: content, date: .now)) }
-        switch content {
-        case .photo, .video, .document, .audio:
-            attachments += 1
-            if step == .details {
-                vetSays(String(localized: "Got it, thanks. Send anything else that helps, or tap \"That's everything\"."))
-            }
-        default:
-            break
-        }
-    }
-
-    /// El veterinario "escribe" un momento y responde.
-    private func vetSays(_ text: String, then next: Step? = nil, extra: ChatContent? = nil) {
-        withAnimation(.snappy) { vetTyping = true }
-        Task {
-            try? await Task.sleep(for: .milliseconds(900))
-            withAnimation(.snappy) {
-                vetTyping = false
-                if let extra { messages.append(ChatMessage(fromVet: true, content: extra, date: .now)) }
-                messages.append(ChatMessage(fromVet: true, content: .text(text), date: .now))
-                if let next { step = next }
-            }
-        }
-    }
-
-    private func choosePet(_ name: String) {
-        chosenPet = name
-        sendFromUser(.text(name))
-        vetSays(String(localized: "What's the reason for \(name)'s visit?"), then: .reason)
-    }
-
-    private func chooseReason(_ value: VisitReason) {
-        reason = value
-        sendFromUser(.text(String(localized: value.title)))
-        if value.needsDetails {
-            vetSays(String(localized: "Tell me what you've noticed. Photos, videos, documents like lab results, or a voice note all help with the diagnosis."),
-                    then: .details)
-        } else {
-            vetSays(String(localized: "Perfect. Here are my next available times:"), then: .schedule)
-        }
-    }
-
-    private func finishDetails() {
-        sendFromUser(.text(String(localized: "That's everything")))
-        vetSays(String(localized: "How long has this been going on?"), then: .duration)
-    }
-
-    private func chooseDuration(_ value: Onset) {
-        sendFromUser(.text(String(localized: value.title)))
-        let priority: TriageSummary.Priority = switch (reason, value) {
-        case (.injury, .today), (.sick, .today): .urgent
-        case (_, .overWeek): .routine
-        default: .soon
-        }
-        let summary = TriageSummary(petName: chosenPet, reason: reason ?? .checkup, priority: priority,
-                                    attachments: attachments)
-        vetSays(String(localized: "Thanks, I've reviewed everything. Here are my next available times:"),
-                then: .schedule, extra: .triage(summary))
-    }
-
-    private func chooseSlot(_ date: Date) {
-        sendFromUser(.text(date.formatted(.dateTime.weekday(.wide).hour().minute())))
-        let card = AppointmentCard(petName: chosenPet, vet: vet, reason: reason ?? .checkup, date: date, status: .pending)
-        vetSays(String(localized: "Done! I've requested the appointment. I'll confirm it in a moment."),
-                then: .done, extra: .appointment(card))
-        // La clínica confirma unos segundos después: el estado de la tarjeta cambia.
-        Task {
-            try? await Task.sleep(for: .seconds(3))
-            withAnimation(.snappy) {
-                if let index = messages.lastIndex(where: { if case .appointment = $0.content { true } else { false } }),
-                   case .appointment(var confirmed) = messages[index].content {
-                    confirmed.status = .confirmed
-                    messages[index].content = .appointment(confirmed)
-                }
-            }
-            SoftChime.shared.play(.success)
-            vetSays(String(localized: "Your appointment is confirmed. See you soon!"))
-        }
+        let size = (try? FileManager.default.attributesOfItem(atPath: url.path)[.size] as? Int64) ?? 0
+        return size > 0 ? (url, name, size) : nil
     }
 }
 
