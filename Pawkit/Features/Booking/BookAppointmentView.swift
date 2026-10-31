@@ -52,7 +52,8 @@ struct BookAppointmentView: View {
     @Environment(PetStore.self) private var store
 
     @State private var step = 0
-    @State private var selectedPets: Set<Pet.ID> = []
+    /// Una mascota por cita.
+    @State private var selectedPet: Pet.ID?
     @State private var reason: Reason?
     @State private var clinicQuery = ""
     @State private var clinic: Clinic?
@@ -72,19 +73,17 @@ struct BookAppointmentView: View {
 
     private var canContinue: Bool {
         switch step {
-        case 0: !selectedPets.isEmpty && reason != nil
+        case 0: selectedPet != nil && reason != nil
         case 1: clinic != nil
         default: day != nil && time != nil
         }
     }
 
-    private var petNames: String {
-        store.pets.filter { selectedPets.contains($0.id) }.map(\.name).formatted(.list(type: .and))
-    }
+    private var chosenPet: Pet? { store.pets.first { $0.id == selectedPet } }
 
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: 18) {
+            VStack(alignment: .leading, spacing: 14) {
                 if booked {
                     confirmation
                 } else {
@@ -101,7 +100,7 @@ struct BookAppointmentView: View {
                 }
             }
             .padding(16)
-            .padding(.top, 14)
+            .padding(.top, 8)
             .animation(.snappy, value: step)
             .animation(.snappy, value: booked)
             .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { height in
@@ -131,7 +130,7 @@ struct BookAppointmentView: View {
             }
         }
         .onAppear {
-            if selectedPets.isEmpty, let first = store.pets.first { selectedPets = [first.id] }
+            if selectedPet == nil { selectedPet = store.pets.first?.id }
         }
     }
 
@@ -139,27 +138,26 @@ struct BookAppointmentView: View {
 
     private var header: some View {
         let (title, subtitle): (LocalizedStringResource, LocalizedStringResource) = switch step {
-        case 0: ("Choose your pets", "Select who this visit is for.")
+        case 0: ("Choose your pet", "Select who this visit is for.")
         case 1: ("Choose a clinic", "Pick where to book.")
         default: ("Pick a date and time", "Choose what works best.")
         }
-        return VStack(spacing: 4) {
+        return VStack(spacing: 3) {
             Text(title)
-                .font(.system(size: 26, weight: .bold, design: .rounded))
+                .font(.system(size: 22, weight: .bold, design: .rounded))
             Text(subtitle)
-                .font(.subheadline)
+                .font(.footnote)
                 .foregroundStyle(.secondary)
-            HStack(spacing: 6) {
+            HStack(spacing: 5) {
                 ForEach(0..<3, id: \.self) { index in
                     Capsule()
                         .fill(index <= step ? Theme.green : Color(.systemGray5))
-                        .frame(width: index == step ? 22 : 8, height: 8)
+                        .frame(width: index == step ? 18 : 6, height: 6)
                 }
             }
-            .padding(.top, 8)
-            Text("Step \(step + 1) of 3")
-                .font(.caption)
-                .foregroundStyle(.secondary)
+            .padding(.top, 6)
+            .accessibilityElement()
+            .accessibilityLabel(Text("Step \(step + 1) of 3"))
         }
         .frame(maxWidth: .infinity)
         .multilineTextAlignment(.center)
@@ -168,48 +166,59 @@ struct BookAppointmentView: View {
     // MARK: - Paso 1
 
     private var petsStep: some View {
-        VStack(spacing: 12) {
-            LazyVGrid(columns: [GridItem(.flexible(), spacing: 10), GridItem(.flexible(), spacing: 10)], spacing: 10) {
-                ForEach(store.pets) { pet in
-                    let isOn = selectedPets.contains(pet.id)
-                    Button {
-                        withAnimation(.snappy) { selectedPets.formSymmetricDifference([pet.id]) }
-                    } label: {
-                        VStack(alignment: .leading, spacing: 10) {
-                            PetAvatar(pet: pet, size: 56)
-                            VStack(alignment: .leading, spacing: 2) {
-                                Text(verbatim: pet.name).font(.headline)
-                                Text("\(Text(pet.breed.isEmpty ? pet.species.title : LocalizedStringResource(stringLiteral: pet.breed))) · \(Text("\(pet.age()) years"))")
-                                    .font(.caption)
+        VStack(spacing: 8) {
+            // Fila que se desliza: aguanta muchas mascotas sin hacer más alta la hoja.
+            ScrollView(.horizontal) {
+                HStack(spacing: 8) {
+                    ForEach(store.pets) { pet in
+                        let isOn = selectedPet == pet.id
+                        Button { withAnimation(.snappy) { selectedPet = pet.id } } label: {
+                            HStack(spacing: 10) {
+                                PetAvatar(pet: pet, size: 40)
+                                VStack(alignment: .leading, spacing: 1) {
+                                    Text(verbatim: pet.name).font(.subheadline.weight(.semibold))
+                                    Group {
+                                        if pet.breed.isEmpty { Text(pet.species.title) } else { Text(verbatim: pet.breed) }
+                                    }
+                                    .font(.caption2)
                                     .foregroundStyle(.secondary)
                                     .lineLimit(1)
+                                }
+                                .frame(maxWidth: 96, alignment: .leading)
                             }
+                            .padding(.leading, 8)
+                            .padding(.trailing, 12)
+                            .padding(.vertical, 8)
+                            .selectableCard(isOn)
                         }
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                        .padding(14)
-                        .overlay(alignment: .topTrailing) { check(isOn).padding(12) }
-                        .selectableCard(isOn)
+                        .buttonStyle(.plain)
+                        .accessibilityAddTraits(isOn ? .isSelected : [])
                     }
-                    .buttonStyle(.plain)
-                    .accessibilityAddTraits(isOn ? .isSelected : [])
                 }
+                .padding(.vertical, 4)
+                .padding(.horizontal, 16)
             }
+            .scrollIndicators(.hidden)
+            .padding(.horizontal, -16)
+            .padding(.bottom, 4)
+
             ForEach(Reason.allCases, id: \.self) { item in
                 let isOn = reason == item
                 Button { withAnimation(.snappy) { reason = item } } label: {
-                    HStack(spacing: 14) {
+                    HStack(spacing: 12) {
                         Image(systemName: item.symbol)
-                            .font(.system(size: 18))
+                            .font(.system(size: 16))
                             .foregroundStyle(Theme.green)
-                            .frame(width: 28)
-                        VStack(alignment: .leading, spacing: 2) {
+                            .frame(width: 24)
+                        VStack(alignment: .leading, spacing: 1) {
                             Text(item.title).font(.subheadline.weight(.semibold))
-                            Text(item.detail).font(.caption).foregroundStyle(.secondary)
+                            Text(item.detail).font(.caption2).foregroundStyle(.secondary)
                         }
                         Spacer()
                         check(isOn)
                     }
-                    .padding(14)
+                    .padding(.horizontal, 14)
+                    .padding(.vertical, 10)
                     .selectableCard(isOn)
                 }
                 .buttonStyle(.plain)
@@ -249,7 +258,7 @@ struct BookAppointmentView: View {
                                     .background(Theme.green)
                             }
                         }
-                        .frame(width: 46, height: 46)
+                        .frame(width: 40, height: 40)
                         .clipShape(Circle())
                         VStack(alignment: .leading, spacing: 2) {
                             Text(verbatim: item.name).font(.subheadline.weight(.semibold))
@@ -260,7 +269,8 @@ struct BookAppointmentView: View {
                         Spacer()
                         check(isOn)
                     }
-                    .padding(12)
+                    .padding(.horizontal, 12)
+                    .padding(.vertical, 9)
                     .selectableCard(isOn)
                 }
                 .buttonStyle(.plain)
@@ -354,7 +364,7 @@ struct BookAppointmentView: View {
             Text("You're booked!")
                 .font(.system(size: 26, weight: .bold, design: .rounded))
             VStack(spacing: 0) {
-                summaryRow("Pets", Text(verbatim: petNames))
+                summaryRow("Pet", Text(verbatim: chosenPet?.name ?? ""))
                 SettingsDivider()
                 summaryRow("Reason", reason.map { Text($0.title) } ?? Text(verbatim: ""))
                 SettingsDivider()
@@ -364,8 +374,8 @@ struct BookAppointmentView: View {
             }
             .background(Color(.systemBackground))
             .cardStyle(cornerRadius: 20)
-            if let first = store.pets.first(where: { selectedPets.contains($0.id) }) {
-                Button { onOpenChat(first.name) } label: {
+            if let pet = chosenPet {
+                Button { onOpenChat(pet.name) } label: {
                     Text("Open appointment chat")
                         .font(.headline)
                         .foregroundStyle(.white)
@@ -392,7 +402,7 @@ struct BookAppointmentView: View {
 
     private func check(_ isOn: Bool) -> some View {
         Image(systemName: isOn ? "checkmark.circle.fill" : "circle")
-            .font(.title3)
+            .font(.body)
             .foregroundStyle(isOn ? Theme.green : Color(.systemGray3))
     }
 
@@ -408,7 +418,7 @@ struct BookAppointmentView: View {
             Text(step < 2 ? "Continue" : "Confirm now")
                 .font(.headline)
                 .foregroundStyle(canContinue ? .white : Color.secondary)
-                .frame(maxWidth: .infinity, minHeight: 52)
+                .frame(maxWidth: .infinity, minHeight: 48)
                 .background(canContinue ? AnyShapeStyle(Theme.green) : AnyShapeStyle(Color(.systemGray5)), in: Capsule())
         }
         .buttonStyle(.plain)
