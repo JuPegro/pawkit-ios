@@ -160,77 +160,101 @@ struct VetChatView: View {
         .padding(.vertical, 2)
     }
 
+    /// La veterinaria a la izquierda (tarjeta blanca con su avatar y nombre); el dueño a la
+    /// derecha (burbuja verde). Así se distingue quién publicó cada cosa.
     private func card(_ update: ChatUpdate) -> some View {
-        VStack(alignment: .leading, spacing: 0) {
-            HStack(spacing: 6) {
-                Group {
-                    if let author = update.author { Text(verbatim: author) } else { Text("You") }
+        let mine = update.author == nil
+        let shape = RoundedRectangle(cornerRadius: 20, style: .continuous)
+        return HStack(alignment: .bottom, spacing: 8) {
+            if mine {
+                Spacer(minLength: 48)
+            } else {
+                authorAvatar(update.author ?? "")
+            }
+            VStack(alignment: .leading, spacing: 0) {
+                if let author = update.author {
+                    Text(verbatim: author)
+                        .font(.caption.weight(.semibold))
+                        .foregroundStyle(Theme.greenDark)
+                        .padding(.horizontal, 14)
+                        .padding(.top, 10)
+                        .padding(.bottom, update.attachment == nil ? 2 : 10)
                 }
-                .font(.footnote.weight(.semibold))
-                Text(verbatim: "·").foregroundStyle(.tertiary)
-                Text(update.date, format: .relative(presentation: .named))
-                    .font(.footnote)
-                    .foregroundStyle(.secondary)
-                Spacer()
-                Image(systemName: "checkmark")
-                    .overlay(Image(systemName: "checkmark").offset(x: 5))
-                    .font(.caption2.weight(.semibold))
-                    .foregroundStyle(update.seen ? Theme.green : Color.secondary.opacity(0.5))
-                    .padding(.trailing, 5)
-                    .accessibilityLabel(Text(update.seen ? "Seen" : "Sent"))
-            }
-            .padding(.horizontal, 14)
-            .padding(.top, 12)
-            .padding(.bottom, update.attachment == nil ? 0 : 12)
-
-            if let attachment = update.attachment {
-                attachmentView(attachment)
-            }
-
-            if let text = update.text {
-                Text(verbatim: text)
-                    .font(.subheadline)
-                    .foregroundStyle(.primary.opacity(0.85))
-                    .fixedSize(horizontal: false, vertical: true)
-                    .padding(.horizontal, 14)
-                    .padding(.top, update.attachment == nil ? 6 : 12)
-            }
-
-            Color.clear.frame(height: 14)
-        }
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .background(Color(.systemBackground))
-        .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
-        .cardStyle(cornerRadius: 20)
-        .contentShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
-        // Como WhatsApp: doble toque = ❤️, mantener presionado = elegir reacción.
-        .onTapGesture(count: 2) { react(update, with: "❤️") }
-        .onLongPressGesture(minimumDuration: 0.35) {
-            withAnimation(.spring(duration: 0.3, bounce: 0.3)) { reacting = update.id }
-        }
-        .sensoryFeedback(.impact(weight: .light), trigger: reacting == update.id)
-        .overlay(alignment: .bottomTrailing) {
-            if let reaction = update.reaction {
-                Button { withAnimation(.spring(duration: 0.3, bounce: 0.3)) { reacting = update.id } } label: {
-                    Text(verbatim: reaction)
-                        .font(.system(size: 15))
-                        .padding(.horizontal, 7)
-                        .padding(.vertical, 3)
-                        .background(Color(.systemBackground), in: Capsule())
-                        .cardStyle(in: Capsule())
+                if let attachment = update.attachment {
+                    attachmentView(attachment)
+                        .padding(.top, mine ? 4 : 0)
                 }
-                .buttonStyle(.plain)
-                .offset(x: -14, y: 12)
-                .transition(.scale.combined(with: .opacity))
-                .accessibilityLabel(Text("Reaction \(reaction)"))
+                if let text = update.text {
+                    Text(verbatim: text)
+                        .font(.subheadline)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .padding(.horizontal, 14)
+                        .padding(.top, update.attachment == nil && mine ? 10 : 8)
+                }
+                HStack(spacing: 4) {
+                    Spacer(minLength: 0)
+                    Text(update.date, format: .dateTime.hour().minute())
+                        .font(.caption2)
+                    if mine {
+                        Image(systemName: "checkmark")
+                            .overlay(Image(systemName: "checkmark").offset(x: 4))
+                            .font(.system(size: 9, weight: .bold))
+                            .padding(.trailing, 4)
+                            .accessibilityLabel(Text(update.seen ? "Seen" : "Sent"))
+                    }
+                }
+                .opacity(0.6)
+                .padding(.horizontal, 14)
+                .padding(.top, 4)
+                .padding(.bottom, 8)
             }
-        }
-        .overlay(alignment: .topLeading) {
-            if reacting == update.id { reactionBar(for: update).offset(x: 10, y: -24) }
+            .foregroundStyle(mine ? Color.white : .primary)
+            .frame(maxWidth: 290, alignment: .leading)
+            .fixedSize(horizontal: update.attachment == nil, vertical: false)
+            .background(mine ? AnyShapeStyle(Theme.green) : AnyShapeStyle(Color(.systemBackground)), in: shape)
+            .clipShape(shape)
+            .cardStyle(in: shape, border: mine ? .clear : Color(.systemGray4).opacity(0.7))
+            .contentShape(shape)
+            // Como WhatsApp: doble toque = ❤️, mantener presionado = elegir reacción.
+            .onTapGesture(count: 2) { react(update, with: "❤️") }
+            .onLongPressGesture(minimumDuration: 0.35) {
+                withAnimation(.spring(duration: 0.3, bounce: 0.3)) { reacting = update.id }
+            }
+            .sensoryFeedback(.impact(weight: .light), trigger: reacting == update.id)
+            .overlay(alignment: mine ? .bottomLeading : .bottomTrailing) {
+                if let reaction = update.reaction {
+                    Button { withAnimation(.spring(duration: 0.3, bounce: 0.3)) { reacting = update.id } } label: {
+                        Text(verbatim: reaction)
+                            .font(.system(size: 15))
+                            .padding(.horizontal, 7)
+                            .padding(.vertical, 3)
+                            .background(Color(.systemBackground), in: Capsule())
+                            .cardStyle(in: Capsule())
+                    }
+                    .buttonStyle(.plain)
+                    .offset(x: mine ? 14 : -14, y: 12)
+                    .transition(.scale.combined(with: .opacity))
+                    .accessibilityLabel(Text("Reaction \(reaction)"))
+                }
+            }
+            .overlay(alignment: mine ? .topTrailing : .topLeading) {
+                if reacting == update.id { reactionBar(for: update).offset(y: -50) }
+            }
+            if !mine { Spacer(minLength: 24) }
         }
         .zIndex(reacting == update.id ? 1 : 0)
-        .padding(.bottom, update.reaction == nil ? 0 : 8)
+        .padding(.bottom, update.reaction == nil ? 0 : 10)
         .transition(.move(edge: .bottom).combined(with: .opacity))
+    }
+
+    private func authorAvatar(_ name: String) -> some View {
+        Text(verbatim: UserProfile.initials(from: name.replacingOccurrences(of: "Dr. ", with: "")))
+            .font(.caption2.weight(.bold))
+            .foregroundStyle(.white)
+            .frame(width: 30, height: 30)
+            .background(LinearGradient(colors: [Theme.green, Theme.greenDark],
+                                       startPoint: .topLeading, endPoint: .bottomTrailing), in: Circle())
+            .accessibilityHidden(true)
     }
 
     /// Barra de emojis sobre la publicación; tocar el mismo otra vez lo quita.
@@ -266,14 +290,14 @@ struct VetChatView: View {
         case .photo(let data):
             if let image = UIImage(data: data) {
                 Color.clear
-                    .frame(height: 220)
+                    .frame(width: 290, height: 220)
                     .overlay { Image(uiImage: image).resizable().scaledToFill().allowsHitTesting(false) }
                     .clipped()
             }
         case .video(let media):
             Button { playingVideo = media } label: {
                 Color.clear
-                    .frame(height: 220)
+                    .frame(width: 290, height: 220)
                     .overlay {
                         if let image = UIImage(data: media.image) {
                             Image(uiImage: image).resizable().scaledToFill()
