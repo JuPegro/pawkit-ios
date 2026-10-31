@@ -61,8 +61,9 @@ struct BookAppointmentView: View {
     @State private var time: Int?
     @State private var booked = false
     @State private var showsCalendar = false
-    /// Alto del contenido del paso: la hoja mide eso (más el botón), no toda la pantalla.
-    @State private var contentHeight: CGFloat = 460
+    /// Mismo alto en los tres pasos; solo crece con el calendario abierto.
+    private static let sheetHeight: CGFloat = 480
+    private static let calendarHeight: CGFloat = 760
 
     private static let hours = [8, 9, 10, 11, 13, 14, 15, 16, 17, 18, 19, 20]
 
@@ -104,12 +105,8 @@ struct BookAppointmentView: View {
             .padding(.top, 8)
             .animation(.snappy, value: step)
             .animation(.snappy, value: booked)
-            .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { height in
-                withAnimation(.snappy) { contentHeight = height }
-            }
         }
-        // Alto justo: el contenido, el botón de abajo y la agarradera.
-        .presentationDetents([.height(contentHeight + (booked ? 24 : 96))])
+        .presentationDetents([.height(showsCalendar && step == 2 && !booked ? Self.calendarHeight : Self.sheetHeight)])
         .scrollIndicators(.hidden)
         .background(Color(.systemGroupedBackground))
         .safeAreaInset(edge: .bottom, spacing: 0) { if !booked { bottomButton } }
@@ -463,7 +460,9 @@ struct BookAppointmentView: View {
         .disabled(!canContinue)
         .sensoryFeedback(.success, trigger: booked)
         .padding(.horizontal, 16)
-        .padding(.vertical, 10)
+        .padding(.top, 8)
+        // Más abajo: casi pegado al borde redondeado de la hoja.
+        .padding(.bottom, -8)
         .background(Color(.systemGroupedBackground).opacity(0.96))
     }
 }
