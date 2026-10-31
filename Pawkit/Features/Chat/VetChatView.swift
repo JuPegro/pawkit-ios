@@ -21,6 +21,8 @@ struct ChatUpdate: Identifiable, Equatable {
     let date: Date
     var liked = false
     var seen = true
+    /// Mensaje de estado de la veterinaria: la mascota pasó a esta etapa.
+    var stage: CareStage?
 }
 
 /// Etapas de la mascota en la clínica durante la cita.
@@ -39,15 +41,14 @@ enum CareStage: Int, CaseIterable {
 }
 
 /// Hilo de una cita, como Gemma Vet: el veterinario publica avances de la mascota (foto, video,
-/// documento o nota de voz con texto) y el dueño reacciona, responde y sube lo suyo. Arriba, la
-/// etapa en la que está la mascota. Los avances son de ejemplo hasta tener servidor.
+/// documento o nota de voz con texto) y mensajes de estado ("pasó a Recuperación"); el dueño
+/// reacciona, responde y sube lo suyo. Los avances son de ejemplo hasta tener servidor.
 struct VetChatView: View {
     let vet: String
     let petName: String
 
     @Environment(PetStore.self) private var store
     @State private var updates: [ChatUpdate] = []
-    @State private var stage = CareStage.recovery
     @State private var draft = ""
 
     @State private var photoItems: [PhotosPickerItem] = []
@@ -66,7 +67,10 @@ struct VetChatView: View {
             ScrollView {
                 LazyVStack(spacing: 14) {
                     ForEach(updates) { update in
-                        card(update).id(update.id)
+                        Group {
+                            if let stage = update.stage { statusMessage(stage, date: update.date) } else { card(update) }
+                        }
+                        .id(update.id)
                     }
                 }
                 .padding(.horizontal, 16)
@@ -79,7 +83,6 @@ struct VetChatView: View {
             }
         }
         .background(Color(.systemGroupedBackground))
-        .safeAreaInset(edge: .top, spacing: 0) { statusBar }
         .safeAreaInset(edge: .bottom, spacing: 0) { composer }
         .navigationBarTitleDisplayMode(.inline)
         .toolbar(.visible, for: .navigationBar)
@@ -129,65 +132,41 @@ struct VetChatView: View {
         }
     }
 
-    // MARK: - Estado
-
-    /// Etapa actual de la mascota en la clínica; las ya pasadas en verde.
-    private var statusBar: some View {
-        VStack(alignment: .leading, spacing: 8) {
-            HStack(spacing: 6) {
-                Circle().fill(Theme.green).frame(width: 8, height: 8)
-                Text("Status: \(Text(stage.title))")
-                    .font(.footnote.weight(.semibold))
-                    .foregroundStyle(Theme.greenDark)
-                Spacer()
-                if let last = updates.last {
-                    Text("Updated \(Text(last.date, format: .relative(presentation: .named)))")
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
-                }
-            }
-            HStack(spacing: 6) {
-                ForEach(CareStage.allCases, id: \.self) { item in
-                    VStack(spacing: 5) {
-                        Capsule()
-                            .fill(item.rawValue <= stage.rawValue ? Theme.green : Color(.systemGray5))
-                            .frame(height: 4)
-                        Text(item.title)
-                            .font(.caption2.weight(item == stage ? .bold : .medium))
-                            .foregroundStyle(item == stage ? Theme.greenDark : .secondary)
-                            .lineLimit(1)
-                            .minimumScaleFactor(0.8)
-                    }
-                    .frame(maxWidth: .infinity)
-                }
-            }
-        }
-        .padding(.horizontal, 16)
-        .padding(.top, 6)
-        .padding(.bottom, 10)
-        .background(Color(.systemGroupedBackground))
-        .accessibilityElement(children: .combine)
-    }
-
     // MARK: - Publicaciones
+
+    /// Aviso de la veterinaria cuando la mascota cambia de etapa, centrado y discreto.
+    private func statusMessage(_ stage: CareStage, date: Date) -> some View {
+        HStack(spacing: 6) {
+            Circle().fill(Theme.green).frame(width: 7, height: 7)
+            Text("\(Text(verbatim: petName)) is now in \(Text(stage.title).fontWeight(.semibold))")
+                .foregroundStyle(Theme.greenDark)
+            Text(verbatim: "·").foregroundStyle(.tertiary)
+            Text(date, format: .relative(presentation: .named))
+                .foregroundStyle(.secondary)
+        }
+        .font(.caption)
+        .padding(.horizontal, 14)
+        .padding(.vertical, 8)
+        .background(Theme.greenLight.opacity(0.7), in: Capsule())
+        .frame(maxWidth: .infinity)
+        .padding(.vertical, 2)
+    }
 
     private func card(_ update: ChatUpdate) -> some View {
         VStack(alignment: .leading, spacing: 0) {
-            VStack(alignment: .leading, spacing: 2) {
+            HStack(spacing: 6) {
                 Group {
-                    if let author = update.author {
-                        Text("Uploaded by \(Text(verbatim: author).fontWeight(.semibold))")
-                    } else {
-                        Text("Uploaded by \(Text("you").fontWeight(.semibold))")
-                    }
+                    if let author = update.author { Text(verbatim: author) } else { Text("You") }
                 }
-                .font(.footnote)
-                .foregroundStyle(.secondary)
+                .font(.footnote.weight(.semibold))
+                Text(verbatim: "·").foregroundStyle(.tertiary)
                 Text(update.date, format: .relative(presentation: .named))
-                    .font(.footnote.weight(.semibold))
-                    .foregroundStyle(Theme.green)
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
             }
-            .padding(14)
+            .padding(.horizontal, 14)
+            .padding(.top, 12)
+            .padding(.bottom, update.attachment == nil ? 0 : 12)
 
             if let attachment = update.attachment {
                 attachmentView(attachment)
@@ -199,14 +178,14 @@ struct VetChatView: View {
                     .foregroundStyle(.primary.opacity(0.85))
                     .fixedSize(horizontal: false, vertical: true)
                     .padding(.horizontal, 14)
-                    .padding(.top, 12)
+                    .padding(.top, update.attachment == nil ? 6 : 12)
             }
 
             HStack {
                 Button {
                     withAnimation(.snappy) { toggleLike(update) }
                 } label: {
-                    IconlyImage(.heart, style: update.liked ? .bold : .light, size: 22)
+                    IconlyImage(.heart, style: update.liked ? .bold : .light, size: 19)
                         .foregroundStyle(update.liked ? .red : .secondary)
                 }
                 .buttonStyle(.plain)
@@ -219,7 +198,8 @@ struct VetChatView: View {
                     .foregroundStyle(update.seen ? Theme.green : Color.secondary.opacity(0.5))
                     .accessibilityLabel(Text(update.seen ? "Seen" : "Sent"))
             }
-            .padding(14)
+            .padding(.horizontal, 14)
+            .padding(.vertical, 10)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(Color(.systemBackground))
@@ -428,6 +408,7 @@ struct VetChatView: View {
         let now = Date.now
         func ago(_ minutes: Double) -> Date { now.addingTimeInterval(-minutes * 60) }
         var items = [
+            ChatUpdate(author: vet, date: ago(181), stage: .checkedIn),
             ChatUpdate(author: vet,
                        text: String(localized: "\(petName) checked in and is calm. We'll start the exam shortly."),
                        date: ago(180)),
@@ -435,6 +416,8 @@ struct VetChatView: View {
                        text: String(localized: "Blood test results are in. Everything looks within the normal range."),
                        attachment: Self.demoReport(for: petName).map { .document(url: $0.url, name: $0.name, size: $0.size) },
                        date: ago(120)),
+            ChatUpdate(author: vet, date: ago(60), stage: .treatment),
+            ChatUpdate(author: vet, date: ago(5), stage: .recovery),
         ]
         var recovery = ChatUpdate(author: vet,
                                   text: String(localized: "\(petName) is feeling better. Still in recovery and under supervision. We're giving pain relief and soft food."),

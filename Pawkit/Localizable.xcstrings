@@ -57,6 +57,16 @@
         }
       }
     },
+    "%@ is now in %@": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ pasó a %2$@"
+          }
+        }
+      }
+    },
     "%@ wants to share their pets with you": {
       "localizations": {
         "es": {
@@ -5309,16 +5319,6 @@
         }
       }
     },
-    "Status: %@": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Estado: %@"
-          }
-        }
-      }
-    },
     "Steps up and enjoys gentle scratches": {
       "localizations": {
         "es": {
@@ -5635,26 +5635,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Próximas citas"
-          }
-        }
-      }
-    },
-    "Updated %@": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Actualizado %@"
-          }
-        }
-      }
-    },
-    "Uploaded by %@": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Subido por %@"
           }
         }
       }
@@ -6009,6 +5989,16 @@
         }
       }
     },
+    "You": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tú"
+          }
+        }
+      }
+    },
     "You can now help care for their pets.": {
       "localizations": {
         "es": {
@@ -6199,16 +6189,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Otra relación"
-          }
-        }
-      }
-    },
-    "you": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ti"
           }
         }
       }
