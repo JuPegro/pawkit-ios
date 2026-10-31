@@ -60,6 +60,7 @@ struct BookAppointmentView: View {
     @State private var day: Date?
     @State private var time: Int?
     @State private var booked = false
+    @State private var showsCalendar = false
     /// Alto del contenido del paso: la hoja mide eso (más el botón), no toda la pantalla.
     @State private var contentHeight: CGFloat = 460
 
@@ -68,7 +69,7 @@ struct BookAppointmentView: View {
     private var days: [Date] {
         let calendar = Calendar.current
         let start = calendar.startOfDay(for: .now)
-        return (1...6).compactMap { calendar.date(byAdding: .day, value: $0, to: start) }
+        return (1...60).compactMap { calendar.date(byAdding: .day, value: $0, to: start) }
     }
 
     private var canContinue: Bool {
@@ -287,31 +288,46 @@ struct BookAppointmentView: View {
                 Label("Select a date", systemImage: "calendar.badge.plus")
                     .font(.subheadline.weight(.semibold))
                 Spacer()
-                if let first = days.first {
-                    Text(first, format: .dateTime.month(.wide).year())
-                        .font(.footnote)
-                        .foregroundStyle(.secondary)
-                }
-            }
-            HStack(spacing: 8) {
-                ForEach(days, id: \.self) { date in
-                    let isOn = day == date
-                    Button { withAnimation(.snappy) { day = date; time = nil } } label: {
-                        VStack(spacing: 4) {
-                            Text(date, format: .dateTime.weekday(.abbreviated))
-                                .font(.caption)
-                                .foregroundStyle(isOn ? .white.opacity(0.85) : .secondary)
-                            Text(date, format: .dateTime.day())
-                                .font(.headline)
-                                .foregroundStyle(isOn ? .white : .primary)
-                        }
-                        .frame(maxWidth: .infinity, minHeight: 64)
-                        .background(isOn ? AnyShapeStyle(Theme.green) : AnyShapeStyle(Color(.systemBackground)),
-                                    in: RoundedRectangle(cornerRadius: 16, style: .continuous))
-                        .cardStyle(in: RoundedRectangle(cornerRadius: 16, style: .continuous),
-                                   border: isOn ? .clear : Color(.systemGray4).opacity(0.7))
+                // El mes sigue a la fecha elegida; al tocarlo se abre el calendario completo.
+                Button { withAnimation(.snappy) { showsCalendar.toggle() } } label: {
+                    HStack(spacing: 4) {
+                        Text(day ?? days.first ?? .now, format: .dateTime.month(.wide).year())
+                        Image(systemName: showsCalendar ? "chevron.up" : "calendar")
+                            .font(.caption.weight(.semibold))
                     }
-                    .buttonStyle(.plain)
+                    .font(.footnote.weight(.medium))
+                    .foregroundStyle(Theme.greenDark)
+                }
+                .buttonStyle(.plain)
+            }
+            if showsCalendar {
+                DatePicker("Date", selection: Binding(get: { day ?? days[0] }, set: { date in
+                    withAnimation(.snappy) {
+                        day = Calendar.current.startOfDay(for: date)
+                        time = nil
+                        showsCalendar = false
+                    }
+                }), in: days[0]...(days.last ?? days[0]), displayedComponents: .date)
+                    .datePickerStyle(.graphical)
+                    .tint(Theme.green)
+                    .labelsHidden()
+                    .padding(8)
+                    .background(Color(.systemBackground), in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+                    .transition(.opacity.combined(with: .move(edge: .top)))
+            } else {
+                ScrollViewReader { proxy in
+                    ScrollView(.horizontal) {
+                        HStack(spacing: 8) {
+                            ForEach(days, id: \.self) { date in
+                                dayTile(date).id(date)
+                            }
+                        }
+                        .padding(.horizontal, 16)
+                        .padding(.vertical, 4)
+                    }
+                    .scrollIndicators(.hidden)
+                    .padding(.horizontal, -16)
+                    .onAppear { if let day { proxy.scrollTo(day, anchor: .center) } }
                 }
             }
             Label("Select a time", systemImage: "clock")
@@ -338,6 +354,28 @@ struct BookAppointmentView: View {
                 }
             }
         }
+    }
+
+    private func dayTile(_ date: Date) -> some View {
+        let isOn = day == date
+        return Button { withAnimation(.snappy) { day = date; time = nil } } label: {
+            VStack(spacing: 4) {
+                Text(date, format: .dateTime.weekday(.abbreviated))
+                    .font(.caption)
+                    .foregroundStyle(isOn ? .white.opacity(0.85) : .secondary)
+                Text(date, format: .dateTime.day())
+                    .font(.headline)
+                    .foregroundStyle(isOn ? .white : .primary)
+            }
+            .frame(width: 50, height: 62)
+            .background(isOn ? AnyShapeStyle(Theme.green) : AnyShapeStyle(Color(.systemBackground)),
+                        in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+            .cardStyle(in: RoundedRectangle(cornerRadius: 16, style: .continuous),
+                       border: isOn ? .clear : Color(.systemGray4).opacity(0.7))
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(Text(date, format: .dateTime.weekday(.wide).day().month(.wide)))
+        .accessibilityAddTraits(isOn ? .isSelected : [])
     }
 
     /// Algunos horarios ocupados, distintos según el día (de ejemplo).
