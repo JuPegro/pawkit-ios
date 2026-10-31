@@ -85,7 +85,8 @@ struct HomeView: View {
                     path.append(SettingsPage.chat(vet: "Dr. Ana Reyes", petName: petName))
                 }
                 .presentationDragIndicator(.visible)
-                .presentationCornerRadius(36)
+                // Sin radio propio: iOS lo hace concéntrico con las esquinas de la pantalla.
+                .presentationBackground(Color(.systemGroupedBackground))
             }
             .sheet(isPresented: $showsAppointments) {
                 UpcomingAppointmentsView(visits: HomeAgenda.visits(for: store.pets), pets: store.pets)

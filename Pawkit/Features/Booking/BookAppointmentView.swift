@@ -108,7 +108,7 @@ struct BookAppointmentView: View {
         }
         .presentationDetents([.height(showsCalendar && step == 2 && !booked ? Self.calendarHeight : Self.sheetHeight)])
         .scrollIndicators(.hidden)
-        .background(Color(.systemGroupedBackground))
+        .scrollBounceBehavior(.basedOnSize)
         .safeAreaInset(edge: .bottom, spacing: 0) { if !booked { bottomButton } }
         .overlay(alignment: .topLeading) {
             if step > 0, !booked {
@@ -461,9 +461,7 @@ struct BookAppointmentView: View {
         .sensoryFeedback(.success, trigger: booked)
         .padding(.horizontal, 16)
         .padding(.top, 8)
-        // Más abajo: casi pegado al borde redondeado de la hoja.
-        .padding(.bottom, -8)
-        .background(Color(.systemGroupedBackground).opacity(0.96))
+        .padding(.bottom, 4)
     }
 }
 
