@@ -261,7 +261,7 @@ struct HomeView: View {
     // MARK: - Reservar y accesos
 
     private var bookCard: some View {
-        BookAppointmentCard(action: {})
+        BookAppointmentCard { path.append(SettingsPage.book) }
     }
 
     private var quickActions: some View {

@@ -1,0 +1,420 @@
+import SwiftUI
+
+/// Clínica para reservar (de ejemplo hasta tener directorio real).
+struct Clinic: Identifiable, Hashable {
+    let id = UUID()
+    let name: String
+    let address: String
+    let distance: String
+    var photo: String?
+
+    static let all = [
+        Clinic(name: "Pawkit Animal Hospital", address: "Av. Winston Churchill 95", distance: "1.2 km", photo: "service-checkup"),
+        Clinic(name: "Greenwood Veterinary Clinic", address: "Calle El Conde 48", distance: "2.1 km", photo: "service-vaccines"),
+        Clinic(name: "Happy Tails Vet Center", address: "Av. Abraham Lincoln 215", distance: "3.4 km", photo: "service-grooming"),
+        Clinic(name: "City Pet Care", address: "Av. 27 de Febrero 76", distance: "4.0 km", photo: "service-daycare"),
+    ]
+}
+
+/// Reservar una cita en 3 pasos, como página (sin modal): mascotas y motivo, clínica, y fecha
+/// y hora. Al confirmar se puede abrir el chat de la cita.
+struct BookAppointmentView: View {
+    enum Reason: CaseIterable, Hashable {
+        case checkup, vaccination, concern
+
+        var title: LocalizedStringResource {
+            switch self {
+            case .checkup: "Annual check-up"
+            case .vaccination: "Vaccination"
+            case .concern: "Health concern"
+            }
+        }
+
+        var detail: LocalizedStringResource {
+            switch self {
+            case .checkup: "Routine exam and overall health"
+            case .vaccination: "Vaccines and preventive care"
+            case .concern: "Symptoms, illness or unusual behavior"
+            }
+        }
+
+        var symbol: String {
+            switch self {
+            case .checkup: "cross"
+            case .vaccination: "cross.case"
+            case .concern: "stethoscope"
+            }
+        }
+    }
+
+    @Environment(PetStore.self) private var store
+
+    @State private var step = 0
+    @State private var selectedPets: Set<Pet.ID> = []
+    @State private var reason: Reason?
+    @State private var clinicQuery = ""
+    @State private var clinic: Clinic?
+    @State private var day: Date?
+    @State private var time: Int?
+    @State private var booked = false
+
+    private static let hours = [8, 9, 10, 11, 13, 14, 15, 16, 17, 18, 19, 20]
+
+    private var days: [Date] {
+        let calendar = Calendar.current
+        let start = calendar.startOfDay(for: .now)
+        return (1...6).compactMap { calendar.date(byAdding: .day, value: $0, to: start) }
+    }
+
+    private var canContinue: Bool {
+        switch step {
+        case 0: !selectedPets.isEmpty && reason != nil
+        case 1: clinic != nil
+        default: day != nil && time != nil
+        }
+    }
+
+    private var petNames: String {
+        store.pets.filter { selectedPets.contains($0.id) }.map(\.name).formatted(.list(type: .and))
+    }
+
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 18) {
+                if booked {
+                    confirmation
+                } else {
+                    header
+                    Group {
+                        switch step {
+                        case 0: petsStep
+                        case 1: clinicStep
+                        default: timeStep
+                        }
+                    }
+                    .transition(.asymmetric(insertion: .move(edge: .trailing).combined(with: .opacity),
+                                            removal: .move(edge: .leading).combined(with: .opacity)))
+                }
+            }
+            .padding(16)
+            .animation(.snappy, value: step)
+            .animation(.snappy, value: booked)
+        }
+        .scrollIndicators(.hidden)
+        .background(Color(.systemGroupedBackground))
+        .safeAreaInset(edge: .bottom, spacing: 0) { if !booked { bottomButton } }
+        .navigationTitle("Book an appointment")
+        .navigationBarTitleDisplayMode(.inline)
+        .toolbar(.visible, for: .navigationBar)
+        .toolbar {
+            if step > 0, !booked {
+                ToolbarItem(placement: .topBarLeading) {
+                    Button { withAnimation(.snappy) { step -= 1 } } label: {
+                        Image(systemName: "chevron.left")
+                    }
+                    .accessibilityLabel(Text("Back"))
+                }
+            }
+        }
+        .navigationBarBackButtonHidden(step > 0 && !booked)
+        .onAppear {
+            if selectedPets.isEmpty, let first = store.pets.first { selectedPets = [first.id] }
+        }
+    }
+
+    // MARK: - Encabezado
+
+    private var header: some View {
+        let (title, subtitle): (LocalizedStringResource, LocalizedStringResource) = switch step {
+        case 0: ("Choose your pets", "Select who this visit is for.")
+        case 1: ("Choose a clinic", "Pick where to book.")
+        default: ("Pick a date and time", "Choose what works best.")
+        }
+        return VStack(spacing: 4) {
+            Text(title)
+                .font(.system(size: 26, weight: .bold, design: .rounded))
+            Text(subtitle)
+                .font(.subheadline)
+                .foregroundStyle(.secondary)
+            HStack(spacing: 6) {
+                ForEach(0..<3, id: \.self) { index in
+                    Capsule()
+                        .fill(index <= step ? Theme.green : Color(.systemGray5))
+                        .frame(width: index == step ? 22 : 8, height: 8)
+                }
+            }
+            .padding(.top, 8)
+            Text("Step \(step + 1) of 3")
+                .font(.caption)
+                .foregroundStyle(.secondary)
+        }
+        .frame(maxWidth: .infinity)
+        .multilineTextAlignment(.center)
+    }
+
+    // MARK: - Paso 1
+
+    private var petsStep: some View {
+        VStack(spacing: 12) {
+            LazyVGrid(columns: [GridItem(.flexible(), spacing: 10), GridItem(.flexible(), spacing: 10)], spacing: 10) {
+                ForEach(store.pets) { pet in
+                    let isOn = selectedPets.contains(pet.id)
+                    Button {
+                        withAnimation(.snappy) { selectedPets.formSymmetricDifference([pet.id]) }
+                    } label: {
+                        VStack(alignment: .leading, spacing: 10) {
+                            PetAvatar(pet: pet, size: 56)
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text(verbatim: pet.name).font(.headline)
+                                Text("\(Text(pet.breed.isEmpty ? pet.species.title : LocalizedStringResource(stringLiteral: pet.breed))) · \(Text("\(pet.age()) years"))")
+                                    .font(.caption)
+                                    .foregroundStyle(.secondary)
+                                    .lineLimit(1)
+                            }
+                        }
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .padding(14)
+                        .overlay(alignment: .topTrailing) { check(isOn).padding(12) }
+                        .selectableCard(isOn)
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityAddTraits(isOn ? .isSelected : [])
+                }
+            }
+            ForEach(Reason.allCases, id: \.self) { item in
+                let isOn = reason == item
+                Button { withAnimation(.snappy) { reason = item } } label: {
+                    HStack(spacing: 14) {
+                        Image(systemName: item.symbol)
+                            .font(.system(size: 18))
+                            .foregroundStyle(Theme.green)
+                            .frame(width: 28)
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text(item.title).font(.subheadline.weight(.semibold))
+                            Text(item.detail).font(.caption).foregroundStyle(.secondary)
+                        }
+                        Spacer()
+                        check(isOn)
+                    }
+                    .padding(14)
+                    .selectableCard(isOn)
+                }
+                .buttonStyle(.plain)
+                .accessibilityAddTraits(isOn ? .isSelected : [])
+            }
+        }
+    }
+
+    // MARK: - Paso 2
+
+    private var clinicStep: some View {
+        let list = Clinic.all.filter {
+            clinicQuery.isEmpty || $0.name.localizedCaseInsensitiveContains(clinicQuery)
+                || $0.address.localizedCaseInsensitiveContains(clinicQuery)
+        }
+        return VStack(spacing: 10) {
+            HStack(spacing: 8) {
+                IconlyImage(.search, size: 18).foregroundStyle(.secondary)
+                TextField("Search clinics", text: $clinicQuery).font(.subheadline)
+            }
+            .padding(.horizontal, 16)
+            .frame(height: 46)
+            .background(Color(.systemBackground), in: Capsule())
+            .cardStyle(in: Capsule())
+            .padding(.bottom, 4)
+            ForEach(list) { item in
+                let isOn = clinic == item
+                Button { withAnimation(.snappy) { clinic = item } } label: {
+                    HStack(spacing: 12) {
+                        Group {
+                            if let photo = item.photo, let image = UIImage(named: photo) {
+                                Image(uiImage: image).resizable().scaledToFill()
+                            } else {
+                                Image(systemName: "cross.case.fill")
+                                    .foregroundStyle(.white)
+                                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                                    .background(Theme.green)
+                            }
+                        }
+                        .frame(width: 46, height: 46)
+                        .clipShape(Circle())
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text(verbatim: item.name).font(.subheadline.weight(.semibold))
+                            Text(verbatim: "\(item.address) · \(item.distance)")
+                                .font(.caption)
+                                .foregroundStyle(.secondary)
+                        }
+                        Spacer()
+                        check(isOn)
+                    }
+                    .padding(12)
+                    .selectableCard(isOn)
+                }
+                .buttonStyle(.plain)
+                .accessibilityAddTraits(isOn ? .isSelected : [])
+            }
+        }
+    }
+
+    // MARK: - Paso 3
+
+    private var timeStep: some View {
+        VStack(alignment: .leading, spacing: 14) {
+            HStack {
+                Label("Select a date", systemImage: "calendar.badge.plus")
+                    .font(.subheadline.weight(.semibold))
+                Spacer()
+                if let first = days.first {
+                    Text(first, format: .dateTime.month(.wide).year())
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
+                }
+            }
+            HStack(spacing: 8) {
+                ForEach(days, id: \.self) { date in
+                    let isOn = day == date
+                    Button { withAnimation(.snappy) { day = date; time = nil } } label: {
+                        VStack(spacing: 4) {
+                            Text(date, format: .dateTime.weekday(.abbreviated))
+                                .font(.caption)
+                                .foregroundStyle(isOn ? .white.opacity(0.85) : .secondary)
+                            Text(date, format: .dateTime.day())
+                                .font(.headline)
+                                .foregroundStyle(isOn ? .white : .primary)
+                        }
+                        .frame(maxWidth: .infinity, minHeight: 64)
+                        .background(isOn ? AnyShapeStyle(Theme.green) : AnyShapeStyle(Color(.systemBackground)),
+                                    in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+                        .cardStyle(in: RoundedRectangle(cornerRadius: 16, style: .continuous),
+                                   border: isOn ? .clear : Color(.systemGray4).opacity(0.7))
+                    }
+                    .buttonStyle(.plain)
+                }
+            }
+            Label("Select a time", systemImage: "clock")
+                .font(.subheadline.weight(.semibold))
+                .padding(.top, 8)
+            LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 8), count: 4), spacing: 8) {
+                ForEach(Self.hours, id: \.self) { hour in
+                    let taken = isTaken(hour)
+                    let isOn = time == hour
+                    Button { withAnimation(.snappy) { time = hour } } label: {
+                        Text(slotDate(hour), format: .dateTime.hour().minute())
+                            .font(.footnote.weight(.semibold))
+                            .foregroundStyle(isOn ? .white : (taken ? Color(.tertiaryLabel) : .primary))
+                            .frame(maxWidth: .infinity, minHeight: 42)
+                            .background(isOn ? AnyShapeStyle(Theme.green)
+                                        : AnyShapeStyle(taken ? Color(.systemGray6) : Color(.systemBackground)),
+                                        in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+                            .overlay(RoundedRectangle(cornerRadius: 12, style: .continuous)
+                                .strokeBorder(taken || isOn ? .clear : Color(.systemGray4).opacity(0.7), lineWidth: 1))
+                    }
+                    .buttonStyle(.plain)
+                    .disabled(taken || day == nil)
+                    .opacity(day == nil ? 0.5 : 1)
+                }
+            }
+        }
+    }
+
+    /// Algunos horarios ocupados, distintos según el día (de ejemplo).
+    private func isTaken(_ hour: Int) -> Bool {
+        guard let day else { return false }
+        let seed = Calendar.current.component(.day, from: day)
+        return (hour + seed) % 4 == 0 || hour >= 19 && seed.isMultiple(of: 2)
+    }
+
+    private func slotDate(_ hour: Int) -> Date {
+        Calendar.current.date(bySettingHour: hour, minute: 0, second: 0, of: day ?? .now) ?? .now
+    }
+
+    // MARK: - Confirmación
+
+    private var confirmation: some View {
+        VStack(spacing: 18) {
+            Image(systemName: "checkmark")
+                .font(.system(size: 34, weight: .bold))
+                .foregroundStyle(.white)
+                .frame(width: 84, height: 84)
+                .background(Theme.green, in: Circle())
+                .padding(.top, 40)
+            Text("You're booked!")
+                .font(.system(size: 26, weight: .bold, design: .rounded))
+            VStack(spacing: 0) {
+                summaryRow("Pets", Text(verbatim: petNames))
+                SettingsDivider()
+                summaryRow("Reason", reason.map { Text($0.title) } ?? Text(verbatim: ""))
+                SettingsDivider()
+                summaryRow("Clinic", Text(verbatim: clinic?.name ?? ""))
+                SettingsDivider()
+                summaryRow("When", Text(slotDate(time ?? 9), format: .dateTime.weekday(.wide).day().month(.abbreviated).hour().minute()))
+            }
+            .background(Color(.systemBackground))
+            .cardStyle(cornerRadius: 20)
+            if let first = store.pets.first(where: { selectedPets.contains($0.id) }) {
+                NavigationLink(value: SettingsPage.chat(vet: "Dr. Ana Reyes", petName: first.name)) {
+                    Text("Open appointment chat")
+                        .font(.headline)
+                        .foregroundStyle(.white)
+                        .frame(maxWidth: .infinity, minHeight: 52)
+                        .background(Theme.green, in: Capsule())
+                }
+                .buttonStyle(.plain)
+            }
+        }
+        .transition(.scale(scale: 0.95).combined(with: .opacity))
+    }
+
+    private func summaryRow(_ label: LocalizedStringKey, _ value: Text) -> some View {
+        HStack {
+            Text(label).font(.subheadline).foregroundStyle(.secondary)
+            Spacer(minLength: 12)
+            value.font(.subheadline.weight(.semibold)).multilineTextAlignment(.trailing)
+        }
+        .padding(.horizontal, 16)
+        .frame(minHeight: 48)
+    }
+
+    // MARK: - Piezas
+
+    private func check(_ isOn: Bool) -> some View {
+        Image(systemName: isOn ? "checkmark.circle.fill" : "circle")
+            .font(.title3)
+            .foregroundStyle(isOn ? Theme.green : Color(.systemGray3))
+    }
+
+    private var bottomButton: some View {
+        Button {
+            if step < 2 {
+                withAnimation(.snappy) { step += 1 }
+            } else {
+                SoftChime.shared.play(.success)
+                withAnimation(.snappy) { booked = true }
+            }
+        } label: {
+            Text(step < 2 ? "Continue" : "Confirm now")
+                .font(.headline)
+                .foregroundStyle(canContinue ? .white : Color.secondary)
+                .frame(maxWidth: .infinity, minHeight: 52)
+                .background(canContinue ? AnyShapeStyle(Theme.green) : AnyShapeStyle(Color(.systemGray5)), in: Capsule())
+        }
+        .buttonStyle(.plain)
+        .disabled(!canContinue)
+        .sensoryFeedback(.success, trigger: booked)
+        .padding(.horizontal, 16)
+        .padding(.vertical, 10)
+        .background(Color(.systemGroupedBackground).opacity(0.96))
+    }
+}
+
+private extension View {
+    /// Tarjeta blanca que se marca en verde claro con borde verde al elegirla.
+    func selectableCard(_ isOn: Bool) -> some View {
+        background(isOn ? Theme.greenLight : Color(.systemBackground),
+                   in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+            .cardStyle(in: RoundedRectangle(cornerRadius: 18, style: .continuous),
+                       border: isOn ? Theme.green : Color(.systemGray4).opacity(0.7),
+                       borderWidth: isOn ? 1.5 : 1)
+            .contentShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
+    }
+}

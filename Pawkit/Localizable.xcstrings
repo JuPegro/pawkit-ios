@@ -966,6 +966,16 @@
         }
       }
     },
+    "Annual check-up": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chequeo anual"
+          }
+        }
+      }
+    },
     "Annual wellness check": {
       "localizations": {
         "es": {
@@ -1699,6 +1709,16 @@
         }
       }
     },
+    "Choose a clinic": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elige una clínica"
+          }
+        }
+      }
+    },
     "Choose cover photo": {
       "localizations": {
         "es": {
@@ -1725,6 +1745,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Elegir paciente"
+          }
+        }
+      }
+    },
+    "Choose what works best.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elige lo que te quede mejor."
+          }
+        }
+      }
+    },
+    "Choose your pets": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elige tus mascotas"
           }
         }
       }
@@ -1785,6 +1825,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Borrado"
+          }
+        }
+      }
+    },
+    "Clinic": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clínica"
           }
         }
       }
@@ -1939,6 +1989,16 @@
         }
       }
     },
+    "Confirm now": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Confirmar"
+          }
+        }
+      }
+    },
     "Connected": {
       "localizations": {
         "es": {
@@ -1965,6 +2025,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Contáctanos"
+          }
+        }
+      }
+    },
+    "Continue": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Continuar"
           }
         }
       }
@@ -3025,6 +3095,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Salud"
+          }
+        }
+      }
+    },
+    "Health concern": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Problema de salud"
           }
         }
       }
@@ -4302,6 +4382,16 @@
         }
       }
     },
+    "Open appointment chat": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abrir el chat de la cita"
+          }
+        }
+      }
+    },
     "Open profile": {
       "localizations": {
         "es": {
@@ -4622,6 +4712,26 @@
         }
       }
     },
+    "Pick a date and time": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elige fecha y hora"
+          }
+        }
+      }
+    },
+    "Pick where to book.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elige dónde reservar."
+          }
+        }
+      }
+    },
     "Plan": {
       "localizations": {
         "es": {
@@ -4912,6 +5022,16 @@
         }
       }
     },
+    "Reason": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Motivo"
+          }
+        }
+      }
+    },
     "Recent searches": {
       "localizations": {
         "es": {
@@ -5142,6 +5262,16 @@
         }
       }
     },
+    "Routine exam and overall health": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Examen de rutina y salud general"
+          }
+        }
+      }
+    },
     "Same as your iPhone": {
       "localizations": {
         "es": {
@@ -5262,6 +5392,16 @@
         }
       }
     },
+    "Search clinics": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buscar clínicas"
+          }
+        }
+      }
+    },
     "Search messages": {
       "localizations": {
         "es": {
@@ -5332,12 +5472,42 @@
         }
       }
     },
+    "Select a date": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elige una fecha"
+          }
+        }
+      }
+    },
+    "Select a time": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elige una hora"
+          }
+        }
+      }
+    },
     "Select this body region": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
             "value": "Seleccionar esta región del cuerpo"
+          }
+        }
+      }
+    },
+    "Select who this visit is for.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elige para quién es la visita."
           }
         }
       }
@@ -5722,6 +5892,16 @@
         }
       }
     },
+    "Step %lld of 3": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paso %lld de 3"
+          }
+        }
+      }
+    },
     "Steps up and enjoys gentle scratches": {
       "localizations": {
         "es": {
@@ -5778,6 +5958,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Cambiar cámara"
+          }
+        }
+      }
+    },
+    "Symptoms, illness or unusual behavior": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Síntomas, enfermedad o comportamiento extraño"
           }
         }
       }
@@ -6142,6 +6332,16 @@
         }
       }
     },
+    "Vaccination": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vacunación"
+          }
+        }
+      }
+    },
     "Vaccination visit": {
       "localizations": {
         "es": {
@@ -6178,6 +6378,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Vacunas"
+          }
+        }
+      }
+    },
+    "Vaccines and preventive care": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vacunas y cuidado preventivo"
           }
         }
       }
@@ -6318,6 +6528,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "¿Qué es Pawkit?"
+          }
+        }
+      }
+    },
+    "When": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cuándo"
           }
         }
       }
@@ -6478,6 +6698,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Necesitarás"
+          }
+        }
+      }
+    },
+    "You're booked!": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¡Cita reservada!"
           }
         }
       }
