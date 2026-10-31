@@ -390,12 +390,10 @@ struct BookAppointmentView: View {
 
     private var confirmation: some View {
         VStack(spacing: 18) {
-            Image(systemName: "checkmark")
-                .font(.system(size: 34, weight: .bold))
-                .foregroundStyle(.white)
-                .frame(width: 84, height: 84)
-                .background(Theme.green, in: Circle())
-                .padding(.top, 40)
+            // Check con confeti (Lottie "success", en los verdes de Pawkit).
+            LottieClip(name: "success", size: 170, endFrame: 85)
+                .padding(.top, 4)
+                .padding(.bottom, -24)
             Text("You're booked!")
                 .font(.system(size: 26, weight: .bold, design: .rounded))
             VStack(spacing: 0) {
